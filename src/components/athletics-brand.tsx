@@ -1,0 +1,378 @@
+import type { SchoolConfig } from "@/lib/data";
+
+function initials(value: string) {
+  return value
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
+export function getSportMedia(sport: string): { image: string; video: string } {
+  const key = sport.toLowerCase();
+  if (key.includes("basket")) {
+    return { image: "/images/sports/basketball.jpg", video: "/videos/basketball.mp4" };
+  }
+  if (key.includes("soccer")) {
+    return { image: "/images/sports/soccer.jpg", video: "/videos/soccer.mp4" };
+  }
+  if (key.includes("foot")) {
+    return { image: "/images/sports/football.jpg", video: "/videos/football.mp4" };
+  }
+  if (key.includes("track") || key.includes("cross")) {
+    return { image: "/images/sports/track.jpg", video: "/videos/track.mp4" };
+  }
+  if (key.includes("wrest")) {
+    return { image: "/images/sports/wrestling.jpg", video: "/videos/wrestling.mp4" };
+  }
+  return { image: "/images/sports/football.jpg", video: "/videos/football.mp4" };
+}
+
+function MascotGlyph({ mascot }: { mascot: string }) {
+  const m = mascot.toLowerCase();
+  if (m.includes("cougar") || m.includes("tiger") || m.includes("wildcat") || m.includes("panther") || m.includes("lion")) {
+    // Sleek feline / cougar silhouette emblem
+    return (
+      <g className="crest-mascot-glyph">
+        <path d="M34 29c2-5 6-8 8-8 1 3 3 5 8 5s7-2 8-5c2 0 6 3 8 8 1 4 0 9-3 12l-5 4c-2 2-5 3-8 3s-6-1-8-3l-5-4c-3-3-4-8-3-12Z" />
+        <path className="crest-mascot-cut" d="M40 33l5 2-3 3zm20 0-5 2 3 3zm-13 7h6l-3 4z" />
+      </g>
+    );
+  }
+  if (m.includes("wolver") || m.includes("husk") || m.includes("wolf") || m.includes("bulldog") || m.includes("dog")) {
+    return (
+      <g className="crest-mascot-glyph">
+        <path d="M35 28l6-7 5 5h8l5-5 6 7-2 11-8 7-5 2-5-2-8-7Z" />
+        <path className="crest-mascot-cut" d="M41 34l5 2-3 2zm18 0-5 2 3 2z" />
+      </g>
+    );
+  }
+  if (m.includes("trojan") || m.includes("knight") || m.includes("spartan") || m.includes("warrior")) {
+    return (
+      <g className="crest-mascot-glyph">
+        <path d="M38 22c6-4 18-4 24 0l2 9c0 8-5 14-14 17-9-3-14-9-14-17l2-9Z" />
+        <path className="crest-mascot-cut" d="M42 32h16v3l-6 2v9h-4v-9l-6-2z" />
+      </g>
+    );
+  }
+  if (m.includes("patriot") || m.includes("eagle") || m.includes("hawk") || m.includes("falcon")) {
+    return (
+      <g className="crest-mascot-glyph">
+        <path d="M50 20l4 8 9 1-6 6 2 9-9-4-9 4 2-9-6-6 9-1z" />
+      </g>
+    );
+  }
+  if (m.includes("bull") || m.includes("charger") || m.includes("ram")) {
+    return (
+      <g className="crest-mascot-glyph">
+        <path d="M31 24c3 5 7 7 11 7h16c4 0 8-2 11-7-1 8-5 12-10 14l-3 9H44l-3-9c-5-2-9-6-10-14Z" />
+      </g>
+    );
+  }
+  // Classic varsity athletic star/torch
+  return (
+    <g className="crest-mascot-glyph">
+      <path d="M50 20l3.5 7.5 8 1-5.8 5.6 1.4 8-7.1-3.8-7.1 3.8 1.4-8L38.5 28.5l8-1z" />
+    </g>
+  );
+}
+
+export function TeamCrest({
+  school,
+  compact = false,
+}: {
+  school: SchoolConfig;
+  compact?: boolean;
+}) {
+  const uid = school.slug.replace(/[^a-z0-9]/gi, "");
+  return (
+    <span
+      className={`team-crest${compact ? " team-crest-compact" : ""}`}
+      aria-label={`${school.shortName} athletics crest`}
+    >
+      <svg viewBox="0 0 100 116" aria-hidden="true">
+        <defs>
+          <linearGradient id={`crest-grad-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--school-primary)" />
+            <stop offset="100%" stopColor="var(--school-dark, var(--school-secondary))" />
+          </linearGradient>
+        </defs>
+        <path
+          className="crest-outline"
+          d="M50 3 93 17v38c0 27-18 46-43 58C25 101 7 82 7 55V17L50 3Z"
+        />
+        <path
+          className="crest-face"
+          fill={`url(#crest-grad-${uid})`}
+          d="M50 11 85 23v31c0 22-14 37-35 47C29 91 15 76 15 54V23l35-12Z"
+        />
+        <path
+          className="crest-inner-ring"
+          d="M50 16 80 26v27c0 19-12 32-30 41-18-9-30-22-30-41V26l30-10Z"
+        />
+        <MascotGlyph mascot={school.mascot} />
+        <path className="crest-ribbon" d="M13 59h74v18H13z" />
+        <path className="crest-ribbon-fold" d="M13 77l6 4v-4zm74 0l-6 4v-4z" />
+        <text className="crest-initials" x="50" y="72" textAnchor="middle">
+          {initials(school.shortName)}
+        </text>
+        <text className="crest-small" x="50" y="92" textAnchor="middle">
+          ATHLETICS
+        </text>
+      </svg>
+    </span>
+  );
+}
+
+export function SportIcon({ sport }: { sport: string }) {
+  const s = sport.toLowerCase();
+  if (s.includes("basket")) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3.5 12h17M12 3v18M5.8 5.8c3.4 3.4 3.4 9 0 12.4M18.2 5.8c-3.4 3.4-3.4 9 0 12.4" />
+      </svg>
+    );
+  }
+  if (s.includes("soccer")) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m12 7 4 3-1.5 4.5h-5L8 10l4-3Z" />
+        <path d="M12 3v4M20.5 9.5l-4.5.5M17.5 19l-3-4.5M6.5 19l3-4.5M3.5 9.5l4.5.5" />
+      </svg>
+    );
+  }
+  if (s.includes("wrest")) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4.5" />
+        <path d="M6 12h12" />
+      </svg>
+    );
+  }
+  if (s.includes("track")) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="6" width="18" height="12" rx="6" />
+        <rect x="6.5" y="9" width="11" height="6" rx="3" />
+        <path d="M12 3v3M12 18v3" />
+      </svg>
+    );
+  }
+  // Football / generic
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 19c1.5-8 7-13.5 15-15-1.5 8-7 13.5-15 15Z" />
+      <path d="m9 15 6-6M10.5 11.5l2 2M12.5 9.5l2 2" />
+    </svg>
+  );
+}
+
+export function SponsorLogo({ kind }: { kind: "bank" | "medical" | "apparel" }) {
+  if (kind === "bank") {
+    return (
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M18 4 4 11v3h28v-3L18 4Z" fill="currentColor" />
+        <path d="M7 17v10M14 17v10M22 17v10M29 17v10M4 30h28" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === "medical") {
+    return (
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M18 4 6 9v9c0 7.5 5 12.5 12 15 7-2.5 12-7.5 12-15V9L18 4Z" fill="none" stroke="currentColor" strokeWidth="2.4" />
+        <path d="M18 11v12M12 17h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M11 6h14l6 6-4 4-3-2v16H12V14l-3 2-4-4 6-6Z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="m18 13 1.4 2.8 3.1.4-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.4z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function OpponentCrest({ name }: { name: string }) {
+  const words = name.split(/\s+/).filter(Boolean);
+  const abbr =
+    words.length >= 2
+      ? `${words[0][0]}${words[1][0]}`.toUpperCase()
+      : name.slice(0, 2).toUpperCase();
+  return (
+    <span className="opponent-crest" aria-hidden="true">
+      <svg viewBox="0 0 64 72">
+        <path
+          className="opp-crest-outer"
+          d="M32 3 59 12v24c0 17-11 29-27 34C16 65 5 53 5 36V12L32 3Z"
+        />
+        <path
+          className="opp-crest-inner"
+          d="M32 8 54 15v21c0 14-9 24-22 29-13-5-22-15-22-29V15L32 8Z"
+        />
+        <text x="32" y="42" textAnchor="middle">
+          {abbr}
+        </text>
+      </svg>
+    </span>
+  );
+}
+
+export function VenuePinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <circle cx="12" cy="10" r="2.3" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ShopGearGraphic({
+  kind,
+  school,
+}: {
+  kind: "jersey" | "hoodie" | "cap";
+  school: SchoolConfig;
+}) {
+  const abbr = school.shortName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
+  if (kind === "jersey") {
+    return (
+      <svg className="shop-gear-svg" viewBox="0 0 240 200" aria-hidden="true">
+        <path
+          className="gear-shadow"
+          d="M68 42 42 64l18 24 14-10v90h92V78l14 10 18-24-26-22-24-8c-6 10-14 15-28 15s-22-5-28-15l-24 8Z"
+        />
+        <path
+          className="gear-primary"
+          d="M64 38 38 60l18 24 14-10v90h92V74l14 10 18-24-26-22-24-8c-6 10-14 15-28 15s-22-5-28-15l-24 8Z"
+        />
+        <path
+          className="gear-trim"
+          d="M92 30c6 10 14 15 28 15s22-5 28-15"
+          fill="none"
+          strokeWidth="4"
+        />
+        <text className="gear-wordmark" x="116" y="102" textAnchor="middle">
+          {abbr}
+        </text>
+        <text className="gear-submark" x="116" y="122" textAnchor="middle">
+          ATHLETICS
+        </text>
+      </svg>
+    );
+  }
+  if (kind === "hoodie") {
+    return (
+      <svg className="shop-gear-svg" viewBox="0 0 240 200" aria-hidden="true">
+        <path
+          className="gear-shadow"
+          d="M72 42 42 68l16 32 16-10v82h92V90l16 10 16-32-30-26-20-12c-8-6-16-8-28-8s-20 2-28 8L72 42Z"
+        />
+        <path
+          className="gear-dark"
+          d="M68 38 38 64l16 32 16-10v82h92V86l16 10 16-32-30-26-20-12c-8-6-16-8-28-8s-20 2-28 8L68 38Z"
+        />
+        <path className="gear-pocket" d="M88 124h56l8 26H80l8-26Z" />
+        <rect className="gear-patch" x="98" y="80" width="36" height="22" rx="4" />
+        <text className="gear-patch-text" x="116" y="95" textAnchor="middle">
+          {abbr}
+        </text>
+      </svg>
+    );
+  }
+  return (
+    <svg className="shop-gear-svg" viewBox="0 0 240 200" aria-hidden="true">
+      <ellipse className="gear-shadow" cx="122" cy="148" rx="68" ry="14" />
+      <path
+        className="gear-primary"
+        d="M58 120c0-38 26-66 62-66s62 28 62 66v14H58v-14Z"
+      />
+      <path
+        className="gear-dark"
+        d="M58 130c28-10 96-10 124 0l22 14c-34 10-128 10-164 0l18-14Z"
+      />
+      <circle className="gear-trim-fill" cx="120" cy="52" r="5" />
+      <text className="gear-wordmark" x="120" y="106" textAnchor="middle">
+        {abbr}
+      </text>
+    </svg>
+  );
+}
+
+const ALL_SPORTS_PHOTOS = [
+  { image: "/images/sports/basketball.jpg", title: "Hardwood Action", category: "Court" },
+  { image: "/images/sports/football.jpg", title: "Friday Night Lights", category: "Stadium" },
+  { image: "/images/sports/soccer.jpg", title: "Evening Pitch", category: "Varsity" },
+  { image: "/images/sports/wrestling.jpg", title: "Mat Championship", category: "Invitational" },
+  { image: "/images/sports/track.jpg", title: "Track & Field Finals", category: "Athletics" },
+  { image: "/images/sports/spirit.jpg", title: "Student Section & Spirit", category: "Campus Spirit" },
+];
+
+function schoolSeed(slug: string): number {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i += 1) {
+    hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
+export function getSchoolMediaSet(school: SchoolConfig) {
+  const offset = schoolSeed(school.slug) % ALL_SPORTS_PHOTOS.length;
+  const rotated = [
+    ...ALL_SPORTS_PHOTOS.slice(offset),
+    ...ALL_SPORTS_PHOTOS.slice(0, offset),
+  ];
+  return {
+    heroBackdrop: rotated[0].image,
+    storyImages: [
+      rotated[1].image,
+      rotated[2].image,
+      rotated[3].image,
+      rotated[4].image,
+      rotated[5].image,
+    ],
+    galleryItems: [
+      {
+        image: rotated[2].image,
+        title: rotated[2].title,
+        count: `${18 + (offset * 3) % 17} Photos`,
+        fallbackCategory: rotated[2].category,
+      },
+      {
+        image: rotated[4].image,
+        title: rotated[4].title,
+        count: `${22 + (offset * 5) % 15} Photos`,
+        fallbackCategory: rotated[4].category,
+      },
+      {
+        image: rotated[5].image,
+        title: rotated[5].title,
+        count: `${26 + (offset * 7) % 19} Photos`,
+        fallbackCategory: rotated[5].category,
+      },
+    ],
+    socialMoments: [
+      { label: "Game day", image: rotated[0].image },
+      { label: "Team spirit", image: rotated[5].image },
+      { label: "In action", image: rotated[1].image },
+      { label: "Matchup", image: rotated[2].image },
+      { label: "Highlights", image: rotated[3].image },
+    ],
+  };
+}
