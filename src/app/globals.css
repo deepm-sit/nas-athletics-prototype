@@ -10133,3 +10133,38 @@ body {
     margin-left: 0;
   }
 }
+
+/* === School Directory Crest Icon Fix === */
+.school-card .team-crest-compact {
+  width: 44px;
+}
+
+/* === Match Sports Nav Button Size & Weight to Sibling Nav Links === */
+.school-head-inner nav .sports-menu-trigger {
+  font-family: var(--school-body-font, Arial);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #f3f5f7;
+  line-height: 1;
+}
+.school-head-inner nav .sports-menu-trigger:hover,
+.school-head-inner nav .sports-menu-trigger.is-open {
+  color: var(--school-accent);
+}
+
+.school-head-inner nav .sports-menu-trigger .nav-chevron {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  margin: 0 0 2px 3px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.school-head-inner nav .sports-menu-trigger .nav-chevron.is-open {
+  transform: rotate(-135deg);
+  margin-bottom: -1px;
+}

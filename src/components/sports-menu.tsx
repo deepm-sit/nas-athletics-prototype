@@ -81,7 +81,7 @@ export function SportsMenu({ school }: { school: SchoolConfig }) {
         aria-controls="sports-mega-menu"
         onClick={() => setOpen((value) => !value)}
       >
-        Sports <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+        Sports <span className={`nav-chevron${open ? " is-open" : ""}`} aria-hidden="true" />
       </button>
 
       {open && (

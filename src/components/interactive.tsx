@@ -174,10 +174,15 @@ export function SchoolDirectory({
                 {
                   "--school-primary": s.theme.primaryColor,
                   "--school-secondary": s.theme.secondaryColor,
+                  "--school-dark":
+                    s.theme.secondaryColor.toLowerCase() === "#ffffff"
+                      ? s.theme.primaryColor
+                      : s.theme.secondaryColor,
+                  "--school-accent": s.theme.accentColor,
                 } as React.CSSProperties
               }
             >
-              <div className="school-mark">{s.mascot.slice(0, 1)}</div>
+              <TeamCrest school={s} compact />
               <div>
                 <p className="eyebrow">
                   {s.city}, {s.state}
