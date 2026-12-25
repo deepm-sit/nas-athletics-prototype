@@ -315,13 +315,154 @@ export function ShopGearGraphic({
   );
 }
 
-const ALL_SPORTS_PHOTOS = [
-  { image: "/images/sports/basketball.jpg", title: "Hardwood Action", category: "Court" },
-  { image: "/images/sports/football.jpg", title: "Friday Night Lights", category: "Stadium" },
-  { image: "/images/sports/soccer.jpg", title: "Evening Pitch", category: "Varsity" },
-  { image: "/images/sports/wrestling.jpg", title: "Mat Championship", category: "Invitational" },
-  { image: "/images/sports/track.jpg", title: "Track & Field Finals", category: "Athletics" },
-  { image: "/images/sports/spirit.jpg", title: "Student Section & Spirit", category: "Campus Spirit" },
+const ALL_GALLERY_POOL = [
+  {
+    image: "/images/gallery/nano-football.jpg",
+    title: "Varsity Gridiron Breakaway",
+    category: "Football",
+    season: "Fall",
+    subtitle: "Running back stiff-arming past the defense on home turf.",
+  },
+  {
+    image: "/images/gallery/nano-baseball.jpg",
+    title: "Second Base Dirt Slide",
+    category: "Baseball",
+    season: "Spring",
+    subtitle: "Close play at second as the infielder stretches for the tag.",
+  },
+  {
+    image: "/images/gallery/nano-volleyball.jpg",
+    title: "Net Spike Showdown",
+    category: "Volleyball",
+    season: "Fall",
+    subtitle: "Varsity hitter rising above the block in front of a packed gym.",
+  },
+  {
+    image: "/images/gallery/nano-tennis.jpg",
+    title: "Hardcourt Forehand Drive",
+    category: "Tennis",
+    season: "Spring",
+    subtitle: "Conference singles action on the blue varsity hardcourts.",
+  },
+  {
+    image: "/images/gallery/gallery-01.jpg",
+    title: "Championship Court Rally",
+    category: "Tennis",
+    season: "Spring",
+    subtitle: "Packed arena stands for conference singles and doubles action.",
+  },
+  {
+    image: "/images/gallery/gallery-02.jpg",
+    title: "Gridiron Yardage Drive",
+    category: "Football",
+    season: "Fall",
+    subtitle: "Varsity offense fighting for extra yards under afternoon sun.",
+  },
+  {
+    image: "/images/gallery/gallery-03.jpg",
+    title: "Indoor Shuttle Smash",
+    category: "Badminton",
+    season: "Spring",
+    subtitle: "Fast-paced court reflexes in regional intramural play.",
+  },
+  {
+    image: "/images/gallery/gallery-04.jpg",
+    title: "Pre-Game Locker Huddle",
+    category: "Basketball",
+    season: "Winter",
+    subtitle: "Captains and coaching staff locking in before tip-off.",
+  },
+  {
+    image: "/images/gallery/gallery-05.jpg",
+    title: "Close Play at the Bag",
+    category: "Baseball",
+    season: "Spring",
+    subtitle: "Headfirst slide and infield stretch on the varsity diamond.",
+  },
+  {
+    image: "/images/gallery/gallery-06.jpg",
+    title: "Cross Country Stride",
+    category: "Cross Country",
+    season: "Fall",
+    subtitle: "Distance runners pushing the pace through the final mile.",
+  },
+  {
+    image: "/images/gallery/gallery-07.jpg",
+    title: "Outfield Stadium Night",
+    category: "Baseball",
+    season: "Spring",
+    subtitle: "Full bleachers and crisp defensive positioning in the outfield.",
+  },
+  {
+    image: "/images/gallery/gallery-08.jpg",
+    title: "Home Gym & Cheer Squad",
+    category: "Spirit",
+    season: "Winter",
+    subtitle: "Sideline cheerleaders energizing a packed varsity gymnasium.",
+  },
+  {
+    image: "/images/gallery/gallery-09.jpg",
+    title: "Sideline Boosters & Fans",
+    category: "Campus Spirit",
+    season: "Winter",
+    subtitle: "Parents, alumni, and supporters backing the home squad.",
+  },
+  {
+    image: "/images/gallery/gallery-10.jpg",
+    title: "Invitational Arena Meet",
+    category: "Gymnastics",
+    season: "Winter",
+    subtitle: "Championship floor routines and team celebration moments.",
+  },
+  {
+    image: "/images/gallery/gallery-11.jpg",
+    title: "Campus Multi-Sport Courts",
+    category: "Athletics",
+    season: "Fall",
+    subtitle: "Outdoor practice courts and student-athlete training grounds.",
+  },
+  {
+    image: "/images/sports/basketball.jpg",
+    title: "Hardwood Action",
+    category: "Court",
+    season: "Winter",
+    subtitle: "Varsity & JV action captured courtside during conference play.",
+  },
+  {
+    image: "/images/sports/football.jpg",
+    title: "Friday Night Lights",
+    category: "Stadium",
+    season: "Fall",
+    subtitle: "Rivalry matchups and big defensive stops under the lights.",
+  },
+  {
+    image: "/images/sports/soccer.jpg",
+    title: "Evening Pitch Classics",
+    category: "Varsity",
+    season: "Fall",
+    subtitle: "Conference soccer rivalries under the evening stadium lights.",
+  },
+  {
+    image: "/images/sports/wrestling.jpg",
+    title: "Mat & Gym Showcase",
+    category: "Invitational",
+    season: "Winter",
+    subtitle: "Intense indoor matchups and tournament highlights.",
+  },
+  {
+    image: "/images/sports/track.jpg",
+    title: "Track & Field Finals",
+    category: "Athletics",
+    season: "Spring",
+    subtitle: "Sprint relays, hurdles, and field event personal bests.",
+  },
+  {
+    image: "/images/sports/spirit.jpg",
+    title: "Student Section & Spirit",
+    category: "Campus Spirit",
+    season: "Winter",
+    subtitle: "Student section energy, captains, and home crowd pride.",
+  },
 ];
 
 function schoolSeed(slug: string): number {
@@ -332,47 +473,39 @@ function schoolSeed(slug: string): number {
   return hash;
 }
 
+function seededShuffle<T>(items: readonly T[], seed: number): T[] {
+  const arr = [...items];
+  let state = seed || 1;
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    const j = state % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 export function getSchoolMediaSet(school: SchoolConfig) {
-  const offset = schoolSeed(school.slug) % ALL_SPORTS_PHOTOS.length;
-  const rotated = [
-    ...ALL_SPORTS_PHOTOS.slice(offset),
-    ...ALL_SPORTS_PHOTOS.slice(0, offset),
-  ];
+  const seed = schoolSeed(school.slug);
+  const shuffled = seededShuffle(ALL_GALLERY_POOL, seed);
+  const toGalleryItem = (item: (typeof ALL_GALLERY_POOL)[number], idx: number) => ({
+    image: item.image,
+    title: item.title,
+    count: `${18 + ((seed + idx * 7) % 24)} Photos`,
+    fallbackCategory: item.category,
+    season: item.season,
+    subtitle: item.subtitle,
+  });
   return {
-    heroBackdrop: rotated[0].image,
-    storyImages: [
-      rotated[1].image,
-      rotated[2].image,
-      rotated[3].image,
-      rotated[4].image,
-      rotated[5].image,
-    ],
-    galleryItems: [
-      {
-        image: rotated[2].image,
-        title: rotated[2].title,
-        count: `${18 + (offset * 3) % 17} Photos`,
-        fallbackCategory: rotated[2].category,
-      },
-      {
-        image: rotated[4].image,
-        title: rotated[4].title,
-        count: `${22 + (offset * 5) % 15} Photos`,
-        fallbackCategory: rotated[4].category,
-      },
-      {
-        image: rotated[5].image,
-        title: rotated[5].title,
-        count: `${26 + (offset * 7) % 19} Photos`,
-        fallbackCategory: rotated[5].category,
-      },
-    ],
+    heroBackdrop: shuffled[16].image,
+    storyImages: shuffled.slice(0, 5).map((item) => item.image),
+    galleryItems: shuffled.slice(5, 11).map(toGalleryItem),
+    allGalleryItems: shuffled.map(toGalleryItem),
     socialMoments: [
-      { label: "Game day", image: rotated[0].image },
-      { label: "Team spirit", image: rotated[5].image },
-      { label: "In action", image: rotated[1].image },
-      { label: "Matchup", image: rotated[2].image },
-      { label: "Highlights", image: rotated[3].image },
+      { label: "Game day", image: shuffled[11].image },
+      { label: "Team spirit", image: shuffled[12].image },
+      { label: "In action", image: shuffled[13].image },
+      { label: "Matchup", image: shuffled[14].image },
+      { label: "Highlights", image: shuffled[15].image },
     ],
   };
 }

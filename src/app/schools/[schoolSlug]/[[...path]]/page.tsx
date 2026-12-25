@@ -12,6 +12,7 @@ import {
   EventFilters,
 } from "@/components/interactive";
 import { SchoolHomeLive } from "@/components/school-live-sync";
+import { SchoolGalleryView } from "@/components/school-gallery-view";
 export async function generateMetadata({
   params,
 }: {
@@ -48,6 +49,7 @@ export default async function SchoolPage({
       : undefined;
   if (page === "events" && eventId && !event) notFound();
   if (page === "home") return <SchoolHomeLive school={school} events={events} news={news} />;
+  if (page === "gallery") return <SchoolGalleryView school={school} />;
   if (page === "schedule")
     return (
       <main id="main-content" className="school-main schedule-page-main">

@@ -5,6 +5,7 @@ import { useState } from "react";
 import {
   districts,
   schools as allSchools,
+  sports,
   type NewsArticle,
   type SchoolConfig,
   type SportEvent,
@@ -14,6 +15,8 @@ import {
   getSchoolMediaSet,
   getSportMedia,
   OpponentCrest,
+  ShopGearGraphic,
+  SponsorLogo,
   SportIcon,
   TeamCrest,
 } from "@/components/athletics-brand";
@@ -131,7 +134,7 @@ export function SchoolHomeShowcase({
             <i>/</i>
             <Link href={schoolHref(school, "news")}>News</Link>
             <i>/</i>
-            <Link href={schoolHref(school, "resources")}>Photos</Link>
+            <Link href={schoolHref(school, "gallery")}>Photos</Link>
           </div>
 
           <div className="v2-hero-grid">
@@ -428,8 +431,11 @@ export function SchoolHomeShowcase({
                     src={mediaSet.storyImages[index % mediaSet.storyImages.length]}
                     alt={story.title}
                   />
+                  <span className="v2-news-cat">{story.category}</span>
                 </div>
+                <small className="v2-news-date">{story.date}</small>
                 <strong>{story.title}</strong>
+                <p className="v2-news-summary">{story.summary}</p>
               </Link>
             ))}
           </div>
@@ -437,6 +443,72 @@ export function SchoolHomeShowcase({
           <Link className="v2-news-all-btn" href={schoolHref(school, "news")}>
             VIEW ALL NEWS <span>→</span>
           </Link>
+        </div>
+      </section>
+
+      {/* 4b. Varsity Programs & Team Shop Showcase */}
+      <section className="v2-programs-section">
+        <div className="container v2-programs-grid">
+          <div className="v2-programs-panel">
+            <div className="v2-panel-head">
+              <div>
+                <span className="section-kicker">VARSITY &amp; JV PROGRAMS</span>
+                <h3>Athletics Teams by Season</h3>
+              </div>
+              <Link href={schoolHref(school, "sports")}>All teams →</Link>
+            </div>
+            <div className="v2-seasons-row">
+              {(["Fall", "Winter", "Spring"] as const).map((season) => {
+                const seasonList = sports.filter((s) => s.season === season);
+                return (
+                  <Link
+                    className="v2-season-box"
+                    href={schoolHref(school, "sports")}
+                    key={season}
+                  >
+                    <span className="v2-season-tag">{season}</span>
+                    <strong>{seasonList.length} Sports</strong>
+                    <div className="v2-season-icons">
+                      {seasonList.slice(0, 3).map((sp) => (
+                        <span key={sp.id} title={sp.name}>
+                          <SportIcon sport={sp.name} />
+                          {sp.name}
+                        </span>
+                      ))}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="v2-shop-panel">
+            <div className="v2-panel-head">
+              <div>
+                <span className="section-kicker">OFFICIAL SPIRIT WEAR</span>
+                <h3>{mascotLabel} Team Shop</h3>
+              </div>
+              <Link href={schoolHref(school, storeHref)}>Visit store →</Link>
+            </div>
+            <div className="v2-shop-mini-grid">
+              {(
+                [
+                  { kind: "jersey", label: "Game Day Tees" },
+                  { kind: "hoodie", label: "Varsity Hoodies" },
+                  { kind: "cap", label: "Sideline Caps" },
+                ] as const
+              ).map((gear) => (
+                <Link
+                  className="v2-shop-mini-card"
+                  href={schoolHref(school, storeHref)}
+                  key={gear.kind}
+                >
+                  <ShopGearGraphic kind={gear.kind} school={school} />
+                  <span>{gear.label}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -458,28 +530,79 @@ export function SchoolHomeShowcase({
                 <em>PHOTO GALLERIES</em>
               </h2>
               <p>
-                Explore the play-by-play from the {mascotLabel} most recent events!
+                Explore the play-by-play, championship celebrations, and campus
+                spirit from the {mascotLabel} most recent events!
               </p>
-              <Link className="v2-gallery-cta" href={schoolHref(school, "resources")}>
+              <div className="v2-gallery-metrics">
+                <span>
+                  <b>150+</b> Game Photos
+                </span>
+                <span>
+                  <b>6</b> Collections
+                </span>
+                <span>
+                  <b>2026–27</b> Season
+                </span>
+              </div>
+              <Link className="v2-gallery-cta" href={schoolHref(school, "gallery")}>
                 📷 VIEW ALL PHOTOS <span>→</span>
               </Link>
             </div>
           </div>
 
-          <div className="v2-gallery-cards-3">
+          <div className="v2-gallery-cards-6">
             {mediaSet.galleryItems.map((item) => (
               <Link
                 className="v2-gallery-card"
-                href={schoolHref(school, "resources")}
+                href={schoolHref(school, "gallery")}
                 key={item.title}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.image} alt={item.title} />
                 <span className="v2-gallery-scrim" aria-hidden="true" />
-                <span className="v2-gallery-card-content">
+                <span className="v2-gallery-card-top">
                   <span className="v2-gallery-pill">{item.count}</span>
-                  <strong>{item.title}</strong>
+                  <span className="v2-gallery-season">{item.season}</span>
                 </span>
+                <span className="v2-gallery-card-content">
+                  <strong>{item.title}</strong>
+                  <small>{item.subtitle}</small>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5b. Official Community Partners Strip */}
+      <section className="v2-sponsors-band">
+        <div className="container">
+          <div className="v2-panel-head">
+            <div>
+              <span className="section-kicker">COMMUNITY POWERED</span>
+              <h3>Official {school.shortName} Partners</h3>
+            </div>
+            <Link href={schoolHref(school, "sponsors")}>Become a partner →</Link>
+          </div>
+          <div className="v2-sponsors-row">
+            {[
+              { kind: "bank" as const, name: `${school.city} Community Bank`, tier: "Presenting Partner" },
+              { kind: "medical" as const, name: "Homefield Sports Medicine", tier: "Official Sports Medicine" },
+              { kind: "apparel" as const, name: "Game Plan Outfitters", tier: "Official Team Apparel" },
+            ].map((partner) => (
+              <Link
+                className="v2-sponsor-item"
+                href={schoolHref(school, "sponsors")}
+                key={partner.name}
+              >
+                <span className="sponsor-logo-badge">
+                  <SponsorLogo kind={partner.kind} />
+                </span>
+                <div>
+                  <strong>{partner.name}</strong>
+                  <small>{partner.tier}</small>
+                </div>
+                <i>OFFICIAL</i>
               </Link>
             ))}
           </div>

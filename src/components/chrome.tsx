@@ -133,7 +133,8 @@ export function SchoolFooter({ school }: { school: SchoolConfig }) {
           {school.features.coachDirectory && <Link href={`${root}/coaches`}>Coaches &amp; Staff</Link>}
           {school.features.registration && <Link href={`${root}/registration`}>Sports Registration</Link>}
           <Link href={`${root}/sponsors`}>Sponsors &amp; Partners</Link>
-          <Link href={`${root}/resources`}>Photos &amp; Resources</Link>
+          <Link href={`${root}/gallery`}>Photo Gallery</Link>
+          <Link href={`${root}/resources`}>Resources &amp; Forms</Link>
         </div>
         <div>
           <span className="eyebrow">Connect</span>

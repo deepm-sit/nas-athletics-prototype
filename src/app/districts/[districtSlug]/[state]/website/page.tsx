@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { districts, districtHref, schools } from "@/lib/data";
+import { DistrictHeroSlider } from "@/components/district-hero-slider";
 
 export const instant = false;
 
@@ -177,7 +178,7 @@ const DISTRICT_NEWS = [
     title: "Preparing Future-Ready Students Across Every Campus",
     summary:
       "District leadership highlights new STEM labs, literacy initiatives, and expanded student-athlete academic support.",
-    image: "/images/sports/spirit.jpg",
+    image: "/images/gallery/nano-volleyball.jpg",
   },
   {
     category: "Academic Calendar",
@@ -185,7 +186,7 @@ const DISTRICT_NEWS = [
     title: "2027 Spring Semester & Testing Schedule Released",
     summary:
       "Families can review upcoming teacher workdays, early release dates, and spring athletics registration deadlines.",
-    image: "/images/sports/basketball.jpg",
+    image: "/images/gallery/nano-tennis.jpg",
   },
   {
     category: "District Athletics",
@@ -193,7 +194,55 @@ const DISTRICT_NEWS = [
     title: "Winter Conference Championships & Student Recognition",
     summary:
       "Celebrating varsity and middle school teams representing our district with sportsmanship and academic excellence.",
-    image: "/images/sports/track.jpg",
+    image: "/images/gallery/nano-baseball.jpg",
+  },
+];
+
+const DISTRICT_ACHIEVEMENTS = [
+  { value: "140+", label: "AP & Dual-Enrollment Courses", detail: "College credit pathways on campus" },
+  { value: "85+", label: "Varsity & Middle School Teams", detail: "Fall, Winter & Spring competition" },
+  { value: "$18.4M", label: "Scholarships Awarded", detail: "Class of 2026 academic & athletic awards" },
+  { value: "60+", label: "Community & Booster Partners", detail: "Supporting classrooms and stadiums" },
+];
+
+const DISTRICT_STRATEGIC_PILLARS = [
+  {
+    code: "01",
+    title: "Academic Rigor & STEM",
+    detail: "1:1 student devices, robotics labs, and personalized literacy coaching.",
+  },
+  {
+    code: "02",
+    title: "Safe & Supportive Campuses",
+    detail: "Dedicated counselors, modern security systems, and whole-child wellness.",
+  },
+  {
+    code: "03",
+    title: "Championship Extracurriculars",
+    detail: "Competitive athletics, marching bands, JROTC, and visual arts showcases.",
+  },
+];
+
+const DISTRICT_GALLERY_HIGHLIGHTS = [
+  {
+    image: "/images/gallery/nano-football.jpg",
+    title: "Friday Night Stadium Action",
+    tag: "Varsity Football",
+  },
+  {
+    image: "/images/gallery/nano-baseball.jpg",
+    title: "Spring Diamond Playoffs",
+    tag: "Baseball",
+  },
+  {
+    image: "/images/gallery/nano-volleyball.jpg",
+    title: "Packed Home Gymnasiums",
+    tag: "Volleyball",
+  },
+  {
+    image: "/images/gallery/nano-tennis.jpg",
+    title: "Conference Court Finals",
+    tag: "Tennis",
   },
 ];
 
@@ -235,7 +284,7 @@ export default async function DistrictWebsitePage({
 
   const zoneHref = districtHref(district);
   const members = schools.filter((item) => item.districtId === district.id);
-  const featuredSchools = members.slice(0, 6);
+  const featuredSchools = members;
   const initials = district.name
     .split(/\s+/)
     .filter(Boolean)
@@ -269,49 +318,46 @@ export default async function DistrictWebsitePage({
         </div>
       </div>
 
-      {/* Immersive District Hero Banner */}
-      <section className="district-web-hero">
-        <div className="district-web-hero-bg" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/sports/spirit.jpg" alt="" />
+      {/* Animated District Announcement Ticker */}
+      <div className="district-ticker-bar" aria-label="District announcements">
+        <span className="district-ticker-badge">LIVE UPDATES</span>
+        <div className="district-ticker-track">
+          <div className="district-ticker-items">
+            <span>2027–28 Student Enrollment &amp; School Choice Open</span>
+            <i>•</i>
+            <span>Board of Education Meeting: Jan 25 at 6:00 PM</span>
+            <i>•</i>
+            <span>Spring Sports Physicals &amp; Eligibility Deadline: Feb 2</span>
+            <i>•</i>
+            <span>Explore Live Athletics Schedules &amp; Photo Galleries</span>
+            <i>•</i>
+            <span>2027–28 Student Enrollment &amp; School Choice Open</span>
+            <i>•</i>
+            <span>Board of Education Meeting: Jan 25 at 6:00 PM</span>
+          </div>
         </div>
-        <div className="container district-web-hero-inner">
-          <div className="district-web-hero-copy">
-            <span className="eyebrow">
-              {district.city}, {district.state} · Public School System
-            </span>
-            <h1>
-              Your Future. <em>Our Focus.</em>
-            </h1>
-            <p>
-              {district.name} is dedicated to providing a safe, supportive, and
-              rigorous learning environment that empowers all students to become
-              productive, responsible citizens and lifelong learners.
-            </p>
-            <div className="district-web-hero-actions">
-              <a className="button district-btn-amber" href="#quick-links">
-                Family &amp; Student Portals <span>→</span>
-              </a>
-              <Link className="button button-outline-light" href={zoneHref}>
-                Explore Athletics Zone <span>↗</span>
-              </Link>
-            </div>
-          </div>
+      </div>
 
-          <div className="district-web-hero-stats">
-            <div>
-              <strong>{members.length || district.schools}</strong>
-              <span>District Campuses</span>
+      {/* Animated Multi-Image District Hero Banner */}
+      <DistrictHeroSlider
+        districtName={district.name}
+        city={district.city}
+        state={district.state}
+        zoneHref={zoneHref}
+        campusCount={members.length || district.schools}
+        athleteCount={district.athletes}
+      />
+
+      {/* District Achievement Strip */}
+      <section className="district-impact-strip" aria-label="District achievements">
+        <div className="container district-impact-grid">
+          {DISTRICT_ACHIEVEMENTS.map((item) => (
+            <div className="district-impact-card" key={item.label}>
+              <strong>{item.value}</strong>
+              <b>{item.label}</b>
+              <small>{item.detail}</small>
             </div>
-            <div>
-              <strong>{district.athletes.toLocaleString()}+</strong>
-              <span>Student-Athletes</span>
-            </div>
-            <div>
-              <strong>100%</strong>
-              <span>Connected Community</span>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -415,7 +461,7 @@ export default async function DistrictWebsitePage({
       <section id="mission" className="district-web-mission">
         <div className="container district-mission-grid">
           <div className="district-mission-copy">
-            <span className="eyebrow">Vision &amp; Leadership</span>
+            <span className="eyebrow">Vision &amp; Strategic Plan</span>
             <h2>Empowering Every Student, Every Day.</h2>
             <p>
               &ldquo;Through strong partnerships between families, educators,
@@ -423,6 +469,17 @@ export default async function DistrictWebsitePage({
               rigor, campus safety, and extracurricular excellence across every
               grade band.&rdquo;
             </p>
+            <div className="district-pillars-list">
+              {DISTRICT_STRATEGIC_PILLARS.map((pillar) => (
+                <div className="district-pillar-item" key={pillar.code}>
+                  <span>{pillar.code}</span>
+                  <div>
+                    <strong>{pillar.title}</strong>
+                    <small>{pillar.detail}</small>
+                  </div>
+                </div>
+              ))}
+            </div>
             <div className="district-mission-badges">
               <span>21st-Century Learning</span>
               <span>Student Safety First</span>
@@ -432,7 +489,7 @@ export default async function DistrictWebsitePage({
           <div className="district-mission-media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/sports/football.jpg"
+              src="/images/gallery/nano-football.jpg"
               alt={`${district.name} campus and stadium`}
             />
           </div>
@@ -489,6 +546,38 @@ export default async function DistrictWebsitePage({
               View Athletics Schedules <span>→</span>
             </Link>
           </aside>
+        </div>
+      </section>
+
+      {/* District Campus Gallery Highlights */}
+      <section className="district-gallery-strip">
+        <div className="container">
+          <div className="district-web-head">
+            <div>
+              <span className="eyebrow">Campus &amp; Stadium Life</span>
+              <h2>District Photo Highlights</h2>
+            </div>
+            <Link className="text-link" href={featuredSchools[0] ? `/schools/${featuredSchools[0].slug}/gallery` : zoneHref}>
+              Open full school galleries <span>→</span>
+            </Link>
+          </div>
+          <div className="district-gallery-grid">
+            {DISTRICT_GALLERY_HIGHLIGHTS.map((item) => (
+              <Link
+                key={item.title}
+                className="district-gallery-tile"
+                href={featuredSchools[0] ? `/schools/${featuredSchools[0].slug}/gallery` : zoneHref}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.image} alt={item.title} />
+                <span className="district-gallery-scrim" aria-hidden="true" />
+                <div className="district-gallery-copy">
+                  <small>{item.tag}</small>
+                  <strong>{item.title}</strong>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

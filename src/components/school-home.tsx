@@ -99,7 +99,10 @@ export function SchoolHome({
   const directoryHref = school.features.coachDirectory ? "coaches" : "resources";
   const featuredEvent = events.find((event) => event.status === "upcoming") ?? events[0];
   const announcement = announcementOverride ?? stories[1] ?? stories[0];
-  const upcomingEvents = events.filter((event) => event.status === "upcoming").slice(0, 3);
+  const upcomingEvents = [
+    ...events.filter((event) => event.status === "upcoming"),
+    ...events.filter((event) => event.status !== "upcoming"),
+  ].slice(0, 4);
   const baseMedia = getSchoolMediaSet(school);
   const mediaSet = mediaOverrides
     ? {
@@ -119,10 +122,6 @@ export function SchoolHome({
     <main id="main-content" className="school-main school-home-v2">
       {/* 2. School Branding Banner (Immersive Full-Width Hero) */}
       <section className="athletics-hero">
-        <div className="athletics-hero-backdrop" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mediaSet.heroBackdrop} alt="" />
-        </div>
         <div className="athletics-hero-art" aria-hidden="true">
           <div className="hero-light hero-light-one" />
           <div className="hero-light hero-light-two" />
@@ -164,7 +163,7 @@ export function SchoolHome({
                 <i>/</i>
                 <Link href={schoolHref(school, "news")}>News</Link>
                 <i>/</i>
-                <Link href={schoolHref(school, "resources")}>Photos</Link>
+                <Link href={schoolHref(school, "gallery")}>Photos</Link>
               </div>
             </div>
 
@@ -507,17 +506,17 @@ export function SchoolHome({
                   <p>Explore the play-by-play from {mascotLabel} athletics.</p>
                 </div>
               </div>
-              <Link className="gallery-all-btn" href={schoolHref(school, "resources")}>
+              <Link className="gallery-all-btn" href={schoolHref(school, "gallery")}>
                 View all photos <b>→</b>
               </Link>
             </div>
             <div className="gallery-card-grid">
-              {mediaSet.galleryItems.map((item, index) => {
+              {mediaSet.galleryItems.slice(0, 3).map((item, index) => {
                 const category = stories[index]?.category ?? item.fallbackCategory;
                 return (
                   <Link
                     className={`gallery-card gallery-card-${index}`}
-                    href={schoolHref(school, "resources")}
+                    href={schoolHref(school, "gallery")}
                     key={item.title}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
