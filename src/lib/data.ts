@@ -54,7 +54,7 @@ export interface SchoolConfig {
     headingFont: string;
     bodyFont: string;
     appearance: "light" | "dark";
-    layout: "sports-first" | "news-first" | "information-first";
+    layout: "sports-first" | "news-first" | "information-first" | "showcase";
   };
   features: Record<SchoolFeature, boolean>;
   navigation: NavigationItem[];

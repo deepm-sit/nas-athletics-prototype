@@ -103,16 +103,16 @@ export function SchoolHome({
   const baseMedia = getSchoolMediaSet(school);
   const mediaSet = mediaOverrides
     ? {
-        ...baseMedia,
-        heroBackdrop: mediaOverrides.heroBackdrop || baseMedia.heroBackdrop,
-        storyImages: mediaOverrides.storyImages?.length
-          ? mediaOverrides.storyImages
-          : baseMedia.storyImages,
-        galleryItems: baseMedia.galleryItems.map((item, idx) => ({
-          ...item,
-          image: mediaOverrides.galleryImages?.[idx] || item.image,
-        })),
-      }
+      ...baseMedia,
+      heroBackdrop: mediaOverrides.heroBackdrop || baseMedia.heroBackdrop,
+      storyImages: mediaOverrides.storyImages?.length
+        ? mediaOverrides.storyImages
+        : baseMedia.storyImages,
+      galleryItems: baseMedia.galleryItems.map((item, idx) => ({
+        ...item,
+        image: mediaOverrides.galleryImages?.[idx] || item.image,
+      })),
+    }
     : baseMedia;
 
   return (
@@ -243,6 +243,38 @@ export function SchoolHome({
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* Advertisement Banner (Below Hero Banner) */}
+      <section className="school-top-ad-band" aria-label="Featured advertisement">
+        <Link className="school-partner-banner" href={schoolHref(school, "sponsors")}>
+          <span className="partner-logo">
+            <TeamCrest school={school} compact />
+            <b>
+              NAS
+              <br />
+              <small>ATHLETICS</small>
+            </b>
+          </span>
+          <strong>
+            Your brand. Every
+            <br />
+            game. Every screen.
+          </strong>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="partner-banner-photo"
+            src={getSportMedia("Football").image}
+            alt={`${school.shortName} athletics stadium`}
+          />
+          <span className="partner-copy">
+            <b>Support {school.shortName} athletics</b>
+            <small>Explore sponsorship packages and local partnerships</small>
+            <i>
+              View packages <span>→</span>
+            </i>
+          </span>
+        </Link>
       </section>
 
       {/* 3. Announcements & Featured Events */}
@@ -507,67 +539,39 @@ export function SchoolHome({
         </section>
       )}
 
-      {/* 7. Brand Advertisements & Official Partners */}
+      {/* 7. Local Community Partners */}
       <section className="school-advertisements-section">
         <div className="ad-section-head">
           <div>
             <span className="section-kicker">Community powered</span>
-            <h2>Brand advertisements &amp; partners</h2>
+            <h2>Official local partners</h2>
           </div>
           <p>Local partners help make every season possible for our student-athletes.</p>
         </div>
-        <Link className="school-partner-banner" href={schoolHref(school, "sponsors")}>
-          <span className="partner-logo">
-            <TeamCrest school={school} compact />
-            <b>
-              NAS
-              <br />
-              <small>ATHLETICS</small>
-            </b>
-          </span>
-          <strong>
-            Your brand. Every
-            <br />
-            game. Every screen.
-          </strong>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="partner-banner-photo"
-            src={getSportMedia("Football").image}
-            alt={`${school.shortName} athletics stadium`}
-          />
-          <span className="partner-copy">
-            <b>Support {school.shortName} athletics</b>
-            <small>Explore sponsorship packages and local partnerships</small>
-            <i>
-              View packages <span>→</span>
-            </i>
-          </span>
-        </Link>
         <div className="local-sponsor-grid">
           {(sponsorsOverride && sponsorsOverride.length >= 3
             ? sponsorsOverride.map((s, idx) => ({
-                kind: (["bank", "medical", "apparel"] as const)[idx % 3],
-                name: s.name,
-                tier: s.tier,
-              }))
+              kind: (["bank", "medical", "apparel"] as const)[idx % 3],
+              name: s.name,
+              tier: s.tier,
+            }))
             : [
-                {
-                  kind: "bank" as const,
-                  name: sponsorsOverride?.[0]?.name ?? `${school.city} Community Bank`,
-                  tier: sponsorsOverride?.[0]?.tier ?? "Presenting partner",
-                },
-                {
-                  kind: "medical" as const,
-                  name: sponsorsOverride?.[1]?.name ?? "Homefield Sports Medicine",
-                  tier: sponsorsOverride?.[1]?.tier ?? "Official sports medicine",
-                },
-                {
-                  kind: "apparel" as const,
-                  name: sponsorsOverride?.[2]?.name ?? "Game Plan Outfitters",
-                  tier: sponsorsOverride?.[2]?.tier ?? "Team apparel partner",
-                },
-              ]
+              {
+                kind: "bank" as const,
+                name: sponsorsOverride?.[0]?.name ?? `${school.city} Community Bank`,
+                tier: sponsorsOverride?.[0]?.tier ?? "Presenting partner",
+              },
+              {
+                kind: "medical" as const,
+                name: sponsorsOverride?.[1]?.name ?? "Homefield Sports Medicine",
+                tier: sponsorsOverride?.[1]?.tier ?? "Official sports medicine",
+              },
+              {
+                kind: "apparel" as const,
+                name: sponsorsOverride?.[2]?.name ?? "Game Plan Outfitters",
+                tier: sponsorsOverride?.[2]?.tier ?? "Team apparel partner",
+              },
+            ]
           ).map((partner) => (
             <Link
               className="local-sponsor-card"

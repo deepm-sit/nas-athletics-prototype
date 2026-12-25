@@ -8,6 +8,8 @@ import {
   type SchoolMediaOverrides,
 } from "@/lib/admin-demo";
 import { SchoolHome } from "@/components/school-home";
+import { SchoolHomeShowcase } from "@/components/school-home-v2";
+import { LAYOUT_PREF_KEY } from "@/components/school-switch";
 
 function colorBrightness(hex: string) {
   const value = hex.replace("#", "");
@@ -74,6 +76,33 @@ export function SchoolHomeLive({
   const [mediaOverrides, setMediaOverrides] = useState<SchoolMediaOverrides | undefined>(
     undefined,
   );
+  const [layoutMode, setLayoutMode] = useState<"classic" | "showcase">(
+    school.theme.layout === "showcase" ? "showcase" : "classic",
+  );
+
+  useEffect(() => {
+    const syncLayout = () => {
+      try {
+        const pref = window.localStorage.getItem(LAYOUT_PREF_KEY);
+        if (pref === "classic" || pref === "showcase") {
+          setLayoutMode(pref);
+          return;
+        }
+      } catch { /* ignore */ }
+    };
+    syncLayout();
+    const onLayoutEvent = (e: Event) => {
+      const detail = (e as CustomEvent<"classic" | "showcase">).detail;
+      if (detail === "classic" || detail === "showcase") setLayoutMode(detail);
+    };
+    window.addEventListener("nas-layout-change", onLayoutEvent);
+    return () => window.removeEventListener("nas-layout-change", onLayoutEvent);
+  }, []);
+
+  useEffect(() => {
+    const rootEl = document.querySelector<HTMLElement>(".school-site");
+    if (rootEl) rootEl.setAttribute("data-layout", layoutMode);
+  }, [layoutMode]);
 
   useEffect(() => {
     const sync = () => {
@@ -170,11 +199,27 @@ export function SchoolHomeLive({
       if (store.mediaOverrides?.[school.id]) {
         setMediaOverrides(store.mediaOverrides[school.id]);
       }
+      if (matched?.theme?.layout === "showcase") {
+        const pref = window.localStorage.getItem(LAYOUT_PREF_KEY);
+        if (!pref) setLayoutMode("showcase");
+      }
     };
     sync();
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, [events, school.id]);
+
+  if (layoutMode === "showcase") {
+    return (
+      <SchoolHomeShowcase
+        school={liveSchool}
+        events={liveEvents}
+        news={liveNews}
+        mediaOverrides={mediaOverrides}
+        announcementOverride={announcementOverride}
+      />
+    );
+  }
 
   return (
     <SchoolHome

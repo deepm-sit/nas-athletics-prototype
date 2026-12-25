@@ -10168,3 +10168,1524 @@ body {
   transform: rotate(-135deg);
   margin-bottom: -1px;
 }
+
+/* ==========================================================================
+   LAYOUT VERSION SWITCHER (V1 / V2) & SHOWCASE V2 TEMPLATE
+   ========================================================================== */
+
+.layout-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  gap: 2px;
+}
+.layout-switch-pill button {
+  min-height: 32px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+.layout-switch-pill button.is-active {
+  background: var(--school-accent);
+  color: #0d1726;
+}
+@media (max-width: 640px) {
+  .layout-switch-pill button {
+    min-height: 26px;
+    padding: 0 7px;
+    font-size: 9px;
+  }
+}
+
+.school-showcase-v2 {
+  background: #f5f5f2;
+  color: #131c26;
+}
+
+/* District Zone Crest Strip */
+.v2-zone-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #d9ddd7;
+}
+.v2-zone-inner {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 0;
+}
+.v2-zone-label {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #131c26;
+  white-space: nowrap;
+}
+.v2-zone-crests {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.v2-zone-crests::-webkit-scrollbar {
+  display: none;
+}
+.v2-zone-crest-btn {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  display: grid;
+  place-items: center;
+}
+.v2-zone-crest-btn .team-crest-compact {
+  width: 28px;
+}
+.v2-zone-crest-btn.is-active {
+  background: var(--school-soft);
+  border-color: var(--school-primary);
+}
+.v2-zone-active-name {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+  white-space: nowrap;
+}
+
+/* 1. Dramatic Mascot Hero */
+.v2-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 44px 0 46px;
+  background: var(--school-slate, #0b2c20);
+  color: #ffffff;
+  overflow: hidden;
+}
+.v2-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+.v2-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+.v2-hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 74% 35%, color-mix(in srgb, var(--school-primary), transparent 28%), transparent 56%),
+    linear-gradient(125deg, rgba(5, 18, 13, 0.92) 0%, color-mix(in srgb, var(--school-mid), transparent 24%) 58%, rgba(5, 18, 13, 0.9) 100%);
+}
+.v2-hero-mascot-stage {
+  position: absolute;
+  top: 22px;
+  right: max(40px, calc((100vw - 1360px) / 2 + 40px));
+  z-index: -1;
+  opacity: 0.42;
+  pointer-events: none;
+}
+.v2-hero-mascot-stage .team-crest {
+  width: min(30vw, 310px);
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+.v2-hero-school {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #e2e8f0;
+}
+.v2-hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(54px, 6.8vw, 98px);
+  line-height: 0.85;
+  display: grid;
+}
+.v2-hero-title span {
+  color: #ffffff;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+.v2-hero-title em {
+  margin-left: 24px;
+  font-size: 0.62em;
+  font-style: italic;
+  color: var(--school-accent);
+}
+.v2-hero-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #e2e8f0;
+}
+.v2-hero-sublinks i {
+  font-style: normal;
+  color: var(--school-accent);
+}
+.v2-hero-sublinks a:hover {
+  color: var(--school-accent);
+}
+
+.v2-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.v2-hero-feature {
+  position: relative;
+  min-height: 240px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  background: #0d1726;
+}
+.v2-hero-feature > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.v2-hero-feature:hover > img {
+  transform: scale(1.05);
+}
+.v2-hero-feature-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 14, 24, 0.1) 0%, rgba(6, 14, 24, 0.88) 100%);
+}
+.v2-hero-feature-crest {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 38px;
+}
+.v2-hero-feature-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  padding-right: 48px;
+  color: #ffffff;
+}
+.v2-hero-feature-copy strong {
+  font-size: 20px;
+  line-height: 1.15;
+}
+.v2-hero-feature-copy small {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.v2-circle-arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0d1726;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.v2-hero-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.v2-action-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: color-mix(in srgb, var(--school-slate-light), transparent 16%);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+.v2-action-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--school-accent);
+}
+.v2-tile-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--school-accent);
+  flex: 0 0 auto;
+}
+.v2-tile-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+.v2-action-tile strong {
+  font-size: 14px;
+  line-height: 1.2;
+}
+.v2-action-tile b {
+  margin-left: auto;
+  font-size: 18px;
+  color: var(--school-accent);
+}
+.v2-ad-promo-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(125deg, #0b3c75, #09264d);
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: stretch;
+}
+.v2-ad-promo-copy {
+  padding: 14px;
+  display: grid;
+  gap: 4px;
+  align-content: center;
+}
+.v2-caa-badge {
+  font-size: 9px;
+  font-weight: 900;
+  color: var(--school-accent);
+  letter-spacing: 0.8px;
+}
+.v2-ad-promo-copy strong {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.v2-ad-promo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* 2. Full-Width CAA / Partner Banner */
+.v2-banner-wrap {
+  padding: 26px 0;
+  background: #f5f5f2;
+}
+.v2-partner-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 180px 1.2fr 1fr;
+  align-items: stretch;
+  min-height: 108px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #d5dbd7;
+  background: #0b3a73;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+.v2-partner-left {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  color: #0b3a73;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+.v2-partner-left b {
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 0.9;
+}
+.v2-partner-left small {
+  display: block;
+  font: 800 7px var(--body);
+  letter-spacing: 1px;
+}
+.v2-partner-headline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  font-family: var(--display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1;
+}
+.v2-partner-photo {
+  position: absolute;
+  inset: 0;
+  left: 180px;
+  width: calc(100% - 180px);
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+.v2-partner-right {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: linear-gradient(90deg, rgba(11, 58, 115, 0.85), #092c58);
+}
+.v2-partner-right small {
+  font-size: 11px;
+  color: #dbeafe;
+}
+.v2-partner-right i {
+  width: fit-content;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #092c58;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+/* 3. Catch the Mascot in Action (4-Card Video Row) */
+.v2-video-section {
+  padding: 36px 0 44px;
+  background: #f5f5f2;
+}
+.v2-video-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.v2-video-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.v2-nfhs-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--school-mid);
+  color: #ffffff;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 15px;
+}
+.v2-video-title-wrap h2 {
+  margin: 0 0 2px;
+  font-size: clamp(24px, 3vw, 34px);
+  color: var(--school-mid);
+}
+.v2-video-title-wrap small {
+  font-size: 12px;
+  color: #64748b;
+}
+.v2-view-all-pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--school-mid);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+}
+.v2-video-carousel-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 12px;
+}
+.v2-carousel-nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+}
+.v2-video-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.v2-video-card {
+  appearance: none;
+  padding: 0;
+  border: 1px solid #e2e4e0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  align-content: start;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.v2-video-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+}
+.v2-video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  display: block;
+  background: #0d1726;
+}
+.v2-video-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v2-video-sport-pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(13, 23, 38, 0.85);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+}
+.v2-video-sport-pill svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: var(--school-accent);
+  stroke-width: 2;
+}
+.v2-video-play-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0d1726;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+}
+.v2-video-body {
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+.v2-video-body strong {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #131c26;
+}
+.v2-video-body small {
+  font-size: 11px;
+  color: #64748b;
+}
+.v2-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+.v2-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+.v2-dots span.is-active {
+  background: var(--school-mid);
+}
+
+/* 4. Mascot News Horizontal Strip */
+.v2-news-section {
+  padding: 42px 0;
+  background: #ffffff;
+  border-top: 1px solid #e2e4e0;
+}
+.v2-news-inner {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+.v2-news-wordmark {
+  display: grid;
+  font-family: var(--display);
+  font-size: 32px;
+  line-height: 0.9;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.v2-news-wordmark span {
+  color: var(--school-mid);
+}
+.v2-news-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.v2-news-card {
+  display: grid;
+  gap: 8px;
+}
+.v2-news-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e4e0;
+}
+.v2-news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v2-news-card strong {
+  font-size: 13px;
+  line-height: 1.3;
+  color: #131c26;
+}
+.v2-news-all-btn {
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--school-mid);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* 5. Latest Photo Galleries Angled Band */
+.v2-gallery-section {
+  padding: 48px 0;
+  background: linear-gradient(125deg, var(--school-slate, #0b2c20), var(--school-mid, #14533f));
+  color: #ffffff;
+}
+.v2-gallery-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  align-items: center;
+  gap: 32px;
+}
+.v2-gallery-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.v2-gallery-icon {
+  width: 48px;
+  height: 48px;
+  color: #ffffff;
+  flex: 0 0 auto;
+}
+.v2-gallery-icon svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.v2-gallery-left h2 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 0.95;
+}
+.v2-gallery-left h2 em {
+  font-style: italic;
+  color: var(--school-accent);
+}
+.v2-gallery-left p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+.v2-gallery-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--school-accent);
+  color: #0d1726;
+  font-size: 11px;
+  font-weight: 900;
+}
+.v2-gallery-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.v2-gallery-card {
+  position: relative;
+  min-height: 156px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+}
+.v2-gallery-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v2-gallery-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 18, 13, 0.2), rgba(6, 18, 13, 0.88));
+}
+.v2-gallery-card-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  color: #ffffff;
+}
+.v2-gallery-pill {
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--school-accent);
+  color: #0d1726;
+  font-size: 9px;
+  font-weight: 900;
+}
+.v2-gallery-card-content strong {
+  font-size: 14px;
+}
+
+/* 6. Follow the Mascot Social Mosaic */
+.v2-social-section {
+  padding: 36px 0 44px;
+  background: #ffffff;
+}
+.v2-social-inner {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.v2-social-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.v2-ig-icon {
+  font-size: 28px;
+  color: var(--school-mid);
+}
+.v2-social-brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+}
+.v2-social-brand strong {
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 0.95;
+}
+.v2-social-right {
+  display: grid;
+  gap: 14px;
+}
+.v2-social-profile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.v2-social-profile-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.v2-social-profile-id .team-crest-compact {
+  width: 38px;
+}
+.v2-social-profile-id b {
+  display: block;
+  font-size: 13px;
+}
+.v2-social-profile-id small {
+  font-size: 11px;
+  color: #64748b;
+}
+.v2-ig-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 11px;
+  font-weight: 800;
+}
+.v2-social-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.v2-social-photo {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e4e0;
+}
+.v2-social-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 1020px) {
+  .v2-hero-grid,
+  .v2-partner-banner,
+  .v2-news-inner,
+  .v2-gallery-inner,
+  .v2-social-inner {
+    grid-template-columns: 1fr;
+  }
+  .v2-partner-photo {
+    display: none;
+  }
+  .v2-video-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v2-social-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .v2-zone-active-name {
+    display: none;
+  }
+  .v2-hero-tiles,
+  .v2-video-grid-4,
+  .v2-news-cards-3,
+  .v2-gallery-cards-3 {
+    grid-template-columns: 1fr;
+  }
+  .v2-video-carousel-row {
+    grid-template-columns: 1fr;
+  }
+  .v2-carousel-nav {
+    display: none;
+  }
+  .v2-social-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* === V2 Showcase Skewed Athletic Header Buttons (Tickets & Watch) === */
+.btn-v2-icon-ticket,
+.btn-v2-icon-play {
+  display: none;
+}
+
+.school-site[data-layout="showcase"] .school-ctas .button {
+  transform: skewX(-12deg);
+  border-radius: 7px;
+  min-height: 40px;
+  padding: 0 18px;
+  gap: 8px;
+  font-family: var(--school-heading-font, Impact, sans-serif);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.school-site[data-layout="showcase"] .school-ctas .button > * {
+  transform: skewX(12deg);
+}
+.school-site[data-layout="showcase"] .school-ctas .button-outline {
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  background: rgba(8, 28, 21, 0.65);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.school-site[data-layout="showcase"] .school-ctas .button-outline:hover {
+  transform: skewX(-12deg) translateY(-2px);
+  border-color: var(--school-accent);
+}
+.school-site[data-layout="showcase"] .btn-v2-icon-ticket {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+
+.school-site[data-layout="showcase"] .school-ctas .button-primary {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--school-accent), #ffffff 20%) 0%, var(--school-accent) 100%);
+  color: #0d1726;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.school-site[data-layout="showcase"] .school-ctas .button-primary:hover {
+  transform: skewX(-12deg) translateY(-2px);
+  filter: brightness(1.06);
+}
+.school-site[data-layout="showcase"] .btn-v2-icon-play {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--school-dark, #0d1726);
+  color: var(--school-accent);
+  font-size: 9px;
+  padding-left: 2px;
+}
+.school-site[data-layout="showcase"] .btn-v1-arrow {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .school-site[data-layout="showcase"] .school-ctas .button {
+    min-height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}
+
+/* === Top Advertisement Band (Below Header in V1 & V2) === */
+.school-top-ad-band {
+  padding: 18px 0;
+  background: #f4f3ed;
+  border-bottom: 1px solid #dcdad2;
+}
+.v2-banner-top {
+  padding: 16px 0;
+  background: #f4f5f2;
+  border-bottom: 1px solid #d9ddd7;
+}
+
+/* === V2 Upcoming Schedule Bar (Matches Reference Screenshot) === */
+.v2-schedule-wrap {
+  padding: 20px 0 8px;
+  background: #f5f5f2;
+}
+.v2-schedule-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr) 128px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px 28px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--school-slate, #0b3a29) 0%, var(--school-mid, #104e38) 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+.v2-schedule-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.v2-schedule-cal-icon {
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  color: #ffffff;
+  flex: 0 0 auto;
+}
+.v2-schedule-cal-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.v2-schedule-title small {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.6px;
+  color: #e2e8f0;
+}
+.v2-schedule-title h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 0.92;
+  font-style: italic;
+  color: #ffffff;
+}
+.v2-schedule-title span {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.8px;
+  color: #cbd5e1;
+}
+.v2-schedule-swoosh {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--school-accent), transparent);
+}
+
+.v2-schedule-cards-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.v2-schedule-card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 10px 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #131c26;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.v2-schedule-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+}
+.v2-schedule-pill {
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--school-mid, #0b3a29);
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v2-schedule-matchup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.v2-schedule-matchup .team-crest-compact,
+.v2-schedule-matchup .opponent-crest {
+  width: 34px;
+}
+.v2-schedule-matchup b {
+  font-size: 11px;
+  font-weight: 900;
+  color: #334155;
+}
+.v2-schedule-meta {
+  width: 100%;
+  display: grid;
+  gap: 3px;
+  padding-left: 2px;
+}
+.v2-schedule-meta span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v2-schedule-all-tile {
+  height: 100%;
+  min-height: 138px;
+  padding: 14px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.v2-schedule-all-tile:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: var(--school-accent);
+}
+.v2-schedule-all-tile svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.v2-schedule-all-tile strong {
+  font-family: var(--display);
+  font-size: 14px;
+  line-height: 1.05;
+  letter-spacing: 0.4px;
+}
+.v2-schedule-all-tile span {
+  font-size: 16px;
+  color: var(--school-accent);
+}
+.v2-schedule-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+.v2-schedule-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+.v2-schedule-dots span.is-active {
+  background: #ffffff;
+}
+
+@media (max-width: 1120px) {
+  .v2-schedule-bar {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .v2-schedule-cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v2-schedule-all-tile {
+    min-height: 0;
+    grid-auto-flow: column;
+    padding: 12px 16px;
+  }
+}
+@media (max-width: 640px) {
+  .v2-schedule-cards-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === V2 Showcase Header Polish (Single-Line Nav + Deep Dark Header) === */
+.school-head-inner nav > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.school-site[data-layout="showcase"] .school-header {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--school-dark, #071b14), #000000 35%) 0%,
+    var(--school-slate, #0c2b20) 50%,
+    color-mix(in srgb, var(--school-dark, #071b14), #000000 35%) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.school-site[data-layout="showcase"] .school-head-inner {
+  min-height: 72px;
+  gap: 18px;
+}
+.school-site[data-layout="showcase"] .school-brand {
+  flex: 0 0 auto;
+  gap: 10px;
+}
+.school-site[data-layout="showcase"] .school-brand .team-crest-compact {
+  width: 42px;
+}
+.school-site[data-layout="showcase"] .school-brand strong {
+  font-size: 18px;
+  white-space: nowrap;
+}
+.school-site[data-layout="showcase"] .school-brand small {
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  color: #cbd5e1;
+}
+.school-site[data-layout="showcase"] .school-head-inner nav {
+  gap: 20px;
+  margin-left: 12px;
+  margin-right: auto;
+}
+.school-site[data-layout="showcase"] .school-head-inner nav > a,
+.school-site[data-layout="showcase"] .school-head-inner nav .sports-menu-trigger {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+}
+.school-site[data-layout="showcase"] .school-ctas {
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.school-site[data-layout="showcase"] .school-ctas .school-selector {
+  min-height: 38px;
+  padding: 0 10px;
+  gap: 6px;
+}
+.school-site[data-layout="showcase"] .school-ctas .school-selector > span {
+  display: none;
+}
+.school-site[data-layout="showcase"] .school-ctas .school-selector select {
+  max-width: 145px;
+  font-size: 11px;
+}
+
+/* === V2 Angled / Cross Effect on White District Zone Bar === */
+.v2-zone-bar {
+  position: relative;
+  z-index: 25;
+  background: transparent;
+  border-bottom: 0;
+  margin-top: -12px;
+  margin-bottom: -18px;
+  padding: 0 16px;
+  pointer-events: none;
+}
+.v2-zone-inner {
+  pointer-events: auto;
+  min-height: 48px;
+  padding: 6px 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #eff2ef 100%);
+  clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+.v2-zone-crest-btn.is-active {
+  transform: skewX(-12deg);
+  border-radius: 4px;
+}
+.v2-zone-crest-btn.is-active > * {
+  transform: skewX(12deg);
+}
+.v2-hero {
+  padding-top: 58px;
+}
+
+@media (max-width: 640px) {
+  .v2-zone-bar {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+  .v2-zone-inner {
+    clip-path: none;
+    padding: 6px 12px;
+    box-shadow: none;
+  }
+  .v2-hero {
+    padding-top: 32px;
+  }
+}
+
+/* === V2 District Zone Bar Embedded Inside Hero Banner === */
+.v2-hero {
+  padding-top: 14px;
+}
+.v2-zone-bar {
+  margin: 0 0 26px;
+  padding: 0 16px;
+  background: transparent;
+}
+.v2-zone-inner {
+  width: min(1240px, 100%);
+}
+
+/* === V2 White Bar Between Header & Hero with Smooth Curved Skew === */
+.v2-hero {
+  overflow: visible;
+  padding-top: 0;
+}
+.v2-hero-bg,
+.v2-hero-glow,
+.v2-hero-mascot-stage {
+  overflow: hidden;
+}
+.v2-zone-bar {
+  position: relative;
+  z-index: 65;
+  transform: translateY(-22px);
+  margin-bottom: 4px;
+  padding: 0 24px;
+}
+.v2-zone-inner {
+  width: min(1220px, 100%);
+  min-height: 46px;
+  padding: 6px 26px;
+  clip-path: none;
+  border-radius: 10px;
+  transform: skewX(-16deg);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+.v2-zone-inner > * {
+  transform: skewX(16deg);
+}
+.v2-zone-crest-btn.is-active {
+  transform: skewX(-8deg);
+  border-radius: 6px;
+}
+.v2-zone-crest-btn.is-active > * {
+  transform: skewX(8deg);
+}
+
+@media (max-width: 640px) {
+  .v2-zone-bar {
+    transform: none;
+    margin-bottom: 18px;
+    padding: 0;
+  }
+  .v2-zone-inner {
+    transform: none;
+    border-radius: 0;
+    padding: 6px 12px;
+  }
+  .v2-zone-inner > * {
+    transform: none;
+  }
+}
+
+/* === Fix Stacking Order: Header (10) < V2 Zone Bar (30) < Sports Mega-Menu (80) === */
+.school-site[data-layout="showcase"] .school-header {
+  z-index: auto;
+}
+.school-site[data-layout="showcase"] .school-head-inner {
+  position: relative;
+  z-index: 10;
+}
+.v2-hero {
+  isolation: auto;
+  z-index: auto;
+}
+.v2-hero-bg {
+  z-index: 0;
+}
+.v2-hero-glow {
+  z-index: 1;
+}
+.v2-hero-mascot-stage {
+  z-index: 2;
+}
+.v2-hero-inner {
+  position: relative;
+  z-index: 3;
+}
+.v2-zone-bar {
+  z-index: 30;
+  transform: translateY(-23px);
+}
+.school-site[data-layout="showcase"] .sports-mega-menu.sports-mega-full {
+  z-index: 80;
+}
+
+/* === V2 Taller Main Header & Breathing Room Above White Zone Bar === */
+.school-site[data-layout="showcase"] .school-head-inner {
+  min-height: 98px;
+  padding-bottom: 16px;
+}
+.v2-zone-bar {
+  transform: translateY(-20px);
+}
+@media (max-width: 640px) {
+  .school-site[data-layout="showcase"] .school-head-inner {
+    min-height: 70px;
+    padding-bottom: 0;
+  }
+}
+
+/* === V2 Enhanced Curves Across All Components & Taller Hero Banner === */
+.v2-hero {
+  min-height: 680px;
+  padding-bottom: 64px;
+}
+.v2-hero-mascot-stage .team-crest {
+  width: min(32vw, 370px);
+}
+.v2-hero-feature {
+  min-height: 300px;
+  border-radius: 22px;
+}
+.v2-action-tile,
+.v2-ad-promo-tile {
+  min-height: 142px;
+  border-radius: 18px;
+}
+.v2-zone-inner {
+  border-radius: 14px;
+}
+.v2-partner-banner {
+  border-radius: 20px;
+  min-height: 124px;
+}
+.v2-schedule-bar {
+  border-radius: 22px;
+}
+.v2-schedule-card,
+.v2-schedule-all-tile {
+  border-radius: 16px;
+}
+.v2-video-card {
+  border-radius: 18px;
+}
+.v2-news-thumb {
+  border-radius: 16px;
+}
+.v2-gallery-section {
+  border-radius: 28px;
+  margin: 0 16px;
+}
+.v2-gallery-card {
+  border-radius: 18px;
+  min-height: 176px;
+}
+.v2-social-photo {
+  border-radius: 16px;
+}
+.v2-ig-btn {
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .v2-hero {
+    min-height: 0;
+    padding-bottom: 40px;
+  }
+  .v2-hero-feature {
+    min-height: 240px;
+    border-radius: 18px;
+  }
+  .v2-action-tile,
+  .v2-ad-promo-tile {
+    min-height: 92px;
+    border-radius: 14px;
+  }
+  .v2-gallery-section {
+    border-radius: 20px;
+    margin: 0 8px;
+  }
+}
+
+/* ==========================================================================
+   BRIGHT & VIBRANT SCHOOL THEME OVERRIDES (V1 & V2)
+   ========================================================================== */
+
+.school-site {
+  --school-bright: color-mix(in srgb, var(--school-primary), #ffffff 18%);
+  --school-mid: color-mix(in srgb, var(--school-primary), #ffffff 6%);
+  --school-slate: color-mix(in srgb, var(--school-primary), var(--school-dark, var(--school-secondary)) 34%);
+  --school-slate-light: color-mix(in srgb, var(--school-primary), #ffffff 24%);
+}
+
+/* Bright Headers (V1 & V2) */
+.school-header,
+.school-site[data-layout="showcase"] .school-header {
+  background: linear-gradient(90deg, var(--school-slate) 0%, var(--school-primary) 50%, var(--school-bright) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.sports-mega-menu.sports-mega-full {
+  background: var(--school-slate);
+}
+
+/* Bright V1 Hero */
+.athletics-hero {
+  background: var(--school-primary);
+}
+.athletics-hero::before {
+  background:
+    radial-gradient(ellipse at 78% 28%, color-mix(in srgb, var(--school-accent), transparent 52%), transparent 54%),
+    linear-gradient(110deg, color-mix(in srgb, var(--school-slate), transparent 12%) 0%, color-mix(in srgb, var(--school-primary), transparent 22%) 55%, color-mix(in srgb, var(--school-bright), transparent 18%) 100%);
+}
+.athletics-hero-backdrop img {
+  opacity: 0.44;
+}
+.athletics-action-tile {
+  background: color-mix(in srgb, var(--school-primary), #ffffff 14%);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+.athletics-action-tile:hover {
+  background: color-mix(in srgb, var(--school-bright), #ffffff 10%);
+}
+
+/* Bright V2 Hero */
+.v2-hero {
+  background: var(--school-primary);
+}
+.v2-hero-bg img {
+  opacity: 0.45;
+}
+.v2-hero-glow {
+  background:
+    radial-gradient(ellipse at 74% 35%, color-mix(in srgb, var(--school-accent), transparent 55%), transparent 56%),
+    linear-gradient(125deg, color-mix(in srgb, var(--school-slate), transparent 16%) 0%, color-mix(in srgb, var(--school-primary), transparent 24%) 58%, color-mix(in srgb, var(--school-bright), transparent 16%) 100%);
+}
+.v2-action-tile {
+  background: color-mix(in srgb, var(--school-primary), #ffffff 16%);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.v2-action-tile:hover {
+  background: color-mix(in srgb, var(--school-bright), #ffffff 10%);
+}
+
+/* Bright V2 Schedule Bar, V2 Gallery, V1 Video Band, and Footer */
+.v2-schedule-bar {
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-bright) 100%);
+}
+.v2-schedule-pill {
+  background: var(--school-primary);
+}
+.v2-gallery-section {
+  background: linear-gradient(125deg, var(--school-primary) 0%, var(--school-bright) 100%);
+}
+.school-video-section {
+  background: linear-gradient(135deg, var(--school-slate) 0%, var(--school-primary) 60%, var(--school-bright) 100%);
+}
+.school-partner-banner {
+  background: linear-gradient(100deg, #ffffff 0 21%, var(--school-primary) 21% 100%);
+}
+.school-footer {
+  background: var(--school-slate);
+}

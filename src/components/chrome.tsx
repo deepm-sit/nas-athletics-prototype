@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { districts, type SchoolConfig } from "@/lib/data";
-import { MobileMenuButton, SchoolSwitch } from "@/components/school-switch";
+import { LayoutSwitch, MobileMenuButton, SchoolSwitch } from "@/components/school-switch";
 import { SportsMenu } from "@/components/sports-menu";
 import { TeamCrest } from "@/components/athletics-brand";
 
@@ -74,15 +74,22 @@ export function SchoolHeader({
               href={`${root}/schedule`}
               className="button button-small button-outline"
             >
-              Tickets
+              <svg className="btn-v2-icon-ticket" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z" />
+                <path d="M13 6v12" strokeDasharray="2 2" />
+              </svg>
+              <span>Tickets</span>
             </Link>
             <Link
               href={`${root}/watch`}
               className="button button-small button-primary"
             >
-              Watch <span>↗</span>
+              <span className="btn-v2-icon-play" aria-hidden="true">▶</span>
+              <span>Watch</span>
+              <span className="btn-v1-arrow">↗</span>
             </Link>
             <SchoolSwitch current={school.slug} />
+            <LayoutSwitch defaultLayout={school.theme.layout === "showcase" ? "showcase" : "classic"} />
             <MobileMenuButton target=".school-header nav" />
           </div>
         </div>
