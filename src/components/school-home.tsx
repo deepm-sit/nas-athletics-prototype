@@ -538,7 +538,7 @@ export function SchoolHome({
         </section>
       )}
 
-      {/* 7. Local Community Partners */}
+      {/* 7. Local Community Partners (Animated Brand Partner Showcase) */}
       <section className="school-advertisements-section">
         <div className="ad-section-head">
           <div>
@@ -547,46 +547,82 @@ export function SchoolHome({
           </div>
           <p>Local partners help make every season possible for our student-athletes.</p>
         </div>
-        <div className="local-sponsor-grid">
-          {(sponsorsOverride && sponsorsOverride.length >= 3
-            ? sponsorsOverride.map((s, idx) => ({
-              kind: (["bank", "medical", "apparel"] as const)[idx % 3],
-              name: s.name,
-              tier: s.tier,
-            }))
-            : [
-              {
-                kind: "bank" as const,
-                name: sponsorsOverride?.[0]?.name ?? `${school.city} Community Bank`,
-                tier: sponsorsOverride?.[0]?.tier ?? "Presenting partner",
-              },
-              {
-                kind: "medical" as const,
-                name: sponsorsOverride?.[1]?.name ?? "Homefield Sports Medicine",
-                tier: sponsorsOverride?.[1]?.tier ?? "Official sports medicine",
-              },
-              {
-                kind: "apparel" as const,
-                name: sponsorsOverride?.[2]?.name ?? "Game Plan Outfitters",
-                tier: sponsorsOverride?.[2]?.tier ?? "Team apparel partner",
-              },
-            ]
-          ).map((partner) => (
-            <Link
-              className="local-sponsor-card"
-              href={schoolHref(school, "sponsors")}
-              key={partner.name}
-            >
-              <span className="sponsor-logo-badge">
-                <SponsorLogo kind={partner.kind} />
-              </span>
-              <div>
-                <b>{partner.name}</b>
-                <small>{partner.tier}</small>
+        {(() => {
+          const basePartners = [
+            {
+              kind: "bank" as const,
+              name: sponsorsOverride?.[0]?.name ?? `${school.city} Community Bank`,
+              tier: sponsorsOverride?.[0]?.tier ?? "Presenting partner",
+            },
+            {
+              kind: "medical" as const,
+              name: sponsorsOverride?.[1]?.name ?? "Homefield Sports Medicine",
+              tier: sponsorsOverride?.[1]?.tier ?? "Official sports medicine",
+            },
+            {
+              kind: "apparel" as const,
+              name: sponsorsOverride?.[2]?.name ?? "Game Plan Outfitters",
+              tier: sponsorsOverride?.[2]?.tier ?? "Team apparel partner",
+            },
+            {
+              kind: "fitness" as const,
+              name: "Summit Performance & Rehab",
+              tier: "Athletic training partner",
+            },
+            {
+              kind: "dining" as const,
+              name: "Sideline Smokehouse & Grill",
+              tier: "Game-day hospitality partner",
+            },
+            {
+              kind: "tech" as const,
+              name: "Apex Fiber & Live Media",
+              tier: "Official broadcast partner",
+            },
+          ];
+          const extraOverrides =
+            sponsorsOverride && sponsorsOverride.length > 3
+              ? sponsorsOverride.slice(3).map((s, idx) => ({
+                  kind: (["fitness", "dining", "tech"] as const)[idx % 3],
+                  name: s.name,
+                  tier: s.tier,
+                }))
+              : [];
+          const partners = [...basePartners.slice(0, 3), ...(extraOverrides.length ? extraOverrides : basePartners.slice(3))];
+          const marqueeItems = [...partners, ...partners];
+          return (
+            <div className="local-sponsor-marquee" aria-label="Official local brand partners">
+              <div className="local-sponsor-track">
+                {marqueeItems.map((partner, idx) => (
+                  <Link
+                    className={`local-sponsor-card partner-tone-${idx % 3}`}
+                    href={schoolHref(school, "sponsors")}
+                    key={`${partner.name}-${idx}`}
+                  >
+                    <span className="sponsor-logo-badge">
+                      <SponsorLogo kind={partner.kind} />
+                    </span>
+                    <div>
+                      <b>{partner.name}</b>
+                      <small>{partner.tier}</small>
+                    </div>
+                    <i>
+                      OFFICIAL PARTNER <span>↗</span>
+                    </i>
+                  </Link>
+                ))}
               </div>
-              <i>OFFICIAL PARTNER</i>
-            </Link>
-          ))}
+            </div>
+          );
+        })()}
+        <div className="sponsor-cta-strip">
+          <div>
+            <strong>Put your business in front of every {school.shortName} fan.</strong>
+            <small>Stadium signage, digital scoreboards, and season-long athletic sponsorships.</small>
+          </div>
+          <Link className="sponsor-cta-btn" href={schoolHref(school, "sponsors")}>
+            Become a Partner <span>→</span>
+          </Link>
         </div>
       </section>
 

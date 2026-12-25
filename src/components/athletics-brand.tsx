@@ -172,7 +172,11 @@ export function SportIcon({ sport }: { sport: string }) {
   );
 }
 
-export function SponsorLogo({ kind }: { kind: "bank" | "medical" | "apparel" }) {
+export function SponsorLogo({
+  kind,
+}: {
+  kind: "bank" | "medical" | "apparel" | "fitness" | "dining" | "tech";
+}) {
   if (kind === "bank") {
     return (
       <svg viewBox="0 0 36 36" aria-hidden="true">
@@ -186,6 +190,28 @@ export function SponsorLogo({ kind }: { kind: "bank" | "medical" | "apparel" }) 
       <svg viewBox="0 0 36 36" aria-hidden="true">
         <path d="M18 4 6 9v9c0 7.5 5 12.5 12 15 7-2.5 12-7.5 12-15V9L18 4Z" fill="none" stroke="currentColor" strokeWidth="2.4" />
         <path d="M18 11v12M12 17h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === "fitness") {
+    return (
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M8 14v8M12 11v14M24 11v14M28 14v8M12 18h12" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === "dining") {
+    return (
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M11 6v10a4 4 0 0 0 8 0V6M15 6v24M25 6v24M25 18h4V6" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </svg>
+    );
+  }
+  if (kind === "tech") {
+    return (
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M8 25a10 10 0 0 1 20 0M13 25a5 5 0 0 1 10 0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="18" cy="26" r="2.5" fill="currentColor" />
       </svg>
     );
   }

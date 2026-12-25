@@ -135,6 +135,22 @@ export function DistrictHeroSlider({
           </div>
         </div>
       </div>
+
+      <svg
+        className="district-hero-curve"
+        viewBox="0 0 1440 96"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          className="district-hero-curve-accent"
+          d="M0,42 C380,108 1040,-14 1440,50 L1440,96 L0,96 Z"
+        />
+        <path
+          className="district-hero-curve-base"
+          d="M0,54 C360,110 1060,0 1440,62 L1440,96 L0,96 Z"
+        />
+      </svg>
     </section>
   );
 }
