@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   districts,
   schools as allSchools,
@@ -40,6 +40,16 @@ export function SchoolHomeShowcase({
 }) {
   const [activeEvent, setActiveEvent] = useState<SportEvent | null>(null);
   const [videoPage, setVideoPage] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 30);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const districtName =
     districts.find((d) => d.id === school.districtId)?.name ?? "District";
@@ -50,19 +60,52 @@ export function SchoolHomeShowcase({
   const baseMedia = getSchoolMediaSet(school);
   const mediaSet = mediaOverrides
     ? {
-        ...baseMedia,
-        heroBackdrop: mediaOverrides.heroBackdrop || baseMedia.heroBackdrop,
-        storyImages: mediaOverrides.storyImages?.length
-          ? mediaOverrides.storyImages
-          : baseMedia.storyImages,
-        galleryItems: baseMedia.galleryItems.map((item, idx) => ({
-          ...item,
-          image: mediaOverrides.galleryImages?.[idx] || item.image,
-        })),
-      }
+      ...baseMedia,
+      heroBackdrop: mediaOverrides.heroBackdrop || baseMedia.heroBackdrop,
+      storyImages: mediaOverrides.storyImages?.length
+        ? mediaOverrides.storyImages
+        : baseMedia.storyImages,
+      galleryItems: baseMedia.galleryItems.map((item, idx) => ({
+        ...item,
+        image: mediaOverrides.galleryImages?.[idx] || item.image,
+      })),
+    }
     : baseMedia;
 
-  const stories = school.features.news ? news.slice(0, 3) : [];
+  const fallbackStories: NewsArticle[] = [
+    {
+      id: `${school.id}-news-fallback-1`,
+      schoolId: school.id,
+      category: "Athletics",
+      title: `${school.shortName} celebrates student-athlete milestones`,
+      summary: `Captains and varsity squads lead ${mascotLabel} athletics into a packed conference stretch.`,
+      date: "DECEMBER 08, 2026",
+      image: "",
+    },
+    {
+      id: `${school.id}-news-fallback-2`,
+      schoolId: school.id,
+      category: "Campus Spirit",
+      title: `Booster Club announces winter & spring community nights`,
+      summary: `Families, alumni, and local partners gather to support ${school.shortName} student-athletes.`,
+      date: "DECEMBER 02, 2026",
+      image: "",
+    },
+    {
+      id: `${school.id}-news-fallback-3`,
+      schoolId: school.id,
+      category: "Recognition",
+      title: `${mascotLabel} earn all-conference academic honors`,
+      summary: `Highlighting varsity teams balancing championship competition and classroom excellence.`,
+      date: "NOVEMBER 24, 2026",
+      image: "",
+    },
+  ];
+  const rawStories = school.features.news ? news.slice(0, 3) : fallbackStories;
+  const stories =
+    rawStories.length >= 3
+      ? rawStories
+      : [...rawStories, ...fallbackStories.slice(0, 3 - rawStories.length)];
   const leadStory = announcementOverride ?? stories[0];
   const eventCards = events.slice(0, 4);
   const districtPeers = allSchools
@@ -84,12 +127,31 @@ export function SchoolHomeShowcase({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={mediaSet.heroBackdrop} alt="" />
         </div>
+        <div className="v2-hero-spotlight-beams" aria-hidden="true" />
+        <div className="v2-hero-cuts" aria-hidden="true">
+          <span className="v2-hero-cut-gold" />
+          <span className="v2-hero-cut-primary" />
+          <span className="v2-hero-cut-left" />
+        </div>
         <div className="v2-hero-glow" aria-hidden="true" />
+        <div className="v2-hero-blob v2-hero-blob-1" aria-hidden="true" />
+        <div className="v2-hero-blob v2-hero-blob-2" aria-hidden="true" />
+        <div className="v2-hero-embers" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="v2-hero-mascot-stage" aria-hidden="true">
+          <div className="v2-mascot-aura" />
+          <div className="v2-mascot-ring" />
           <TeamCrest school={school} />
+          <span className="v2-mascot-caption">{mascotLabel.toUpperCase()}</span>
         </div>
 
-        <div className="v2-zone-bar">
+        <div className={`v2-zone-bar${isScrolled ? " is-scrolled-hidden" : ""}`}>
           <div className="container v2-zone-inner">
             <Link className="v2-zone-label" href="/our-districts">
               {districtName.toUpperCase()} ZONE <span>⌄</span>
@@ -122,19 +184,47 @@ export function SchoolHomeShowcase({
         </div>
 
         <div className="container v2-hero-inner">
-          <p className="v2-hero-school">{school.shortName.toUpperCase()}</p>
-          <h1 className="v2-hero-title">
-            <span>{brandWordmark}</span>
-            <em>ATHLETICS</em>
-          </h1>
-          <div className="v2-hero-sublinks">
-            <Link href={schoolHref(school, "schedule")}>Games</Link>
-            <i>/</i>
-            <Link href={schoolHref(school, "watch")}>Highlights</Link>
-            <i>/</i>
-            <Link href={schoolHref(school, "news")}>News</Link>
-            <i>/</i>
-            <Link href={schoolHref(school, "gallery")}>Photos</Link>
+          <div className="v2-hero-top-row">
+            <div>
+              <h1 className="v2-hero-title">
+                <span>{brandWordmark}</span>
+                <em>ATHLETICS</em>
+              </h1>
+              <div className="v2-hero-sublinks">
+                <Link href={schoolHref(school, "schedule")}>Games</Link>
+                <i>/</i>
+                <Link href={schoolHref(school, "watch")}>Highlights</Link>
+                <i>/</i>
+                <Link href={schoolHref(school, "news")}>News</Link>
+                <i>/</i>
+                <Link href={schoolHref(school, "gallery")}>Photos</Link>
+              </div>
+            </div>
+
+            <div className="v2-hero-right-cta">
+              <div className="v2-hero-stats-pill">
+                <div>
+                  <strong>{events.length}</strong>
+                  <span>Matchups</span>
+                </div>
+                <div>
+                  <strong>{sports.length}</strong>
+                  <span>Sports</span>
+                </div>
+                <div>
+                  <strong>HD</strong>
+                  <span>Live Streams</span>
+                </div>
+              </div>
+              <div className="v2-hero-cta-btns">
+                <Link className="v2-hero-btn-primary" href={schoolHref(school, "schedule")}>
+                  Explore Schedule <span>→</span>
+                </Link>
+                <Link className="v2-hero-btn-ghost" href={schoolHref(school, "watch")}>
+                  Watch Highlights <span>▶</span>
+                </Link>
+              </div>
+            </div>
           </div>
 
           <div className="v2-hero-grid">
@@ -155,6 +245,7 @@ export function SchoolHomeShowcase({
               <span className="v2-hero-feature-crest">
                 <TeamCrest school={school} compact />
               </span>
+              <span className="v2-hero-feature-badge">FEATURED STORY</span>
               <div className="v2-hero-feature-copy">
                 <strong>{leadStory?.title ?? `${mascotLabel} Updates`}</strong>
                 <small>{leadStory?.summary ?? `Latest updates from ${school.shortName}.`}</small>
@@ -172,10 +263,17 @@ export function SchoolHomeShowcase({
                     <path d="M9 8V6a3 3 0 0 1 6 0v2" />
                   </svg>
                 </span>
-                <strong>
-                  {school.features.onlineStore ? "Online Spirit Store" : "Sports Registration"}
-                </strong>
-                <b>›</b>
+                <span className="v2-tile-copy">
+                  <strong>
+                    {school.features.onlineStore ? "Online Spirit Store" : "Sports Registration"}
+                  </strong>
+                  <small>
+                    {school.features.onlineStore
+                      ? "Official hoodies, tees & game-day gear"
+                      : "Sign up for Fall, Winter & Spring teams"}
+                  </small>
+                </span>
+                <b>→</b>
               </Link>
 
               <Link className="v2-action-tile" href={schoolHref(school, directoryHref)}>
@@ -186,8 +284,11 @@ export function SchoolHomeShowcase({
                     <path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 14.5c2.8-.5 5 1.3 5 4.5" />
                   </svg>
                 </span>
-                <strong>Directory / Contacts</strong>
-                <b>›</b>
+                <span className="v2-tile-copy">
+                  <strong>Directory / Contacts</strong>
+                  <small>Coaches, athletic trainers &amp; staff</small>
+                </span>
+                <b>→</b>
               </Link>
 
               <Link className="v2-action-tile" href={schoolHref(school, "registration")}>
@@ -196,14 +297,18 @@ export function SchoolHomeShowcase({
                     <path d="M4 17c5-1 10-6 14-12l3 2c-2 7-7 13-17 14z" />
                   </svg>
                 </span>
-                <strong>Eligibility &amp; Forms</strong>
-                <b>›</b>
+                <span className="v2-tile-copy">
+                  <strong>Eligibility &amp; Forms</strong>
+                  <small>Physicals, clearance &amp; athlete handbooks</small>
+                </span>
+                <b>→</b>
               </Link>
 
               <Link className="v2-ad-promo-tile" href={schoolHref(school, "sponsors")}>
                 <div className="v2-ad-promo-copy">
                   <span className="v2-caa-badge">CAA · NAS</span>
                   <strong>BE SEEN AS A DISTRICT ATHLETICS SUPPORTER.</strong>
+                  <span className="v2-ad-promo-cta">VIEW PACKAGES →</span>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -277,20 +382,25 @@ export function SchoolHomeShowcase({
                     href={schoolHref(school, `events/${event.id}`)}
                     key={event.id}
                   >
-                    <span className="v2-schedule-pill">
-                      {event.team} {event.sport}
-                    </span>
+                    <div className="v2-schedule-card-head">
+                      <span className="v2-schedule-pill">
+                        {event.team} {event.sport}
+                      </span>
+                      <span className={`v2-schedule-ha ${event.home ? "is-home" : "is-away"}`}>
+                        {event.home ? "HOME" : "AWAY"}
+                      </span>
+                    </div>
                     <div className="v2-schedule-matchup">
                       <TeamCrest school={school} compact />
                       <b>VS</b>
                       <OpponentCrest name={event.opponent} />
                     </div>
+                    <strong className="v2-schedule-opponent">
+                      {event.home ? "vs." : "@"} {event.opponent}
+                    </strong>
                     <div className="v2-schedule-meta">
-                      <span>📅 {formattedDate}</span>
-                      <span>🕒 {event.time}</span>
-                      <span>
-                        📍 {event.home ? "Home" : "Away"} – {event.venue}
-                      </span>
+                      <span>📅 {formattedDate} · {event.time}</span>
+                      <span>📍 {event.venue}</span>
                     </div>
                   </Link>
                 );
@@ -349,6 +459,10 @@ export function SchoolHomeShowcase({
             <div className="v2-video-grid-4">
               {eventCards.map((event) => {
                 const media = getSportMedia(event.sport);
+                const videoDate = new Date(`${event.date}T12:00:00`).toLocaleDateString(
+                  "en-US",
+                  { month: "short", day: "numeric", year: "numeric" },
+                );
                 return (
                   <button
                     type="button"
@@ -365,7 +479,7 @@ export function SchoolHomeShowcase({
                         playsInline
                         preload="metadata"
                         onMouseEnter={(e) => {
-                          void e.currentTarget.play().catch(() => {});
+                          void e.currentTarget.play().catch(() => { });
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.pause();
@@ -376,16 +490,19 @@ export function SchoolHomeShowcase({
                         <SportIcon sport={event.sport} />
                         {event.team} {event.sport}
                       </span>
+                      <span className="v2-video-hd-pill">HD · 0:05</span>
                       <span className="v2-video-play-btn" aria-hidden="true">
                         ▶
                       </span>
                     </span>
                     <span className="v2-video-body">
+                      <small className="v2-video-kicker">
+                        HIGHLIGHT REEL · {videoDate}
+                      </small>
                       <strong>
-                        Team Highlights: {event.team} {event.sport} {school.shortName} vs.{" "}
-                        {event.opponent}
+                        {event.team} {event.sport} {event.home ? "vs." : "@"} {event.opponent}
                       </strong>
-                      <small>📅 {event.date}</small>
+                      <span className="v2-video-venue">{event.venue}</span>
                     </span>
                   </button>
                 );
@@ -642,14 +759,25 @@ export function SchoolHomeShowcase({
             </div>
 
             <div className="v2-social-strip">
-              {[...mediaSet.socialMoments, mediaSet.socialMoments[0]].map(
-                (moment, idx) => (
-                  <span className="v2-social-photo" key={`${moment.label}-${idx}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={moment.image} alt={moment.label} />
-                  </span>
-                ),
-              )}
+              {[
+                ...mediaSet.socialMoments,
+                {
+                  label: "Campus Pride",
+                  image:
+                    mediaSet.allGalleryItems[16]?.image ??
+                    mediaSet.galleryItems[0]?.image,
+                },
+              ].map((moment, idx) => (
+                <Link
+                  className="v2-social-photo"
+                  href={schoolHref(school, "gallery")}
+                  key={`${moment.label}-${idx}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={moment.image} alt={moment.label} />
+                  <span className="v2-social-caption">{moment.label}</span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>

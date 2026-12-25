@@ -242,6 +242,18 @@ export function SchoolHome({
             </Link>
           </div>
         </div>
+
+        <div className="v1-hero-waves" aria-hidden="true">
+          <svg className="v2-wave v2-wave-back" viewBox="0 0 2880 120" preserveAspectRatio="none">
+            <path d="M0,48 C240,104 480,-8 720,48 C960,104 1200,-8 1440,48 C1680,104 1920,-8 2160,48 C2400,104 2640,-8 2880,48 L2880,120 L0,120 Z" />
+          </svg>
+          <svg className="v2-wave v2-wave-mid" viewBox="0 0 2880 120" preserveAspectRatio="none">
+            <path d="M0,64 C240,12 480,112 720,64 C960,12 1200,112 1440,64 C1680,12 1920,112 2160,64 C2400,12 2640,112 2880,64 L2880,120 L0,120 Z" />
+          </svg>
+          <svg className="v1-wave-front" viewBox="0 0 2880 120" preserveAspectRatio="none">
+            <path d="M0,74 C240,116 480,32 720,74 C960,116 1200,32 1440,74 C1680,116 1920,32 2160,74 C2400,116 2640,32 2880,74 L2880,120 L0,120 Z" />
+          </svg>
+        </div>
       </section>
 
       {/* Advertisement Banner (Below Hero Banner) */}

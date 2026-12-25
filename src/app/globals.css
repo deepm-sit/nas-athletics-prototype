@@ -11098,9 +11098,16 @@ body {
   border-bottom: 1px solid #dcdad2;
 }
 .v2-banner-top {
-  padding: 16px 0;
-  background: #f4f5f2;
-  border-bottom: 1px solid #d9ddd7;
+  position: relative;
+  z-index: 6;
+  margin-top: -34px;
+  padding: 0 0 18px;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.school-site[data-layout="showcase"] .v2-partner-banner {
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
 }
 
 /* === V2 Upcoming Schedule Bar (Matches Reference Screenshot) === */
@@ -11517,6 +11524,11 @@ body {
 .v2-zone-bar {
   z-index: 30;
   transform: translateY(-23px);
+  transition: opacity 0.2s ease;
+}
+.v2-zone-bar.is-scrolled-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 .school-site[data-layout="showcase"] .sports-mega-menu.sports-mega-full {
   z-index: 80;
@@ -14156,4 +14168,1288 @@ body {
 .school-footer .footer-bottom a:hover,
 .district-web-footer-bottom a:hover {
   color: #fbbf24;
+}
+
+/* ===== V2 Upcoming Schedule & Catch in Action Polish ===== */
+.school-site[data-layout="showcase"] .v2-schedule-bar {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px 8px 28px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.22);
+}
+
+.school-site[data-layout="showcase"] .v2-schedule-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--school-primary), var(--school-accent, #fbbf24), var(--school-primary));
+}
+
+.school-site[data-layout="showcase"] .v2-schedule-card {
+  border-radius: 18px 6px 18px 6px;
+  padding: 14px 14px 16px;
+  gap: 8px;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-schedule-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--school-primary);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+}
+
+.v2-schedule-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.v2-schedule-ha {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.v2-schedule-ha.is-home {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.v2-schedule-ha.is-away {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.v2-schedule-opponent {
+  display: block;
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0f172a;
+  text-align: center;
+}
+
+.school-site[data-layout="showcase"] .v2-schedule-all-tile {
+  border-radius: 18px 6px 18px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-schedule-all-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--school-accent, #fbbf24);
+  background: linear-gradient(155deg, var(--school-primary), rgba(255, 255, 255, 0.14));
+}
+
+/* V2 Video Highlights Section */
+.school-site[data-layout="showcase"] .v2-video-section {
+  position: relative;
+  background:
+    radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--school-primary) 10%, transparent), transparent 40%),
+    radial-gradient(circle at 90% 85%, color-mix(in srgb, var(--school-accent, #fbbf24) 12%, transparent), transparent 42%),
+    #f8fafc;
+}
+
+.school-site[data-layout="showcase"] .v2-video-head h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  color: #0f172a;
+}
+
+.school-site[data-layout="showcase"] .v2-video-card {
+  position: relative;
+  display: block;
+  min-height: 270px;
+  padding: 0;
+  border-radius: 20px 6px 20px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b1320;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-video-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.school-site[data-layout="showcase"] .v2-video-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.92);
+  transition: transform 0.45s ease, filter 0.3s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-video-card:hover .v2-video-thumb video {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+.school-site[data-layout="showcase"] .v2-video-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 12, 22, 0.12) 0%,
+    rgba(6, 12, 22, 0.34) 44%,
+    rgba(6, 12, 22, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.school-site[data-layout="showcase"] .v2-video-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 4;
+  background: linear-gradient(90deg, var(--school-primary), var(--school-accent, #fbbf24));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-video-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--school-accent, #fbbf24);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+}
+
+.school-site[data-layout="showcase"] .v2-video-card:hover::after {
+  transform: scaleX(1);
+}
+
+.v2-video-hd-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  color: #fbbf24;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.school-site[data-layout="showcase"] .v2-video-sport-pill {
+  z-index: 3;
+}
+
+.school-site[data-layout="showcase"] .v2-video-play-btn {
+  z-index: 3;
+  right: 14px;
+  bottom: 16px;
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-video-card:hover .v2-video-play-btn {
+  transform: scale(1.15);
+  background: var(--school-accent, #fbbf24);
+  color: #0f172a;
+}
+
+.school-site[data-layout="showcase"] .v2-video-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 20px 62px 16px 16px;
+  background: transparent;
+}
+
+.v2-video-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--school-accent, #fbbf24);
+  margin-bottom: 4px;
+}
+
+.school-site[data-layout="showcase"] .v2-video-body strong {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 20px;
+  line-height: 1.12;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.v2-video-venue {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(248, 250, 252, 0.8);
+}
+
+/* ===== V2 Showcase Typography & Color Refinement ===== */
+.school-site[data-layout="showcase"] {
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.school-site[data-layout="showcase"] .v2-hero-school {
+  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--school-accent, #fbbf24);
+}
+
+.school-site[data-layout="showcase"] .v2-hero-title {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  line-height: 0.92;
+}
+
+.school-site[data-layout="showcase"] .v2-hero-sublinks {
+  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.school-site[data-layout="showcase"] .v2-hero-feature-copy h2,
+.school-site[data-layout="showcase"] .v2-action-tile strong,
+.school-site[data-layout="showcase"] .v2-ad-promo-copy strong,
+.school-site[data-layout="showcase"] .v2-partner-headline,
+.school-site[data-layout="showcase"] .v2-schedule-title h2,
+.school-site[data-layout="showcase"] .v2-news-wordmark,
+.school-site[data-layout="showcase"] .v2-news-card strong,
+.school-site[data-layout="showcase"] .v2-programs-left h2,
+.school-site[data-layout="showcase"] .v2-program-card strong,
+.school-site[data-layout="showcase"] .v2-gallery-left h2,
+.school-site[data-layout="showcase"] .v2-gallery-card-content strong,
+.school-site[data-layout="showcase"] .v2-partners-head h2,
+.school-site[data-layout="showcase"] .v2-social-copy h2 {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.school-site[data-layout="showcase"] .v2-news-card strong {
+  font-size: 21px;
+  line-height: 1.15;
+  color: #0f172a;
+}
+
+.school-site[data-layout="showcase"] .v2-news-summary {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.school-site[data-layout="showcase"] .v2-news-date {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--school-primary);
+}
+
+.school-site[data-layout="showcase"] .v2-gallery-card-content strong {
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.school-site[data-layout="showcase"] .v2-gallery-card-content span {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ===== V2 Full-Width Container Utilization (Eliminate Excess Left/Right Margins) ===== */
+.school-site[data-layout="showcase"] .container,
+.school-home-v2 .container {
+  width: min(1560px, calc(100% - 48px));
+}
+
+.school-site[data-layout="showcase"] .v2-gallery-section {
+  width: min(1580px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.school-site[data-layout="showcase"] .v2-gallery-inner {
+  grid-template-columns: minmax(280px, 0.9fr) 2.1fr;
+  gap: 32px;
+}
+
+.school-site[data-layout="showcase"] .v2-programs-grid {
+  gap: 28px;
+}
+
+.school-site[data-layout="showcase"] .v2-video-grid-4,
+.school-site[data-layout="showcase"] .v2-schedule-cards-4 {
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .school-site[data-layout="showcase"] .container,
+  .school-home-v2 .container {
+    width: calc(100% - 32px);
+  }
+  .school-site[data-layout="showcase"] .v2-gallery-section {
+    width: calc(100% - 20px);
+  }
+}
+
+/* ===== V2 Hero Section Variation (Split Header, Glass Stats, Curved Wave) ===== */
+@keyframes v2HeroPan {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.school-site[data-layout="showcase"] .v2-hero {
+  padding-bottom: 92px;
+}
+
+.school-site[data-layout="showcase"] .v2-hero-bg img {
+  animation: v2HeroPan 18s ease-in-out infinite;
+}
+
+.v2-hero-top-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 58%;
+  margin-bottom: 24px;
+}
+
+.v2-hero-school {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v2-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--school-accent, #fbbf24);
+  animation: dwPulseDot 2s infinite;
+}
+
+.v2-hero-right-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  justify-items: start;
+}
+
+.v2-hero-stats-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 22px;
+  border-radius: 20px 6px 20px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(9, 17, 30, 0.62);
+  backdrop-filter: blur(12px);
+}
+
+.v2-hero-stats-pill > div {
+  text-align: center;
+}
+
+.v2-hero-stats-pill strong {
+  display: block;
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--school-accent, #fbbf24);
+}
+
+.v2-hero-stats-pill span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.v2-hero-cta-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.v2-hero-btn-primary,
+.v2-hero-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+.v2-hero-btn-primary {
+  background: var(--school-accent, #fbbf24);
+  color: #0f172a;
+}
+
+.v2-hero-btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.v2-hero-btn-primary:hover,
+.v2-hero-btn-ghost:hover {
+  transform: translateY(-2px);
+}
+
+.school-site[data-layout="showcase"] .v2-hero-feature {
+  border-radius: 26px 8px 26px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
+}
+
+.v2-hero-feature-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--school-accent, #fbbf24);
+  color: #0f172a;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.school-site[data-layout="showcase"] .v2-action-tile,
+.school-site[data-layout="showcase"] .v2-ad-promo-tile {
+  border-radius: 18px 6px 18px 6px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-action-tile:hover,
+.school-site[data-layout="showcase"] .v2-ad-promo-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--school-accent, #fbbf24);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+}
+
+.v2-hero-curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 70px;
+  z-index: 4;
+  pointer-events: none;
+  display: block;
+}
+
+.v2-hero-curve-accent {
+  fill: color-mix(in srgb, var(--school-accent, #fbbf24) 38%, transparent);
+}
+
+.v2-hero-curve-base {
+  fill: #f8f7f2;
+}
+
+@media (max-width: 900px) {
+  .v2-hero-right-cta {
+    justify-items: start;
+  }
+}
+
+/* ===== Funky Morphing Blobs & Animated Multi-Layer Hero Waves (V1 & V2) ===== */
+@keyframes heroWaveDriftLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes heroWaveDriftRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes v2BlobMorph {
+  0%, 100% {
+    border-radius: 44% 56% 62% 38% / 48% 36% 64% 52%;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    border-radius: 62% 38% 42% 58% / 36% 58% 42% 64%;
+    transform: translate3d(18px, -18px, 0) rotate(12deg);
+  }
+}
+
+.school-site[data-layout="showcase"] .v2-hero {
+  padding-bottom: 76px;
+}
+
+.v2-hero-blob {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(44px);
+  opacity: 0.45;
+  animation: v2BlobMorph 11s ease-in-out infinite;
+}
+
+.v2-hero-blob-1 {
+  width: 360px;
+  height: 360px;
+  top: 6%;
+  left: -6%;
+  background: radial-gradient(circle, var(--school-accent, #fbbf24), transparent 70%);
+}
+
+.v2-hero-blob-2 {
+  width: 420px;
+  height: 420px;
+  bottom: 8%;
+  right: -6%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--school-primary) 70%, #38bdf8), transparent 70%);
+  animation-delay: -5.5s;
+}
+
+.school-site[data-layout="showcase"] .v2-hero-title em {
+  background: linear-gradient(95deg, var(--school-accent, #fbbf24) 0%, #fde68a 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+.school-site[data-layout="showcase"] .v2-hero-feature:hover {
+  transform: translateY(-5px) rotate(-0.4deg);
+}
+
+.v2-hero-waves,
+.v1-hero-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 92px;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.v2-hero-waves svg,
+.v1-hero-waves svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  display: block;
+}
+
+.v2-wave-back {
+  fill: color-mix(in srgb, var(--school-accent, #fbbf24) 36%, transparent);
+  animation: heroWaveDriftLeft 18s linear infinite;
+}
+
+.v2-wave-mid {
+  fill: color-mix(in srgb, var(--school-primary) 42%, rgba(56, 189, 248, 0.35));
+  animation: heroWaveDriftRight 13s linear infinite;
+}
+
+.v2-wave-front {
+  fill: #f8f7f2;
+  animation: heroWaveDriftLeft 10s linear infinite;
+}
+
+.v1-wave-front {
+  fill: #f8fafc;
+  animation: heroWaveDriftLeft 10s linear infinite;
+}
+
+.school-site:not([data-layout="showcase"]) .athletics-hero {
+  padding-bottom: 108px;
+}
+
+/* ===== V2 Hero Diagonal Cuts & Highlighted Spotlight Image (Reference Match) ===== */
+.school-site[data-layout="showcase"] .v2-hero {
+  background: linear-gradient(125deg, #061812 0%, var(--school-dark, #0b2c22) 55%, #061410 100%);
+}
+
+.school-site[data-layout="showcase"] .v2-hero-bg {
+  left: 36%;
+  right: 0;
+  width: 64%;
+  opacity: 1;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 22%, #000 46%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 22%, #000 46%, #000 100%);
+}
+
+.school-site[data-layout="showcase"] .v2-hero-bg img {
+  opacity: 0.92;
+  filter: contrast(1.1) saturate(1.16) brightness(1.06);
+  object-position: center 22%;
+}
+
+.v2-hero-cuts {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.v2-hero-cut-gold {
+  position: absolute;
+  right: -4%;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.9) 0%, var(--school-accent, #f59e0b) 100%);
+  clip-path: polygon(68% 0, 82% 0, 26% 100%, 12% 100%);
+  opacity: 0.92;
+}
+
+.v2-hero-cut-primary {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 21%;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--school-primary) 88%, #000) 0%, var(--school-dark, #071e16) 100%);
+  clip-path: polygon(74% 0, 100% 0, 100% 100%, 18% 100%);
+}
+
+.school-site[data-layout="showcase"] .v2-hero-mascot-stage {
+  right: 4%;
+  opacity: 0.22;
+  z-index: 2;
+}
+
+.school-site[data-layout="showcase"] .v2-hero-feature img {
+  filter: brightness(1.06) contrast(1.06) saturate(1.12);
+}
+
+.school-site[data-layout="showcase"] .v2-hero-feature-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 15, 12, 0.05) 0%,
+    rgba(6, 15, 12, 0.24) 48%,
+    rgba(6, 15, 12, 0.88) 100%
+  );
+}
+
+.school-site[data-layout="showcase"] .v2-ad-promo-tile {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #0b2447 0%, #103260 62%, var(--school-accent, #fbbf24) 62%, var(--school-accent, #fbbf24) 65%, #0b2447 65%);
+}
+
+.school-site[data-layout="showcase"] .v2-ad-promo-tile img {
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  filter: brightness(1.06) contrast(1.06);
+}
+
+@media (max-width: 960px) {
+  .school-site[data-layout="showcase"] .v2-hero-bg {
+    left: 0;
+    width: 100%;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .school-site[data-layout="showcase"] .v2-hero-bg img {
+    opacity: 0.35;
+  }
+  .v2-hero-cut-gold,
+  .v2-hero-cut-primary,
+  .v2-hero-cut-left {
+    display: none;
+  }
+}
+
+/* ===== V2 Mascot Showcase, Dynamic Embers, Skewed Typography & Cut Lines ===== */
+@keyframes v2EmberFloat {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-28px, -75px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes v2CrestFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+.v2-hero-spotlight-beams {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 74% 18%, rgba(255, 255, 255, 0.22) 0%, transparent 45%),
+    radial-gradient(ellipse at 78% 42%, color-mix(in srgb, var(--school-accent, #fbbf24) 28%, transparent) 0%, transparent 48%);
+}
+
+.v2-hero-cut-left {
+  position: absolute;
+  left: -3%;
+  bottom: 0;
+  width: 16%;
+  height: 55%;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--school-primary) 85%, #000) 0%, transparent 72%);
+  clip-path: polygon(0 28%, 100% 100%, 0 100%);
+  opacity: 0.72;
+}
+
+.v2-hero-embers {
+  position: absolute;
+  right: 8%;
+  top: 12%;
+  width: 340px;
+  height: 260px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.v2-hero-embers span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--school-accent, #fbbf24);
+  box-shadow: 0 0 10px var(--school-accent, #fbbf24);
+  animation: v2EmberFloat 4.2s ease-out infinite;
+}
+
+.v2-hero-embers span:nth-child(1) { left: 18%; top: 72%; animation-delay: 0s; }
+.v2-hero-embers span:nth-child(2) { left: 42%; top: 82%; animation-delay: 0.8s; width: 4px; height: 4px; }
+.v2-hero-embers span:nth-child(3) { left: 66%; top: 68%; animation-delay: 1.6s; }
+.v2-hero-embers span:nth-child(4) { left: 82%; top: 78%; animation-delay: 2.3s; width: 3px; height: 3px; }
+.v2-hero-embers span:nth-child(5) { left: 30%; top: 55%; animation-delay: 2.9s; }
+.v2-hero-embers span:nth-child(6) { left: 56%; top: 58%; animation-delay: 3.5s; width: 4px; height: 4px; }
+
+.school-site[data-layout="showcase"] .v2-hero-mascot-stage {
+  position: absolute;
+  top: 66px;
+  right: 11%;
+  width: clamp(230px, 24vw, 330px);
+  height: clamp(230px, 24vw, 330px);
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.v2-mascot-aura {
+  position: absolute;
+  inset: -14%;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--school-primary) 65%, var(--school-accent, #fbbf24)) 0%, transparent 68%);
+  filter: blur(26px);
+  opacity: 0.72;
+}
+
+.v2-mascot-ring {
+  position: absolute;
+  inset: 4%;
+  border-radius: 999px;
+  border: 2px dashed color-mix(in srgb, var(--school-accent, #fbbf24) 48%, transparent);
+  box-shadow: inset 0 0 36px color-mix(in srgb, var(--school-primary) 35%, transparent);
+}
+
+.school-site[data-layout="showcase"] .v2-hero-mascot-stage .team-crest {
+  width: clamp(170px, 18vw, 245px);
+  filter:
+    drop-shadow(0 20px 32px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 0 24px color-mix(in srgb, var(--school-accent, #fbbf24) 45%, transparent));
+  animation: v2CrestFloat 5.5s ease-in-out infinite;
+}
+
+.v2-mascot-caption {
+  position: relative;
+  margin-top: -16px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(7, 18, 14, 0.85);
+  border: 1px solid color-mix(in srgb, var(--school-accent, #fbbf24) 65%, transparent);
+  color: var(--school-accent, #fbbf24);
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.school-site[data-layout="showcase"] .v2-hero-title {
+  transform: skewX(-6deg);
+  transform-origin: left bottom;
+}
+
+.school-site[data-layout="showcase"] .v2-hero-title span {
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.52);
+}
+
+.v2-title-swoosh {
+  display: block;
+  width: clamp(210px, 26vw, 350px);
+  height: 18px;
+  margin: 4px 0 12px;
+  fill: var(--school-primary);
+  filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--school-accent, #fbbf24) 55%, transparent));
+}
+
+.school-site[data-layout="showcase"] .v2-hero-feature::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 68px;
+  height: 68px;
+  z-index: 2;
+  background: linear-gradient(135deg, transparent 50%, var(--school-accent, #fbbf24) 50%);
+  pointer-events: none;
+}
+
+@media (max-width: 1120px) {
+  .school-site[data-layout="showcase"] .v2-hero-mascot-stage {
+    right: 4%;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 780px) {
+  .school-site[data-layout="showcase"] .v2-hero-mascot-stage,
+  .v2-hero-embers {
+    display: none;
+  }
+}
+
+/* ===== V2 Hero Action Tiles & Promo Tile Font Size & Style Polish ===== */
+.school-site[data-layout="showcase"] .v2-action-tile {
+  padding: 20px 22px;
+  gap: 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--school-primary) 64%, rgba(255, 255, 255, 0.14)) 0%,
+    color-mix(in srgb, var(--school-dark, var(--school-primary)) 86%, #050a14 14%) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--school-primary) 52%, rgba(255, 255, 255, 0.34));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 26px color-mix(in srgb, var(--school-primary) 24%, rgba(0, 0, 0, 0.28));
+}
+
+.school-site[data-layout="showcase"] .v2-action-tile:hover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--school-primary) 80%, rgba(255, 255, 255, 0.2)) 0%,
+    color-mix(in srgb, var(--school-primary) 62%, var(--school-dark, #0f172a)) 100%
+  );
+  border-color: color-mix(in srgb, var(--school-primary) 60%, #ffffff 40%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 18px 34px color-mix(in srgb, var(--school-primary) 38%, rgba(0, 0, 0, 0.3));
+}
+
+.school-site[data-layout="showcase"] .v2-tile-icon {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 14px 4px 14px 4px;
+  background: color-mix(in srgb, var(--school-primary) 45%, rgba(255, 255, 255, 0.2));
+  border: 1px solid color-mix(in srgb, var(--school-primary) 45%, rgba(255, 255, 255, 0.38));
+  color: #ffffff;
+}
+
+.school-site[data-layout="showcase"] .v2-tile-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.v2-tile-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.school-site[data-layout="showcase"] .v2-action-tile strong {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.v2-tile-copy small {
+  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(248, 250, 252, 0.8);
+}
+
+.school-site[data-layout="showcase"] .v2-action-tile b {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--school-accent, #fbbf24);
+  font-size: 16px;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-action-tile:hover b {
+  transform: translateX(3px);
+  background: var(--school-accent, #fbbf24);
+  color: #0f172a;
+}
+
+.school-site[data-layout="showcase"] .v2-ad-promo-copy {
+  padding: 18px 20px;
+  gap: 8px;
+}
+
+.school-site[data-layout="showcase"] .v2-ad-promo-copy strong {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.v2-ad-promo-cta {
+  width: fit-content;
+  margin-top: 2px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0b2447;
+  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ===== V2 Zone Bar Right-End Fade to Transparent & Curved Right End ===== */
+.school-site[data-layout="showcase"] .v2-zone-bar {
+  margin-left: max(24px, calc((100% - 1560px) / 2));
+  margin-right: max(24px, calc((100% - 1560px) / 2));
+  width: auto;
+}
+
+.school-site[data-layout="showcase"] .v2-zone-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  clip-path: none;
+  border-radius: 16px 28px 28px 16px;
+  padding-right: 32px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.96) 56%,
+    rgba(255, 255, 255, 0.45) 82%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  box-shadow: none;
+}
+
+.school-site[data-layout="showcase"] .v2-zone-active-name {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.48);
+}
+
+@media (max-width: 768px) {
+  .school-site[data-layout="showcase"] .v2-zone-bar {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  .school-site[data-layout="showcase"] .v2-zone-inner {
+    padding-right: 16px;
+    border-radius: 14px 20px 20px 14px;
+  }
+}
+
+/* ===== V2 Social Strip Clean Classic Variation ===== */
+.school-site[data-layout="showcase"] .v2-social-section {
+  padding: 46px 0 58px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  border-top: 1px solid #e2e8f0;
+}
+
+.school-site[data-layout="showcase"] .v2-social-inner {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 30px 28px 56px;
+  border-radius: 0 24px 24px 24px;
+  clip-path: polygon(112px 0, 100% 0, 100% 100%, 0 100%, 0 88px);
+  background: #ffffff;
+  border: 1px solid #dce4ee;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.school-site[data-layout="showcase"] .v2-social-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 136px;
+  height: 108px;
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-accent, #fbbf24) 100%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.school-site[data-layout="showcase"] .v2-social-brand small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--school-primary);
+}
+
+.school-site[data-layout="showcase"] .v2-social-brand strong {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  color: #0f172a;
+}
+
+.school-site[data-layout="showcase"] .v2-ig-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, var(--school-primary) 0%, #e1306c 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 8px 18px rgba(225, 48, 108, 0.22);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-ig-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.school-site[data-layout="showcase"] .v2-social-photo {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-social-photo:hover {
+  transform: translateY(-4px);
+  border-color: var(--school-primary);
+  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.14);
+}
+
+.school-site[data-layout="showcase"] .v2-social-photo img {
+  transition: transform 0.4s ease;
+}
+
+.school-site[data-layout="showcase"] .v2-social-photo:hover img {
+  transform: scale(1.06);
+}
+
+.v2-social-caption {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ===== Full Responsive Audit & Mobile/Tablet Breakpoints ===== */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 1024px) {
+  .v2-hero-top-row {
+    max-width: 100%;
+  }
+  .school-site[data-layout="showcase"] .v2-gallery-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .school-site[data-layout="showcase"] .v2-gallery-cards-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .school-site:not([data-layout="showcase"]) .athletics-hero-art {
+    position: relative;
+    right: auto;
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+  }
+  .district-video-grid,
+  .district-dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .district-mission-grid,
+  .district-news-cal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .v2-banner-top {
+    margin-top: -16px;
+    padding: 0 0 14px;
+  }
+  .school-site[data-layout="showcase"] .v2-hero {
+    padding-bottom: 52px;
+  }
+  .school-site[data-layout="showcase"] .v2-social-inner {
+    padding: 22px 18px;
+    clip-path: polygon(42px 0, 100% 0, 100% 100%, 0 100%, 0 42px);
+    border-radius: 0 18px 18px 18px;
+  }
+  .school-site[data-layout="showcase"] .v2-social-inner::before {
+    width: 58px;
+    height: 58px;
+  }
+  .school-site[data-layout="showcase"] .v2-social-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .district-web-topbar-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .district-web-nav {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .v2-hero-stats-pill {
+    width: 100%;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .v2-hero-cta-btns {
+    width: 100%;
+  }
+  .v2-hero-btn-primary,
+  .v2-hero-btn-ghost {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .school-site[data-layout="showcase"] .v2-video-card {
+    min-height: 230px;
+  }
+  .school-site[data-layout="showcase"] .v2-gallery-section {
+    padding: 30px 0;
+    border-radius: 22px;
+  }
+  .school-site[data-layout="showcase"] .v2-gallery-cards-6 {
+    grid-template-columns: 1fr;
+  }
+  .school-site[data-layout="showcase"] .v2-social-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .school-site:not([data-layout="showcase"]) .school-social-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .school-site:not([data-layout="showcase"]) .school-social-mosaic .social-tile {
+    min-height: 155px;
+  }
+  .sponsor-cta-strip {
+    padding: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .district-web-hero {
+    min-height: 0;
+    padding: 40px 0 92px;
+  }
+  .district-video-grid,
+  .district-dept-grid {
+    grid-template-columns: 1fr;
+  }
 }

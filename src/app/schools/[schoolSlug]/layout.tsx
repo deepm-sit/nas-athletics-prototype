@@ -39,8 +39,8 @@ export default async function SchoolLayout({
           "--school-accent": school.theme.accentColor,
           "--school-background": school.theme.backgroundColor,
           "--school-foreground": school.theme.foregroundColor,
-          "--school-heading-font": school.theme.headingFont,
-          "--school-body-font": school.theme.bodyFont,
+          "--school-heading-font": "var(--font-display), 'Barlow Condensed', sans-serif",
+          "--school-body-font": "var(--font-sans), 'Plus Jakarta Sans', sans-serif",
         } as CSSProperties
       }
     >
