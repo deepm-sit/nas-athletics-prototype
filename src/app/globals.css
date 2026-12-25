@@ -14074,3 +14074,86 @@ body {
     flex: 0 0 265px;
   }
 }
+
+/* ===== Footer Typography & Color Hierarchy (School & District) ===== */
+.school-footer,
+.district-web-footer {
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.school-footer .footer-school-title,
+.district-web-footer .district-web-brand strong {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.school-footer .footer-school-brand small,
+.district-web-footer .district-web-brand small {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+
+.school-footer .footer-brand-col p,
+.district-web-footer p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(248, 250, 252, 0.8);
+}
+
+.school-footer .eyebrow,
+.district-web-footer .eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+
+.school-footer .footer-top a:not(.footer-school-brand),
+.district-web-footer .district-web-footer-grid a {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgba(248, 250, 252, 0.9);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.school-footer .footer-top a:not(.footer-school-brand):hover,
+.district-web-footer .district-web-footer-grid a:hover {
+  color: #fbbf24;
+  transform: translateX(3px);
+}
+
+.school-footer .footer-bottom,
+.district-web-footer-bottom {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.72);
+}
+
+.school-footer .footer-bottom a,
+.district-web-footer-bottom a {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.school-footer .footer-bottom a:hover,
+.district-web-footer-bottom a:hover {
+  color: #fbbf24;
+}
