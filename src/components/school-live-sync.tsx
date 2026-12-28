@@ -101,6 +101,7 @@ export function SchoolHomeLive({
           logoSrc: school.logoSrc,
           featuredInstagramSchoolId: school.featuredInstagramSchoolId,
           featuredEventsSchoolId: school.featuredEventsSchoolId,
+          athleticZone: school.athleticZone,
           homepageSections: layoutBlocks
             ? layoutBlocks.map((b) => ({ id: b.id, title: b.heading, enabled: b.enabled }))
             : (matched ?? prev).homepageSections,

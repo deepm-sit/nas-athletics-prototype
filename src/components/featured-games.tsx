@@ -90,36 +90,75 @@ export function FeaturedGames({ schoolId }: { schoolId?: string }) {
             </button>
           </div>
           <div className="results-track" ref={track}>
-            {finals.map((event) => (
-              <Link className="result-card" key={event.id} href={`${root}/events/${event.id}`}>
-                <div className="result-header">
-                  <SportIcon sport={event.sport} />
-                  <span>{event.team} {event.sport}</span>
-                  <b>Final</b>
-                </div>
-                <div className="result-team" data-winner={event.result && event.result.school > event.result.opponent}>
-                  <TeamCrest school={school} compact />
-                  <span>{school.name}</span>
-                  <strong>{event.result?.school ?? "—"}</strong>
-                </div>
-                <div className="result-team" data-winner={event.result && event.result.opponent > event.result.school}>
-                  <OpponentCrest name={event.opponent} />
-                  <span>{event.opponent}</span>
-                  <strong>{event.result?.opponent ?? "—"}</strong>
-                </div>
-                <div className="result-date">
-                  <time dateTime={event.date}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
-                    {new Date(event.date + "T12:00:00").toLocaleDateString("en-US", {
-                      weekday: "short", month: "short", day: "numeric",
-                    })}
-                  </time>
-                  <span>{event.result ? "Game details" : "Score unavailable"}
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {finals.map((event) => {
+              const schoolWon = Boolean(
+                event.result && event.result.school > event.result.opponent,
+              );
+              const oppWon = Boolean(
+                event.result && event.result.opponent > event.result.school,
+              );
+              return (
+                <Link
+                  className="result-card"
+                  key={event.id}
+                  href={`${root}/events/${event.id}`}
+                >
+                  <span className="result-stripe result-stripe-top" aria-hidden="true" />
+                  <span className="result-stripe result-stripe-bottom" aria-hidden="true" />
+
+                  <div className="result-crests-row">
+                    <div className="result-crest-wrap" data-winner={schoolWon}>
+                      <TeamCrest school={school} compact />
+                    </div>
+                    <div className="result-crest-wrap" data-winner={oppWon}>
+                      <OpponentCrest name={event.opponent} />
+                    </div>
+                  </div>
+
+                  <div className="result-score-hero">
+                    <span className="result-final-kicker">FINAL</span>
+                    <div className="result-big-score">
+                      <span data-winner={schoolWon}>
+                        {event.result?.school ?? "—"}
+                      </span>
+                      <i>-</i>
+                      <span data-winner={oppWon}>
+                        {event.result?.opponent ?? "—"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="result-teams-caption">
+                    <span data-winner={schoolWon}>{school.shortName}</span>
+                    <span data-winner={oppWon}>{event.opponent}</span>
+                  </div>
+
+                  <div className="result-footer-meta">
+                    <div className="result-sport-line">
+                      <SportIcon sport={event.sport} />
+                      <span>
+                        {event.team} {event.sport}
+                      </span>
+                    </div>
+                    <div className="result-date">
+                      <time dateTime={event.date}>
+                        {new Date(event.date + "T12:00:00").toLocaleDateString(
+                          "en-US",
+                          {
+                            weekday: "short",
+                            month: "short",
+                            day: "numeric",
+                          },
+                        )}
+                      </time>
+                      <span>
+                        {event.result ? "Game details" : "Score unavailable"} →
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </>
       )}

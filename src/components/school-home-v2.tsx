@@ -23,6 +23,7 @@ import {
 } from "@/components/athletics-brand";
 import { InstagramFollowersSection } from "@/components/instagram-followers";
 import { FeaturedGames } from "@/components/featured-games";
+import { AthleticZoneLogos } from "@/components/athletic-zone-logos";
 
 function Calendar() {
   return (
@@ -267,12 +268,25 @@ export function SchoolHomeShowcase({
   return (
     <main id="main-content" className="school-main school-showcase-v2">
       {/* A. Slim District Utility Navigation */}
-      <div className="v2-zone-bar">
+      <div className={school.athleticZone ? "v2-zone-bar zone-directory" : "v2-zone-bar"}>
         <div className="athletics-container v2-zone-inner">
           <Link className="v2-zone-label" href="/our-districts">
-            {districtShort.toUpperCase()} ATHLETIC ZONE{" "}
-            <span aria-hidden="true">⌄</span>
+            {school.athleticZone ? (
+              <>
+                <svg className="zone-shield" viewBox="0 0 32 36" aria-hidden="true">
+                  <path d="M16 2 29 6v11q0 10-13 17Q3 27 3 17V6Z" />
+                  <path fill="currentColor" stroke="none" d="m16 8 2.6 5.2 5.8.9-4.2 4.1 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.2-4.1 5.8-.9Z" />
+                </svg>
+                <span><small>{districtShort}</small>Athletic Zone</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+              </>
+            ) : (
+              <>{districtShort.toUpperCase()} ATHLETIC ZONE <span aria-hidden="true">⌄</span></>
+            )}
           </Link>
+          {school.athleticZone === "montgomery" ? (
+            <AthleticZoneLogos school={school} />
+          ) : (
           <div className="v2-zone-crests" aria-label="District schools">
             {districtPeers.map((peer) => (
               <Link
@@ -299,6 +313,7 @@ export function SchoolHomeShowcase({
               </Link>
             ))}
           </div>
+          )}
           {mascotLabel !== school.shortName && (
             <div className="v2-zone-right">
               <Link href={schoolHref(school, "")} className="v2-zone-active-name">
@@ -730,7 +745,7 @@ export function SchoolHomeShowcase({
 
             <div className="v2-schedule-carousel" ref={scheduleTrackRef}>
               {!eventCards.length && <p>No upcoming matchups.</p>}
-              {eventCards.map((event) => {
+              {eventCards.map((event, idx) => {
                 const shortDate = new Date(`${event.date}T12:00:00`)
                   .toLocaleDateString("en-US", {
                     weekday: "short",
@@ -740,35 +755,76 @@ export function SchoolHomeShowcase({
                   .toUpperCase();
                 return (
                   <Link
-                    className="v2-schedule-card"
+                    className={`v2-schedule-card${idx === 0 ? " is-featured" : ""}${event.home ? " is-home-card" : ""}`}
                     href={schoolHref(school, `events/${publicContentId(event.id)}`)}
                     key={event.id}
                   >
+                    <svg
+                      className="v2-rivalry-seam"
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        <linearGradient id={`thunder-fade-${idx}`} x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#e02b20" stopOpacity="0.15" />
+                          <stop offset="22%" stopColor="#ff2a1f" stopOpacity="0.95" />
+                          <stop offset="50%" stopColor="#ff3b30" stopOpacity="1" />
+                          <stop offset="78%" stopColor="#ff2a1f" stopOpacity="0.95" />
+                          <stop offset="100%" stopColor="#e02b20" stopOpacity="0.15" />
+                        </linearGradient>
+                        <filter id={`thunder-glow-${idx}`} x="-40%" y="-10%" width="180%" height="120%">
+                          <feGaussianBlur stdDeviation="2.6" result="blur" />
+                          <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                          </feMerge>
+                        </filter>
+                      </defs>
+                      <polyline
+                        points="68,0 45,44 55,56 32,100"
+                        fill="none"
+                        stroke="#e02b20"
+                        strokeWidth="6"
+                        strokeOpacity="0.22"
+                        strokeLinejoin="miter"
+                        filter={`url(#thunder-glow-${idx})`}
+                      />
+                      <polyline
+                        points="68,0 45,44 55,56 32,100"
+                        fill="none"
+                        stroke={`url(#thunder-fade-${idx})`}
+                        strokeWidth="2.4"
+                        strokeLinejoin="miter"
+                      />
+                    </svg>
                     <div className="v2-schedule-card-head">
-                      <small className="v2-schedule-ref-date">
-                        {shortDate}
-                      </small>
+                      <div className="v2-schedule-date-group">
+                        <span className="v2-schedule-ref-date">
+                          {shortDate} · {event.time}
+                        </span>
+                        <span className="v2-schedule-submeta">
+                          {event.venue}
+                        </span>
+                      </div>
                       <span
                         className={`v2-home-away-tag${event.home ? " is-home" : ""}`}
                       >
                         {event.home ? "HOME" : "AWAY"}
                       </span>
                     </div>
-                    <span className="v2-schedule-pill">
-                      {event.team} {event.sport}
-                    </span>
                     <div className="v2-schedule-matchup">
-                      <div className="v2-schedule-team">
+                      <div className="v2-schedule-team is-left">
                         <TeamCrest school={school} compact />
                         <span>{school.shortName}</span>
+                        <i className="v2-team-bar" aria-hidden="true" />
                       </div>
-                      <b>VS</b>
-                      <div className="v2-schedule-team">
+                      <div className="v2-schedule-team is-right">
                         <OpponentCrest name={event.opponent} />
                         <span>{event.opponent}</span>
+                        <i className="v2-team-bar" aria-hidden="true" />
                       </div>
                     </div>
-                    <small>{event.time}</small>
                   </Link>
                 );
               })}

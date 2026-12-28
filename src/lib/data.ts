@@ -68,6 +68,7 @@ export interface SchoolConfig {
   socialLinks: SocialLink[];
   featuredInstagramSchoolId?: string;
   featuredEventsSchoolId?: string;
+  athleticZone?: "montgomery";
 }
 export function athleticsBrandName(school: SchoolConfig) {
   return school.brandName ?? (/mascot not supplied/i.test(school.mascot)
@@ -185,6 +186,7 @@ function school(
       brandName: id === "sch-wootton" ? "Partriots" : name,
       tabTitle: "Thomas S Wootton High School - Patriots Official Athletic Website",
       featuredEventsSchoolId: "sch-wootton",
+      athleticZone: "montgomery" as const,
       logoSrc: "/images/wootton-flag.webp",
       footerLogo: "/images/wootton-athletics.webp",
       favicon: "/images/wootton-icon-32.png",
