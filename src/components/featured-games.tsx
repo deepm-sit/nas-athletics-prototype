@@ -47,10 +47,12 @@ export function FeaturedGames({ schoolId }: { schoolId?: string }) {
     const row = track.current;
     if (!row) return;
     const end = row.scrollWidth - row.clientWidth;
-    const step = (row.firstElementChild?.clientWidth ?? 0) + 12;
+    const [first, second] = row.children;
+    if (!second || !end) return;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
     const left = direction > 0 && row.scrollLeft >= end - 1 ? 0
       : direction < 0 && row.scrollLeft <= 1 ? end : row.scrollLeft + direction * step;
-    row.scrollTo({ left, behavior: "smooth" });
+    row.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 
   return (
@@ -80,26 +82,41 @@ export function FeaturedGames({ schoolId }: { schoolId?: string }) {
           <div className="results-heading">
             <h2 className="athletics-section-title">{school.shortName} Results</h2>
             <Link href={`${root}/scores`}>All scores →</Link>
-            <button aria-label="Previous results" onClick={() => scroll(-1)}>‹</button>
-            <button aria-label="Next results" onClick={() => scroll(1)}>›</button>
+            <button aria-label="Previous results" onClick={() => scroll(-1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+            </button>
+            <button aria-label="Next results" onClick={() => scroll(1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
           </div>
           <div className="results-track" ref={track}>
             {finals.map((event) => (
               <Link className="result-card" key={event.id} href={`${root}/events/${event.id}`}>
+                <div className="result-header">
+                  <SportIcon sport={event.sport} />
+                  <span>{event.team} {event.sport}</span>
+                  <b>Final</b>
+                </div>
+                <div className="result-team" data-winner={event.result && event.result.school > event.result.opponent}>
+                  <TeamCrest school={school} compact />
+                  <span>{school.name}</span>
+                  <strong>{event.result?.school ?? "—"}</strong>
+                </div>
+                <div className="result-team" data-winner={event.result && event.result.opponent > event.result.school}>
+                  <OpponentCrest name={event.opponent} />
+                  <span>{event.opponent}</span>
+                  <strong>{event.result?.opponent ?? "—"}</strong>
+                </div>
                 <div className="result-date">
-                  <time dateTime={event.date}>{new Date(event.date + "T12:00:00").toLocaleDateString("en-US", {
-                    weekday: "short", month: "short", day: "numeric",
-                  })}</time>
-                  <span>{event.result ? "Final" : "Final · Score unavailable"}</span>
-                </div>
-                <div className="match-sport"><SportIcon sport={event.sport} />{event.team} {event.sport}</div>
-                <div className="result-team">
-                  <TeamCrest school={school} compact />{school.name}
-                  <strong className={event.result && event.result.school > event.result.opponent ? "winner" : ""}>{event.result?.school ?? "—"}</strong>
-                </div>
-                <div className="result-team">
-                  <OpponentCrest name={event.opponent} />{event.opponent}
-                  <strong className={event.result && event.result.opponent > event.result.school ? "winner" : ""}>{event.result?.opponent ?? "—"}</strong>
+                  <time dateTime={event.date}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+                    {new Date(event.date + "T12:00:00").toLocaleDateString("en-US", {
+                      weekday: "short", month: "short", day: "numeric",
+                    })}
+                  </time>
+                  <span>{event.result ? "Game details" : "Score unavailable"}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                  </span>
                 </div>
               </Link>
             ))}
