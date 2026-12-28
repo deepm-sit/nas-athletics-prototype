@@ -13304,6 +13304,12 @@ body {
 .v2-hub-head h2 {
   flex: 1;
 }
+.v2-home-news-accordion > * {
+  border-top: 1px solid var(--ui-border);
+}
+.v2-home-news-accordion > :first-child {
+  border-top: 0;
+}
 .v2-home-featured-news {
   display: grid;
   grid-template-columns: 35% 1fr;
@@ -13350,25 +13356,51 @@ body {
 .v2-video-head small {
   color: var(--ui-muted);
 }
-.v2-home-news-list a {
+.v2-home-news-list a,
+.v2-home-news-row-btn {
+  width: 100%;
   display: grid;
   grid-template-columns: 74px 1fr auto;
   gap: 10px;
   align-items: center;
-  margin-inline: 16px;
+  padding: 10px 16px;
   border-top: 1px solid var(--ui-border);
-  padding-block: 10px;
   font-size: 13px;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition: background 160ms ease;
 }
-.v2-home-news-list img {
+.v2-home-news-row-btn:hover {
+  background: #f8fafc;
+}
+.v2-home-news-list img,
+.v2-home-news-row-btn img {
   height: 48px;
 }
-.v2-home-news-list small {
+.v2-home-news-list small,
+.v2-home-news-row-btn small {
   display: block;
 }
+.v2-home-news-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.v2-home-news-read-link {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ui-primary-dark);
+}
 .v2-home-schedule-heading {
-  background: var(--ui-dark);
+  background: linear-gradient(100deg, #0d1b34 0%, #162a4d 100%);
   color: white;
+  border-bottom: 3px solid var(--ui-primary);
 }
 .v2-home-schedule-heading:before {
   display: none;
@@ -13376,104 +13408,168 @@ body {
 .v2-home-sport-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  background: var(--ui-background);
+  gap: 5px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   padding: 5px;
-  margin: 12px;
-  border-radius: 5px;
+  margin: 14px 16px 8px;
+  border-radius: 8px;
 }
 .v2-home-sport-filters button {
   flex: auto;
-  font-weight: 700;
-  font-size: 13px;
-  border-radius: 4px;
-  padding: 7px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: #334155;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
-.v2-home-sport-filters button.is-active,
-.v2-home-ticket-link:hover {
+.v2-home-sport-filters button:hover {
+  color: #0d1b34;
+  background: rgba(255, 255, 255, 0.7);
+}
+.v2-home-sport-filters button.is-active {
   background: var(--ui-primary);
   color: white;
+  box-shadow: 0 4px 10px rgba(181, 31, 53, 0.28);
 }
 .v2-home-schedule-row {
   display: grid;
-  grid-template-columns: 52px 32px minmax(0, 1.2fr) minmax(0, 0.9fr) 80px;
+  grid-template-columns: 56px 40px minmax(0, 1.2fr) minmax(0, 0.9fr) 92px;
   gap: 12px;
   align-items: center;
-  min-height: 72px;
-  padding: 10px 12px;
+  min-height: 76px;
+  padding: 12px 16px;
   border-top: 1px solid var(--ui-border);
+  transition: background 160ms ease;
+}
+.v2-home-schedule-row:hover {
+  background: #f8fafc;
 }
 .v2-home-date-block {
   display: grid;
   place-content: center;
   text-align: center;
-  background: #edf0f4;
-  border-radius: 5px;
+  background: #f1f5f9;
+  border-left: 3px solid var(--ui-primary);
+  border-radius: 6px;
   min-height: 54px;
-  font: 800 26px/1 var(--display);
+  color: #0d1b34;
+  font: 900 24px/1 var(--display);
   text-transform: uppercase;
 }
 .v2-home-date-block span {
-  font-size: 15px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ui-primary);
+}
+.v2-home-sport-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(181, 31, 53, 0.08);
+  display: grid;
+  place-items: center;
 }
 .v2-home-sport-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   color: var(--ui-primary);
+}
+.v2-home-game-teams strong {
+  font-size: 14.5px;
+  color: #0d1b34;
 }
 .v2-home-game-teams span {
   display: block;
-  font-size: 12px;
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.v2-home-game-meta strong {
+  font-size: 13.5px;
+  color: #0d1b34;
 }
 .v2-home-game-meta span {
   font-size: 12px;
 }
 .v2-home-ticket-link {
   text-align: center;
-  font: 700 15px/1 var(--display);
-  border: 1px solid var(--ui-primary);
-  border-radius: 4px;
-  color: var(--ui-primary-dark);
-  padding: 9px 2px;
+  font: 800 13.5px/1 var(--display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #102445;
+  border: 1px solid #102445;
+  border-radius: 6px;
+  color: #ffffff;
+  padding: 10px 6px;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.v2-home-ticket-link:hover {
+  background: var(--ui-primary);
+  border-color: var(--ui-primary);
+  color: white;
 }
 .schedule-footer,
 .v2-hub-footer-btn {
   display: block;
   border-top: 1px solid var(--ui-border);
-  padding: 12px 16px;
+  background: #f8fafc;
+  padding: 13px 16px;
   text-align: center;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .v2-home-empty {
   padding: 18px;
 }
 .v2-home-stats-panel {
-  background: var(--ui-dark);
+  background: linear-gradient(160deg, #0d1b34 0%, #071022 100%);
   color: white;
-  padding: 18px;
+  padding: 20px;
   border-radius: var(--ui-radius);
+  border-top: 4px solid var(--ui-primary);
+  box-shadow: 0 12px 26px rgba(7, 16, 34, 0.22);
+}
+.v2-home-stat-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .v2-home-stat-list > div {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-block: 16px;
-  border-top: 1px solid #ffffff26;
-}
-.v2-home-stat-list {
-  margin-top: 13px;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .v2-home-stat-list > div:last-child {
-  padding-bottom: 0;
+  padding-bottom: 14px;
 }
 .v2-home-stat-list svg {
   width: 30px;
   height: 30px;
+  color: #ffd200;
+  flex: none;
 }
 .v2-home-stat-list strong {
-  font: italic 800 42px/1 var(--display);
+  font: italic 900 40px/1 var(--display);
+  color: #ffffff;
 }
 .v2-home-stat-list small {
-  font-size: 13px;
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 /* Matchups and programs */
@@ -14349,7 +14445,13 @@ body {
   .v2-home-sport-filters button {
     font-size: 12px;
   }
-  .v2-home-featured-news {
+  .v2-home-news-accordion > * {
+  border-top: 1px solid var(--ui-border);
+}
+.v2-home-news-accordion > :first-child {
+  border-top: 0;
+}
+.v2-home-featured-news {
     grid-template-columns: 30% 1fr;
     gap: 10px;
     padding: 12px;

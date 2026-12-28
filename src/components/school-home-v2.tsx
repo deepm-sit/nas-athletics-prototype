@@ -74,6 +74,7 @@ export function SchoolHomeShowcase({
   const scheduleTrackRef = useRef<HTMLDivElement>(null);
   const [canScroll, setCanScroll] = useState(false);
   const [adUnavailable, setAdUnavailable] = useState(false);
+  const [activeNewsIdx, setActiveNewsIdx] = useState(0);
   useEffect(() => {
     const track = scheduleTrackRef.current;
     if (!track) return;
@@ -512,57 +513,65 @@ export function SchoolHomeShowcase({
               </Link>
             </div>
             {leadStory ? (
-              <>
-                <Link
-                  className="v2-home-featured-news"
-                  href={schoolHref(school, `news/${publicContentId(leadStory.id)}`)}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      mediaOverrides?.storyImages?.[0] ||
-                      leadStory.image ||
-                      "/images/gallery/gallery-08.jpg"
-                    }
-                    alt={leadStory.title}
-                  />
-                  <span className="v2-home-news-copy">
-                    <span className="v2-home-news-category">
-                      {leadStory.category}
-                    </span>
-                    <strong>{leadStory.title}</strong>
-                    <span className="v2-home-news-summary">
-                      {leadStory.summary}
-                    </span>
-                    <small>{leadStory.date}</small>
-                  </span>
-                </Link>
-                <div className="v2-home-news-list">
-                  {secondaryStories.slice(0, 3).map((story, idx) => (
-                    <Link
+              <div className="v2-home-news-accordion">
+                {[leadStory, ...secondaryStories.slice(0, 3)].map((story, idx) => {
+                  const isExpanded = idx === activeNewsIdx;
+                  const storyImg =
+                    mediaOverrides?.storyImages?.[idx] ||
+                    story.image ||
+                    (idx === 0
+                      ? "/images/gallery/gallery-08.jpg"
+                      : idx === 1
+                        ? "/images/gallery/gallery-11.jpg"
+                        : "/images/gallery/gallery-04.jpg");
+                  if (isExpanded) {
+                    return (
+                      <div className="v2-home-featured-news" key={story.id}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={storyImg} alt={story.title} />
+                        <div className="v2-home-news-copy">
+                          <span className="v2-home-news-category">
+                            {story.category}
+                          </span>
+                          <strong>{story.title}</strong>
+                          <span className="v2-home-news-summary">
+                            {story.summary}
+                          </span>
+                          <div className="v2-home-news-meta-row">
+                            <small>{story.date}</small>
+                            <Link
+                              className="v2-home-news-read-link"
+                              href={schoolHref(
+                                school,
+                                `news/${publicContentId(story.id)}`,
+                              )}
+                            >
+                              Read story →
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+                  return (
+                    <button
+                      type="button"
+                      className="v2-home-news-row-btn"
                       key={story.id}
-                      href={schoolHref(school, `news/${publicContentId(story.id)}`)}
+                      aria-expanded="false"
+                      onClick={() => setActiveNewsIdx(idx)}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={
-                          mediaOverrides?.storyImages?.[idx + 1] ||
-                          story.image ||
-                          (idx
-                            ? "/images/gallery/gallery-04.jpg"
-                            : "/images/gallery/gallery-11.jpg")
-                        }
-                        alt=""
-                      />
+                      <img src={storyImg} alt="" />
                       <span>
                         <strong>{story.title}</strong>
                         <small>{story.date}</small>
                       </span>
                       <span aria-hidden="true">→</span>
-                    </Link>
-                  ))}
-                </div>
-              </>
+                    </button>
+                  );
+                })}
+              </div>
             ) : (
               <p className="v2-home-empty">
                 There are no recent stories to show.
