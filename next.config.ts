@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/schools/:slug(west-davidson|partriots)/:section(events|news)/sch-west-davidson-:item",
+        destination: "/schools/partriots/:section/sch-partriots-:item",
+        permanent: true,
+      },
+      {
+        source: "/schools/west-davidson/:path*",
+        destination: "/schools/partriots/:path*",
+        permanent: true,
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

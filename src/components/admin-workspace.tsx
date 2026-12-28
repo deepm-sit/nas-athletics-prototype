@@ -7,6 +7,7 @@ import type { CSSProperties, FormEvent } from "react";
 import { districts, schools as baseSchools, type SchoolConfig } from "@/lib/data";
 import {
   ADMIN_STORAGE_KEY,
+  restoreAdminStore,
   createInitialAdminStore,
   createPagesForSchool,
   newManagedSchool,
@@ -129,7 +130,7 @@ export function AdminWorkspace() {
           } catch { /* use the default network workspace */ }
         }
         if (raw) {
-          const saved = JSON.parse(raw) as AdminDemoStore;
+          const saved = restoreAdminStore(raw);
           if (Array.isArray(saved.schools) && saved.layouts && saved.pages && saved.navigation && saved.content) {
             setStore(saved);
             const restoredSchoolId = restoredWorkspace?.scope === "School" && saved.schools.some((school) => school.id === restoredWorkspace?.id) ? restoredWorkspace.id : saved.schools[0]?.id;

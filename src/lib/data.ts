@@ -34,6 +34,8 @@ export interface SchoolConfig {
   slug: string;
   name: string;
   shortName: string;
+  brandName?: string;
+  tabTitle?: string;
   mascot: string;
   districtId: string;
   state: string;
@@ -41,7 +43,10 @@ export interface SchoolConfig {
   address?: string;
   domain: string;
   logo: string;
+  logoSrc?: string;
+  footerLogo?: string;
   favicon?: string;
+  appleIcon?: string;
   timezone: string;
   gradeBand: "high" | "middle";
   demo?: boolean;
@@ -61,7 +66,15 @@ export interface SchoolConfig {
   homepageSections: HomepageSection[];
   integrations: SchoolIntegrations;
   socialLinks: SocialLink[];
+  featuredInstagramSchoolId?: string;
+  featuredEventsSchoolId?: string;
 }
+export function athleticsBrandName(school: SchoolConfig) {
+  return school.brandName ?? (/mascot not supplied/i.test(school.mascot)
+    ? school.shortName
+    : school.mascot);
+}
+
 export interface District {
   id: string;
   slug: string;
@@ -88,10 +101,19 @@ export interface SportEvent {
   date: string;
   time: string;
   venue: string;
-  home: boolean;
-  status: "upcoming" | "final";
+  home: boolean | null;
+  startsAt?: string;
+  result?: { school: number; opponent: number };
+  status: "upcoming" | "live" | "final";
   homeScore?: number;
   awayScore?: number;
+}
+export function schoolResult(event: SportEvent) {
+  if (event.result) return event.result;
+  if (event.homeScore == null || event.awayScore == null || event.home == null) return null;
+  return event.home
+    ? { school: event.homeScore, opponent: event.awayScore }
+    : { school: event.awayScore, opponent: event.homeScore };
 }
 export interface NewsArticle {
   id: string;
@@ -131,6 +153,12 @@ const baseFeatures: Record<SchoolFeature, boolean> = {
   schedules: true,
   sponsorships: true,
 };
+const instagramBySchoolId: Partial<Record<string, string>> = {
+  "sch-west": "https://www.instagram.com/westcabsports/",
+  "sch-wootton":
+    "https://www.instagram.com/woottonsports/?utm_source=ig_embed&ig_rid=A1ZTAlVVVQbdyRxrRNaxkNT",
+};
+
 function school(
   id: string,
   slug: string,
@@ -152,13 +180,22 @@ function school(
     id,
     slug,
     name,
-    shortName: name.replace(" High School", ""),
+    shortName: id === "sch-wootton" ? "Wootton" : name.replace(" High School", ""),
+    ...((id === "sch-wootton" || id === "sch-west-davidson") && {
+      brandName: id === "sch-wootton" ? "Partriots" : name,
+      tabTitle: "Thomas S Wootton High School - Patriots Official Athletic Website",
+      featuredEventsSchoolId: "sch-wootton",
+      logoSrc: "/images/wootton-flag.webp",
+      footerLogo: "/images/wootton-athletics.webp",
+      favicon: "/images/wootton-icon-32.png",
+      appleIcon: "/images/wootton-icon-180.png",
+    }),
     mascot,
     districtId,
     state,
     city,
     domain,
-    logo: `${name.split(" ")[0]} ${mascot}`,
+    logo: name === mascot ? name : `${name.split(" ")[0]} ${mascot}`,
     timezone: state === "Maryland" ? "America/New_York" : "America/New_York",
     gradeBand,
     demo,
@@ -179,16 +216,30 @@ function school(
       { id: "games", title: "Upcoming games", enabled: true },
       { id: "news", title: "Latest news", enabled: true },
       { id: "sports", title: "Explore sports", enabled: true },
-      { id: "watch", title: "Watch the Wolverines", enabled: true },
+      { id: "watch", title: `Watch the ${mascot === "Mascot not supplied" ? name.replace(" High School", "") : mascot}`, enabled: true },
     ],
     integrations: { tickets: "", streaming: "", registration: "" },
-    socialLinks: [
-      { label: "Instagram", href: "#social-instagram" },
-      { label: "Facebook", href: "#social-facebook" },
-    ],
+    featuredInstagramSchoolId: id === "sch-west-davidson" ? "sch-wootton" : undefined,
+    socialLinks: instagramBySchoolId[id]
+      ? [{ label: "Instagram", href: instagramBySchoolId[id] }]
+      : [],
   };
 }
 export const schools: SchoolConfig[] = [
+  school(
+    "sch-west-davidson",
+    "partriots",
+    "PARTRIOTS",
+    "PARTRIOTS",
+    "dist-davidson",
+    "North Carolina",
+    "Lexington",
+    "partriots.demo.local",
+    "#D50000",
+    "#8B0000",
+    "#FFD200",
+    { onlineStore: true },
+  ),
   school(
     "sch-west",
     "west-cabarrus",
@@ -221,7 +272,7 @@ export const schools: SchoolConfig[] = [
   school(
     "sch-wootton",
     "wootton",
-    "Wootton High School",
+    "Thomas S Wootton High School",
     "Patriots",
     "dist-montgomery",
     "Maryland",
@@ -352,6 +403,96 @@ export const schools: SchoolConfig[] = [
     {},
     "sports-first",
     true,
+  ),
+  school(
+    "sch-central-davidson",
+    "central-davidson",
+    "Central Davidson High School",
+    "Spartans",
+    "dist-davidson",
+    "North Carolina",
+    "Lexington",
+    "centraldavidson.example",
+    "#1E3A8A",
+    "#101218",
+    "#F59E0B",
+    {},
+    "sports-first",
+  ),
+  school(
+    "sch-east-davidson",
+    "east-davidson",
+    "East Davidson High School",
+    "Golden Eagles",
+    "dist-davidson",
+    "North Carolina",
+    "Thomasville",
+    "eastdavidson.example",
+    "#1D4ED8",
+    "#101218",
+    "#FFD200",
+    {},
+    "sports-first",
+  ),
+  school(
+    "sch-ledford",
+    "ledford",
+    "Ledford High School",
+    "Panthers",
+    "dist-davidson",
+    "North Carolina",
+    "Thomasville",
+    "ledford.example",
+    "#B91C1C",
+    "#101218",
+    "#E5E7EB",
+    {},
+    "sports-first",
+  ),
+  school(
+    "sch-north-davidson",
+    "north-davidson",
+    "North Davidson High School",
+    "Black Knights",
+    "dist-davidson",
+    "North Carolina",
+    "Lexington",
+    "northdavidson.example",
+    "#EA580C",
+    "#101218",
+    "#F3F4F6",
+    {},
+    "sports-first",
+  ),
+  school(
+    "sch-oak-grove",
+    "oak-grove",
+    "Oak Grove High School",
+    "Grizzlies",
+    "dist-davidson",
+    "North Carolina",
+    "Winston-Salem",
+    "oakgrove.example",
+    "#0F766E",
+    "#101218",
+    "#FDE047",
+    {},
+    "sports-first",
+  ),
+  school(
+    "sch-south-davidson",
+    "south-davidson",
+    "South Davidson High School",
+    "Wildcats",
+    "dist-davidson",
+    "North Carolina",
+    "Denton",
+    "southdavidson.example",
+    "#15803D",
+    "#101218",
+    "#FACC15",
+    {},
+    "sports-first",
   ),
   school(
     "sch-davidson-demo",
@@ -528,7 +669,55 @@ export const sports: Sport[] = [
 ];
 const demoOpponents = ["Northwest Cabarrus", "West Cabarrus", "Gaithersburg", "Concord", "Central Cabarrus", "Jay M. Robinson", "Hickory Ridge", "Cox Mill", "Mount Pleasant", "Ashe County", "Alexander Central"];
 const demoSports = ["Basketball", "Wrestling", "Soccer", "Track & Field"];
-export const events: SportEvent[] = schools.flatMap((s, i) => [
+const swimmingPrograms: Sport[] = [
+  { id: "swimming", name: "Swimming", gender: "Boys", levels: ["Varsity"], season: "Winter" },
+  { id: "swimming-g", name: "Swimming", gender: "Girls", levels: ["Varsity"], season: "Winter" },
+];
+
+export function schoolSports(schoolId: string) {
+  return schoolId === "sch-wootton" ? [...sports, ...swimmingPrograms] : sports;
+}
+
+// The results list supplies team scores but does not identify the home side.
+function woottonFinal(
+  date: string, team: "Boys" | "Girls", sport: "Basketball" | "Swimming",
+  opponent: string, result?: SportEvent["result"],
+): SportEvent {
+  return {
+    id: `wootton-${date}-${team}-${sport}`.toLowerCase(),
+    schoolId: "sch-wootton", team: `${team} Varsity`, sport, date, opponent,
+    home: null, venue: "", time: "", status: "final", result,
+  };
+}
+
+export const featuredEvents: SportEvent[] = [
+  {
+    id: "wootton-2027-01-05-girls-basketball",
+    schoolId: "sch-wootton",
+    team: "Girls Varsity",
+    sport: "Basketball",
+    opponent: "Winston Churchill High School",
+    date: "2027-01-05",
+    time: "7:15 PM EST",
+    startsAt: "2027-01-05T19:15:00-05:00",
+    venue: "Winston Churchill High School (Potomac, MD)",
+    home: false,
+    status: "upcoming",
+  },
+  woottonFinal("2026-12-22", "Boys", "Basketball", "Bethesda-Chevy Chase High School", { school: 54, opponent: 58 }),
+  woottonFinal("2026-12-21", "Girls", "Basketball", "Bethesda-Chevy Chase High School", { school: 58, opponent: 51 }),
+  woottonFinal("2026-12-19", "Boys", "Swimming", "Northwest High School", { school: 84, opponent: 35 }),
+  woottonFinal("2026-12-19", "Girls", "Swimming", "Northwest High School", { school: 77, opponent: 33 }),
+  woottonFinal("2026-12-19", "Boys", "Basketball", "Walt Whitman High School", { school: 50, opponent: 69 }),
+  woottonFinal("2026-12-19", "Girls", "Basketball", "Walt Whitman High School"),
+];
+
+// Keep the stored school ID stable while using the current brand in public URLs.
+export function publicContentId(id: string) {
+  return id.replace(/^sch-west-davidson-/, "sch-partriots-");
+}
+
+const demoEvents: SportEvent[] = schools.flatMap((s, i) => [
   {
     id: `${s.id}-evt1`,
     schoolId: s.id,
@@ -580,14 +769,20 @@ export const events: SportEvent[] = schools.flatMap((s, i) => [
     status: "upcoming",
   },
 ]);
+export const events = [...featuredEvents, ...demoEvents];
 export const articles: NewsArticle[] = schools.flatMap((s) => [
   {
     id: `${s.id}-news1`,
     schoolId: s.id,
     category: "Athletics",
-    title: `${s.shortName} ${s.gradeBand === "middle" ? "winter teams build momentum" : "winter teams open conference play"}`,
+    title:
+      s.id === "sch-west-davidson"
+        ? `${s.shortName} Update: Winter Season in Full Swing`
+        : `${s.shortName} ${s.gradeBand === "middle" ? "winter teams build momentum" : "winter teams open conference play"}`,
     summary:
-      "A new season brings a full slate of home matchups and student-athlete milestones.",
+      s.id === "sch-west-davidson"
+        ? `Varsity basketball, wrestling, and indoor track programs lead ${s.shortName} into a high-stakes conference stretch with strong home support.`
+        : "A new season brings a full slate of home matchups and student-athlete milestones.",
     date: "December 18, 2026",
     image: "",
   },

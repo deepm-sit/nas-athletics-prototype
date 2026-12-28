@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { SchoolConfig, SportEvent } from "@/lib/data";
+import { schoolResult, type SchoolConfig, type SportEvent } from "@/lib/data";
 import { getSportMedia, SportIcon, TeamCrest } from "@/components/athletics-brand";
 
 export function VideoHighlightsGrid({
@@ -60,6 +60,7 @@ export function VideoHighlightsGrid({
         <div className="video-network-cards">
           {visibleEvents.map((event) => {
             const media = getSportMedia(event.sport);
+            const score = schoolResult(event);
             return (
               <button
                 type="button"
@@ -103,7 +104,7 @@ export function VideoHighlightsGrid({
                   </strong>
                   <small>
                     {event.status === "final"
-                      ? `Final ${event.homeScore ?? 0}–${event.awayScore ?? 0} vs. ${event.opponent}`
+                      ? `Final${score ? " " + score.school + "–" + score.opponent : ""} vs. ${event.opponent}`
                       : `Matchup vs. ${event.opponent}`}{" "}
                     · {event.date}
                   </small>

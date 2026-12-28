@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="West Davidson Dragons Logo">
+  <defs>
+    <linearGradient id="dragon-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22A84E"/>
+      <stop offset="55%" stop-color="#157F38"/>
+      <stop offset="100%" stop-color="#0B4F22"/>
+    </linearGradient>
+    <linearGradient id="dragon-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE047"/>
+      <stop offset="100%" stop-color="#E5A800"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield / Crest Backplate -->
+  <path d="M60 6 L108 24 V60 C108 88 86 106 60 114 C34 106 12 88 12 60 V24 Z" fill="#101218" stroke="#FFFFFF" stroke-width="3.5"/>
+  <path d="M60 11 L102 27 V59 C102 84 82 100 60 107 C38 100 18 84 18 59 V27 Z" fill="url(#dragon-emerald)" stroke="#FFD200" stroke-width="2"/>
+  <!-- Stylized Fierce Green Dragon Head -->
+  <path d="M30 58 C28 43 38 28 56 24 L66 17 L63 26 L78 21 L72 31 L88 30 L78 40 C86 43 92 49 93 57 C94 64 89 70 81 71 L68 70 L76 78 C66 80 57 77 52 72 L46 88 L38 80 L34 94 L27 77 C24 71 27 64 30 58 Z" fill="#0B4F22" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M35 57 C34 45 43 32 58 29 L63 23 L61 30 L73 26 L68 34 L82 34 L73 42 C81 45 86 50 87 56 C87 61 83 65 77 66 L61 65 L69 73 C61 74 53 71 49 66 L44 79 L39 73 L35 84 L31 71 C29 66 32 61 35 57 Z" fill="url(#dragon-emerald)"/>
+  <!-- Snout & Jaw Highlights -->
+  <path d="M58 46 L84 52 C86 56 83 62 76 62 L57 60 Z" fill="#27BD59"/>
+  <path d="M55 62 L73 64 L68 70 L53 67 Z" fill="#FFFFFF"/>
+  <!-- Fierce Eye & Horn Accent -->
+  <path d="M54 41 L67 38 L61 45 Z" fill="url(#dragon-gold)"/>
+  <circle cx="62" cy="42" r="2" fill="#101218"/>
+  <!-- Wing / Crest Ridge -->
+  <path d="M38 48 C43 40 52 35 63 34 C54 39 47 45 44 53 Z" fill="#34D96A"/>
+  <!-- Bottom WD Monogram Accent -->
+  <text x="60" y="99" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="#FFFFFF">DRAGONS</text>
+</svg>
+

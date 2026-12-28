@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { sports, type Season, type SchoolConfig } from "@/lib/data";
+import { schoolSports, type Season, type SchoolConfig } from "@/lib/data";
 import { SportIcon } from "@/components/athletics-brand";
 
 const seasonFilters: Array<"All" | Season> = ["All", "Fall", "Winter", "Spring"];
@@ -11,7 +11,7 @@ export function SportsMenu({ school }: { school: SchoolConfig }) {
   const [open, setOpen] = useState(false);
   const [season, setSeason] = useState<"All" | Season>("All");
   const root = `/schools/${school.slug}`;
-  const available = school.features.schedules ? sports : [];
+  const available = school.features.schedules ? schoolSports(school.id) : [];
   const filtered =
     season === "All"
       ? available

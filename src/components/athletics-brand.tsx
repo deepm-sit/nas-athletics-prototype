@@ -1,4 +1,5 @@
-import type { SchoolConfig } from "@/lib/data";
+import Image from "next/image";
+import { schools, type SchoolConfig } from "@/lib/data";
 
 function initials(value: string) {
   return value
@@ -13,35 +14,63 @@ function initials(value: string) {
 export function getSportMedia(sport: string): { image: string; video: string } {
   const key = sport.toLowerCase();
   if (key.includes("basket")) {
-    return { image: "/images/sports/basketball.jpg", video: "/videos/basketball.mp4" };
+    return {
+      image: "/images/sports/basketball.jpg",
+      video: "/videos/basketball.mp4",
+    };
   }
   if (key.includes("soccer")) {
     return { image: "/images/sports/soccer.jpg", video: "/videos/soccer.mp4" };
   }
   if (key.includes("foot")) {
-    return { image: "/images/sports/football.jpg", video: "/videos/football.mp4" };
+    return {
+      image: "/images/sports/football.jpg",
+      video: "/videos/football.mp4",
+    };
   }
   if (key.includes("track") || key.includes("cross")) {
     return { image: "/images/sports/track.jpg", video: "/videos/track.mp4" };
   }
+  // CC0, Snyder261: https://commons.wikimedia.org/wiki/File:Two_young_men_wrestle.jpg
   if (key.includes("wrest")) {
-    return { image: "/images/sports/wrestling.jpg", video: "/videos/wrestling.mp4" };
+    return {
+      image: "/images/sports/mat-wrestling.jpg",
+      video: "/videos/wrestling.mp4",
+    };
   }
-  return { image: "/images/sports/football.jpg", video: "/videos/football.mp4" };
+  return {
+    image: "/images/sports/football.jpg",
+    video: "/videos/football.mp4",
+  };
 }
 
 function MascotGlyph({ mascot }: { mascot: string }) {
   const m = mascot.toLowerCase();
-  if (m.includes("cougar") || m.includes("tiger") || m.includes("wildcat") || m.includes("panther") || m.includes("lion")) {
+  if (
+    m.includes("cougar") ||
+    m.includes("tiger") ||
+    m.includes("wildcat") ||
+    m.includes("panther") ||
+    m.includes("lion")
+  ) {
     // Sleek feline / cougar silhouette emblem
     return (
       <g className="crest-mascot-glyph">
         <path d="M34 29c2-5 6-8 8-8 1 3 3 5 8 5s7-2 8-5c2 0 6 3 8 8 1 4 0 9-3 12l-5 4c-2 2-5 3-8 3s-6-1-8-3l-5-4c-3-3-4-8-3-12Z" />
-        <path className="crest-mascot-cut" d="M40 33l5 2-3 3zm20 0-5 2 3 3zm-13 7h6l-3 4z" />
+        <path
+          className="crest-mascot-cut"
+          d="M40 33l5 2-3 3zm20 0-5 2 3 3zm-13 7h6l-3 4z"
+        />
       </g>
     );
   }
-  if (m.includes("wolver") || m.includes("husk") || m.includes("wolf") || m.includes("bulldog") || m.includes("dog")) {
+  if (
+    m.includes("wolver") ||
+    m.includes("husk") ||
+    m.includes("wolf") ||
+    m.includes("bulldog") ||
+    m.includes("dog")
+  ) {
     return (
       <g className="crest-mascot-glyph">
         <path d="M35 28l6-7 5 5h8l5-5 6 7-2 11-8 7-5 2-5-2-8-7Z" />
@@ -49,7 +78,12 @@ function MascotGlyph({ mascot }: { mascot: string }) {
       </g>
     );
   }
-  if (m.includes("trojan") || m.includes("knight") || m.includes("spartan") || m.includes("warrior")) {
+  if (
+    m.includes("trojan") ||
+    m.includes("knight") ||
+    m.includes("spartan") ||
+    m.includes("warrior")
+  ) {
     return (
       <g className="crest-mascot-glyph">
         <path d="M38 22c6-4 18-4 24 0l2 9c0 8-5 14-14 17-9-3-14-9-14-17l2-9Z" />
@@ -57,7 +91,12 @@ function MascotGlyph({ mascot }: { mascot: string }) {
       </g>
     );
   }
-  if (m.includes("patriot") || m.includes("eagle") || m.includes("hawk") || m.includes("falcon")) {
+  if (
+    m.includes("patriot") ||
+    m.includes("eagle") ||
+    m.includes("hawk") ||
+    m.includes("falcon")
+  ) {
     return (
       <g className="crest-mascot-glyph">
         <path d="M50 20l4 8 9 1-6 6 2 9-9-4-9 4 2-9-6-6 9-1z" />
@@ -79,6 +118,14 @@ function MascotGlyph({ mascot }: { mascot: string }) {
   );
 }
 
+export function getSchoolLogoSrc(school: SchoolConfig): string | null {
+  if (school.logoSrc) return school.logoSrc;
+  if (school.slug === "west-cabarrus" || school.id === "sch-west") {
+    return "/images/wolverines-logo.png";
+  }
+  return null;
+}
+
 export function TeamCrest({
   school,
   compact = false,
@@ -86,6 +133,22 @@ export function TeamCrest({
   school: SchoolConfig;
   compact?: boolean;
 }) {
+  const logoSrc = getSchoolLogoSrc(school);
+  if (logoSrc) {
+    return (
+      <span
+        className={`team-crest${compact ? " team-crest-compact" : ""}`}
+        aria-label={`${school.shortName} athletics logo`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="team-crest-img"
+          src={logoSrc}
+          alt={`${school.shortName} logo`}
+        />
+      </span>
+    );
+  }
   const uid = school.slug.replace(/[^a-z0-9]/gi, "");
   return (
     <span
@@ -96,7 +159,10 @@ export function TeamCrest({
         <defs>
           <linearGradient id={`crest-grad-${uid}`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="var(--school-primary)" />
-            <stop offset="100%" stopColor="var(--school-dark, var(--school-secondary))" />
+            <stop
+              offset="100%"
+              stopColor="var(--school-dark, var(--school-secondary))"
+            />
           </linearGradient>
         </defs>
         <path
@@ -128,6 +194,14 @@ export function TeamCrest({
 
 export function SportIcon({ sport }: { sport: string }) {
   const s = sport.toLowerCase();
+  if (s.includes("swim")) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="18" cy="9" r="2.3" />
+        <path d="m4 13 7-5-4-3 4-3m0 6 5 5M2 15q2 2 5 0t5 0 5 0 5 0M2 20q2 2 5 0t5 0 5 0 5 0" />
+      </svg>
+    );
+  }
   if (s.includes("basket")) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -148,22 +222,40 @@ export function SportIcon({ sport }: { sport: string }) {
   if (s.includes("wrest")) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="4.5" />
-        <path d="M6 12h12" />
+        <circle cx="9" cy="5" r="1.7" />
+        <circle cx="15" cy="5" r="1.7" />
+        <path d="M2 20l4-6 4 2-2 5M6 14 4 10l3-2 5 3 4-3m6 12-4-6-4 2 2 5m2-7 2-4-3-2-5 3-4-3M2 21h20" />
       </svg>
     );
   }
   if (s.includes("track")) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="6" width="18" height="12" rx="6" />
-        <rect x="6.5" y="9" width="11" height="6" rx="3" />
-        <path d="M12 3v3M12 18v3" />
+        <circle cx="16" cy="4" r="2" />
+        <path d="m5 10 3-3 5 1 3 4h5m-8-4-4 6 6 2 2 6M3 19l4-1 2-4M2 5h4M1 13h4" />
       </svg>
     );
   }
-  // Football / generic
+  if (/baseball|softball/.test(s))
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M5 5q8 7 0 14M19 5q-8 7 0 14" />
+      </svg>
+    );
+  if (s.includes("volley"))
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 12Q7 6 12 2M12 12Q20 12 21 7M12 12Q10 19 5 19M6 4q-2 6 3 11M19 19q-5 0-7-3M16 3q2 3 0 8" />
+      </svg>
+    );
+  if (!s.includes("foot"))
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 3v7m-5 0h10" />
+      </svg>
+    );
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 19c1.5-8 7-13.5 15-15-1.5 8-7 13.5-15 15Z" />
@@ -181,49 +273,109 @@ export function SponsorLogo({
     return (
       <svg viewBox="0 0 36 36" aria-hidden="true">
         <path d="M18 4 4 11v3h28v-3L18 4Z" fill="currentColor" />
-        <path d="M7 17v10M14 17v10M22 17v10M29 17v10M4 30h28" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+        <path
+          d="M7 17v10M14 17v10M22 17v10M29 17v10M4 30h28"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
       </svg>
     );
   }
   if (kind === "medical") {
     return (
       <svg viewBox="0 0 36 36" aria-hidden="true">
-        <path d="M18 4 6 9v9c0 7.5 5 12.5 12 15 7-2.5 12-7.5 12-15V9L18 4Z" fill="none" stroke="currentColor" strokeWidth="2.4" />
-        <path d="M18 11v12M12 17h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <path
+          d="M18 4 6 9v9c0 7.5 5 12.5 12 15 7-2.5 12-7.5 12-15V9L18 4Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+        />
+        <path
+          d="M18 11v12M12 17h12"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
       </svg>
     );
   }
   if (kind === "fitness") {
     return (
       <svg viewBox="0 0 36 36" aria-hidden="true">
-        <path d="M8 14v8M12 11v14M24 11v14M28 14v8M12 18h12" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+        <path
+          d="M8 14v8M12 11v14M24 11v14M28 14v8M12 18h12"
+          stroke="currentColor"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
       </svg>
     );
   }
   if (kind === "dining") {
     return (
       <svg viewBox="0 0 36 36" aria-hidden="true">
-        <path d="M11 6v10a4 4 0 0 0 8 0V6M15 6v24M25 6v24M25 18h4V6" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path
+          d="M11 6v10a4 4 0 0 0 8 0V6M15 6v24M25 6v24M25 18h4V6"
+          stroke="currentColor"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
       </svg>
     );
   }
   if (kind === "tech") {
     return (
       <svg viewBox="0 0 36 36" aria-hidden="true">
-        <path d="M8 25a10 10 0 0 1 20 0M13 25a5 5 0 0 1 10 0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+        <path
+          d="M8 25a10 10 0 0 1 20 0M13 25a5 5 0 0 1 10 0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
         <circle cx="18" cy="26" r="2.5" fill="currentColor" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 36 36" aria-hidden="true">
-      <path d="M11 6h14l6 6-4 4-3-2v16H12V14l-3 2-4-4 6-6Z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="m18 13 1.4 2.8 3.1.4-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.4z" fill="currentColor" />
+      <path
+        d="M11 6h14l6 6-4 4-3-2v16H12V14l-3 2-4-4 6-6Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m18 13 1.4 2.8 3.1.4-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.4z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
 
+const opponentLogos = new Map([
+  ["Bethesda-Chevy Chase High School", { src: "/images/bethesda-chevy-chase.webp", background: "#002954" }],
+  ["Northwest High School", { src: "/images/northwest-high.webp", background: "#000" }],
+]);
+
 export function OpponentCrest({ name }: { name: string }) {
+  const logo = opponentLogos.get(name.trim());
+  if (logo) {
+    return (
+      <span className="opponent-crest opponent-logo" style={{ backgroundColor: logo.background }}>
+        <Image src={logo.src} alt={`${name} logo`} width={64} height={64} unoptimized />
+      </span>
+    );
+  }
+  const opponent = schools.find(
+    (school) => school.shortName === name || school.name === name,
+  );
+  if (opponent && getSchoolLogoSrc(opponent))
+    return <TeamCrest school={opponent} compact />;
   const words = name.split(/\s+/).filter(Boolean);
   const abbr =
     words.length >= 2
@@ -241,7 +393,7 @@ export function OpponentCrest({ name }: { name: string }) {
           d="M32 8 54 15v21c0 14-9 24-22 29-13-5-22-15-22-29V15L32 8Z"
         />
         <text x="32" y="42" textAnchor="middle">
-          {abbr}
+          {name === "Opponent unconfirmed" ? "?" : abbr}
         </text>
       </svg>
     </span>
@@ -315,7 +467,14 @@ export function ShopGearGraphic({
           d="M68 38 38 64l16 32 16-10v82h92V86l16 10 16-32-30-26-20-12c-8-6-16-8-28-8s-20 2-28 8L68 38Z"
         />
         <path className="gear-pocket" d="M88 124h56l8 26H80l8-26Z" />
-        <rect className="gear-patch" x="98" y="80" width="36" height="22" rx="4" />
+        <rect
+          className="gear-patch"
+          x="98"
+          y="80"
+          width="36"
+          height="22"
+          rx="4"
+        />
         <text className="gear-patch-text" x="116" y="95" textAnchor="middle">
           {abbr}
         </text>
@@ -469,7 +628,7 @@ const ALL_GALLERY_POOL = [
     subtitle: "Conference soccer rivalries under the evening stadium lights.",
   },
   {
-    image: "/images/sports/wrestling.jpg",
+    image: "/images/sports/mat-wrestling.jpg",
     title: "Mat & Gym Showcase",
     category: "Invitational",
     season: "Winter",
@@ -513,7 +672,10 @@ function seededShuffle<T>(items: readonly T[], seed: number): T[] {
 export function getSchoolMediaSet(school: SchoolConfig) {
   const seed = schoolSeed(school.slug);
   const shuffled = seededShuffle(ALL_GALLERY_POOL, seed);
-  const toGalleryItem = (item: (typeof ALL_GALLERY_POOL)[number], idx: number) => ({
+  const toGalleryItem = (
+    item: (typeof ALL_GALLERY_POOL)[number],
+    idx: number,
+  ) => ({
     image: item.image,
     title: item.title,
     count: `${18 + ((seed + idx * 7) % 24)} Photos`,

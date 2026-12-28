@@ -3,10 +3,13 @@ export const instant = false;
 import { notFound } from "next/navigation";
 import {
   getEventsBySchool,
+  athleticsBrandName,
+  schoolResult,
+  publicContentId,
   getSchoolBySlug,
   articles,
   coaches,
-  sports,
+  schoolSports,
 } from "@/lib/data";
 import {
   EventFilters,
@@ -21,8 +24,17 @@ export async function generateMetadata({
   const { schoolSlug } = await params;
   const school = await getSchoolBySlug(schoolSlug);
   return {
+    ...(school?.favicon && {
+      icons: {
+        icon: { url: school.favicon, type: "image/png", sizes: "32x32" },
+        shortcut: school.favicon,
+        apple: school.appleIcon,
+      },
+    }),
     title: school
-      ? `${school.shortName} Athletics | NAS Athletics`
+      ? school.tabTitle
+        ? { absolute: school.tabTitle }
+        : `${school.shortName} Athletics`
       : "School not found",
     description: school
       ? `${school.name} athletics schedules, scores, teams and news.`
@@ -45,7 +57,7 @@ export default async function SchoolPage({
   const eventId = path[1];
   const event =
     page === "events" && eventId
-      ? events.find((e) => e.id === eventId)
+      ? events.find((e) => publicContentId(e.id) === eventId)
       : undefined;
   if (page === "events" && eventId && !event) notFound();
   if (page === "home") return <SchoolHomeLive school={school} events={events} news={news} />;
@@ -78,7 +90,9 @@ export default async function SchoolPage({
         </section>
       </main>
     );
-  if (page === "events")
+  if (page === "events") {
+    if (!event) notFound();
+    const score = schoolResult(event);
     return (
       <main id="main-content" className="school-main">
         <div className="container internal-page">
@@ -90,42 +104,40 @@ export default async function SchoolPage({
             <span>Event details</span>
           </div>
           <p className="eyebrow">
-            {event!.sport} · {event!.team}
+            {event.team} {event.sport}
           </p>
           <h1 className="internal-title">
-            {event!.home ? school.shortName : event!.opponent}
-            <em> vs. </em>
-            {event!.home ? event!.opponent : school.shortName}
+            {school.shortName}
+            <em>{event.home === false ? " at " : " vs. "}</em>
+            {event.opponent}
           </h1>
           <p className="internal-lede">
-            {event!.date} · {event!.time} · {event!.venue}
+            {[event.date, event.time, event.venue].filter(Boolean).join(" · ")}
           </p>
           <div className="event-detail-card">
             <span>
-              {event!.status === "final" ? "FINAL SCORE" : "UPCOMING EVENT"}
+              {event.status === "final" ? "FINAL SCORE" : "UPCOMING EVENT"}
             </span>
-            <strong>
-              {event!.homeScore ?? "—"} <i>:</i> {event!.awayScore ?? "—"}
-            </strong>
-            <p>
-              {event!.home ? "Home game" : "Away game"} · Demo schedule
-              information
-            </p>
+            {event.status === "final" && (
+              <strong>{score ? `${score.school} – ${score.opponent}` : "Score unavailable"}</strong>
+            )}
+            {event.home != null && <p>{event.home ? "Home game" : "Away game"}</p>}
             <div>
               <a className="button button-primary" href={`${root}/schedule`}>
-                Tickets information ↗
+                View schedule
               </a>
               <a
                 className="button button-outline-dark"
-                href={`${root}/schedule`}
+                href={`${root}/scores`}
               >
-                Add to calendar
+                View results
               </a>
             </div>
           </div>
         </div>
       </main>
     );
+  }
   const title =
     page === "sports"
       ? "All sports"
@@ -153,8 +165,9 @@ export default async function SchoolPage({
                               .replaceAll("-", " ")
                               .replace(/^./, (x) => x.toUpperCase());
   const article =
-    page === "news" && path[1] ? news.find((a) => a.id === path[1]) : undefined;
+    page === "news" && path[1] ? news.find((a) => publicContentId(a.id) === path[1]) : undefined;
   if (page === "news" && path[1] && !article) notFound();
+  const sports = schoolSports(school.id);
   const filteredSports =
     page === "sports" && path[1]
       ? sports.filter((s) => s.id === path[1])
@@ -167,7 +180,7 @@ export default async function SchoolPage({
           <span>/</span>
           <span>{title}</span>
         </div>
-        <p className="eyebrow">{school.mascot} Athletics</p>
+        <p className="eyebrow">{athleticsBrandName(school)} Athletics</p>
         <h1 className="internal-title">
           {article ? (
             article.title
@@ -217,7 +230,7 @@ export default async function SchoolPage({
               <article className="news-card" key={a.id}>
                 <div className={`news-image news-art-${i % 2}`}>
                   <span>
-                    {school.mascot.toUpperCase()}
+                    {athleticsBrandName(school).toUpperCase()}
                     <br />
                     <b>ON THE RISE</b>
                   </span>
@@ -229,7 +242,7 @@ export default async function SchoolPage({
                   </span>
                   <h3>{a.title}</h3>
                   <p>{a.summary}</p>
-                  <Link href={`${root}/news/${a.id}`}>Read story ↗</Link>
+                  <Link href={`${root}/news/${publicContentId(a.id)}`}>Read story ↗</Link>
                 </div>
               </article>
             ))}
@@ -322,7 +335,7 @@ export default async function SchoolPage({
           </div>
         ) : (
           <div className="empty-state">
-            <h2>Thanks for supporting {school.mascot} Athletics.</h2>
+            <h2>Thanks for supporting {athleticsBrandName(school)} Athletics.</h2>
             <p>
               Information for this service is not configured in the prototype.
             </p>

@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   districts,
+  athleticsBrandName,
+  publicContentId,
   schools as allSchools,
-  sports,
+  schoolSports,
   type NewsArticle,
   type SchoolConfig,
   type SportEvent,
@@ -15,14 +17,43 @@ import {
   getSchoolMediaSet,
   getSportMedia,
   OpponentCrest,
-  ShopGearGraphic,
-  SponsorLogo,
   SportIcon,
   TeamCrest,
+  VenuePinIcon,
 } from "@/components/athletics-brand";
+import { InstagramFollowersSection } from "@/components/instagram-followers";
+import { FeaturedGames } from "@/components/featured-games";
+
+function Calendar() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3v4M8 3v4M3 10h18" />
+    </svg>
+  );
+}
+
+function SectionTitle({
+  id,
+  children,
+}: {
+  id?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <h2 className="athletics-section-title" id={id}>
+      {children}
+    </h2>
+  );
+}
 
 function schoolHref(school: SchoolConfig, path: string) {
   return `/schools/${school.slug}/${path}`;
+}
+
+function programPath(schoolId: string, name: string) {
+  const matches = schoolSports(schoolId).filter((sport) => sport.name === name);
+  return matches.length === 1 ? `sports/${matches[0].id}` : "sports";
 }
 
 export function SchoolHomeShowcase({
@@ -38,76 +69,96 @@ export function SchoolHomeShowcase({
   mediaOverrides?: SchoolMediaOverrides;
   announcementOverride?: { id: string; title: string; summary: string };
 }) {
-  const [activeEvent, setActiveEvent] = useState<SportEvent | null>(null);
-  const [videoPage, setVideoPage] = useState(0);
-  const [isScrolled, setIsScrolled] = useState(false);
-
+  const [scheduleSportFilter, setScheduleSportFilter] = useState("All sports");
+  const scheduleTrackRef = useRef<HTMLDivElement>(null);
+  const [canScroll, setCanScroll] = useState(false);
+  const [adUnavailable, setAdUnavailable] = useState(false);
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const track = scheduleTrackRef.current;
+    if (!track) return;
+    const observer = new ResizeObserver(() =>
+      setCanScroll(track.scrollWidth > track.clientWidth),
+    );
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [events]);
 
   const districtName =
     districts.find((d) => d.id === school.districtId)?.name ?? "District";
-  const hasMascot = !/mascot not supplied/i.test(school.mascot);
-  const brandWordmark = hasMascot ? school.mascot : school.shortName;
-  const mascotLabel = hasMascot ? school.mascot : school.shortName;
+  const districtShort = districtName
+    .replace(" County Schools", "")
+    .replace(" Public Schools", "");
+  const mascotLabel = athleticsBrandName(school);
 
-  const baseMedia = getSchoolMediaSet(school);
-  const mediaSet = mediaOverrides
+  const profileSchool = school.featuredInstagramSchoolId
+    ? allSchools.find((item) => item.id === school.featuredInstagramSchoolId)
+    : school;
+  const instagramUrl = profileSchool?.socialLinks.find((link) =>
+    /^https:\/\/(?:www\.)?instagram\.com\/[a-z0-9_.]+\/?(?:\?.*)?$/i.test(
+      link.href,
+    ),
+  )?.href;
+  const gallery = getSchoolMediaSet(school)
+    .allGalleryItems.map((item, index) =>
+      mediaOverrides?.galleryImages?.[index]
+        ? { image: mediaOverrides.galleryImages[index], title: "" }
+        : item,
+    )
+    .filter(
+      (item) =>
+        !item.title || !/mat-wrestling|gallery-06|gallery-10/.test(item.image),
+    )
+    .slice(0, 3);
+  const offeredSports = Array.from(
+    new Set(
+      events
+        .filter((event) => event.schoolId === school.id)
+        .map((event) => event.sport),
+    ),
+  ).sort();
+  const stream = school.integrations.streaming;
+  const hasStream = stream && /^https?:\/\//.test(stream);
+
+  const stories = school.features.news
+    ? news
+        .filter((story) => story.schoolId === school.id)
+        .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+        .slice(0, 4)
+    : [];
+  const leadStory = announcementOverride
     ? {
-      ...baseMedia,
-      heroBackdrop: mediaOverrides.heroBackdrop || baseMedia.heroBackdrop,
-      storyImages: mediaOverrides.storyImages?.length
-        ? mediaOverrides.storyImages
-        : baseMedia.storyImages,
-      galleryItems: baseMedia.galleryItems.map((item, idx) => ({
-        ...item,
-        image: mediaOverrides.galleryImages?.[idx] || item.image,
-      })),
-    }
-    : baseMedia;
+        ...(stories[0] ?? {
+          id: announcementOverride.id,
+          schoolId: school.id,
+          category: "Announcement",
+          summary: "",
+          date: "",
+          image: "",
+        }),
+        id: announcementOverride.id,
+        title: announcementOverride.title,
+        summary: announcementOverride.summary,
+      }
+    : stories[0];
+  const secondaryStories = stories.slice(1, 4);
+  const upcomingEvents = events
+    .filter((event) => event.schoolId === school.id && event.status !== "final")
+    .map((event) =>
+      [school.name, school.shortName].includes(event.opponent.trim())
+        ? { ...event, opponent: "Opponent unconfirmed" }
+        : event,
+    )
+    .sort(
+      (a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time),
+    );
+  const eventCards = upcomingEvents.slice(0, 6);
+  const liveEvent =
+    upcomingEvents.find((event) => event.status === "live") ??
+    upcomingEvents.find((event) => event.startsAt) ??
+    upcomingEvents.find((event) => event.home) ??
+    upcomingEvents[0];
+  const isActuallyLive = liveEvent?.status === "live";
 
-  const fallbackStories: NewsArticle[] = [
-    {
-      id: `${school.id}-news-fallback-1`,
-      schoolId: school.id,
-      category: "Athletics",
-      title: `${school.shortName} celebrates student-athlete milestones`,
-      summary: `Captains and varsity squads lead ${mascotLabel} athletics into a packed conference stretch.`,
-      date: "DECEMBER 08, 2026",
-      image: "",
-    },
-    {
-      id: `${school.id}-news-fallback-2`,
-      schoolId: school.id,
-      category: "Campus Spirit",
-      title: `Booster Club announces winter & spring community nights`,
-      summary: `Families, alumni, and local partners gather to support ${school.shortName} student-athletes.`,
-      date: "DECEMBER 02, 2026",
-      image: "",
-    },
-    {
-      id: `${school.id}-news-fallback-3`,
-      schoolId: school.id,
-      category: "Recognition",
-      title: `${mascotLabel} earn all-conference academic honors`,
-      summary: `Highlighting varsity teams balancing championship competition and classroom excellence.`,
-      date: "NOVEMBER 24, 2026",
-      image: "",
-    },
-  ];
-  const rawStories = school.features.news ? news.slice(0, 3) : fallbackStories;
-  const stories =
-    rawStories.length >= 3
-      ? rawStories
-      : [...rawStories, ...fallbackStories.slice(0, 3 - rawStories.length)];
-  const leadStory = announcementOverride ?? stories[0];
-  const eventCards = events.slice(0, 4);
   const districtPeers = allSchools
     .filter((s) => s.districtId === school.districtId)
     .slice(0, 7);
@@ -117,511 +168,774 @@ export function SchoolHomeShowcase({
     : school.features.registration
       ? "registration"
       : "resources";
-  const directoryHref = school.features.coachDirectory ? "coaches" : "resources";
+  const directoryHref = school.features.coachDirectory
+    ? "coaches"
+    : "resources";
+
+  const scrollTrack = (
+    ref: React.RefObject<HTMLDivElement | null>,
+    dir: -1 | 1,
+  ) => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollBy({
+      left: dir * Math.max(300, el.clientWidth * 0.72),
+      behavior: "smooth",
+    });
+  };
+
+  const scheduleSports = [
+    "All sports",
+    ...Array.from(new Set(upcomingEvents.map((event) => event.sport))).sort(),
+  ];
+  const filteredScheduleEvents = upcomingEvents
+    .filter(
+      (event) =>
+        scheduleSportFilter === "All sports" ||
+        event.sport === scheduleSportFilter,
+    )
+    .slice(0, 5);
+
+  const quickLinks = [
+    {
+      href: schoolHref(school, storeHref),
+      label: "Online Spirit Store",
+    },
+    {
+      href: schoolHref(school, directoryHref),
+      label: "Directory / Contacts",
+    },
+    { href: schoolHref(school, "registration"), label: "DragonFly" },
+    { href: schoolHref(school, "schedule"), label: "Schedules" },
+    { href: schoolHref(school, "scores"), label: "Results" },
+    { href: "#standings-title", label: "Standings" },
+    { href: schoolHref(school, "resources"), label: "Forms & Resources" },
+  ];
+
+  const featuredTiles = [
+    {
+      title: "Teams",
+      description: `Explore ${mascotLabel} varsity & JV rosters and coaching staffs.`,
+      href: schoolHref(school, "sports"),
+      image: "/images/gallery/gallery-04.jpg",
+      icon: (
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.2" />
+          <circle cx="16.5" cy="9" r="2.5" />
+          <path d="M3 20c0-3.6 2.8-6 6-6s6 2.4 6 6M14.5 14.5c2.7-.4 5.5 1.4 5.5 4.5" />
+        </svg>
+      ),
+    },
+    {
+      title: "Schedule",
+      description: "Upcoming conference matchups, home dates, and game times.",
+      href: schoolHref(school, "schedule"),
+      image: "/images/sports/basketball.jpg",
+      icon: (
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 10h18" />
+        </svg>
+      ),
+    },
+    {
+      title: "Scores",
+      description: "Follow live and final results from every team.",
+      href: schoolHref(school, "scores"),
+      image: "/images/sports/soccer.jpg",
+      icon: (
+        <svg viewBox="0 0 24 24">
+          <path d="M6 4h12v4a6 6 0 0 1-12 0V4Z" />
+          <path d="M12 14v5M8 21h8" />
+        </svg>
+      ),
+    },
+    {
+      title: "News",
+      description: "The latest updates from school athletics.",
+      href: schoolHref(school, "news"),
+      image: "/images/gallery/gallery-08.jpg",
+      icon: (
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M7 8h10M7 12h10M7 16h6" />
+        </svg>
+      ),
+    },
+  ];
 
   return (
     <main id="main-content" className="school-main school-showcase-v2">
-      {/* 1. Dramatic Mascot Hero Banner (with embedded angled District Zone Bar) */}
-      <section className="v2-hero">
-        <div className="v2-hero-bg" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mediaSet.heroBackdrop} alt="" />
+      {/* A. Slim District Utility Navigation */}
+      <div className="v2-zone-bar">
+        <div className="athletics-container v2-zone-inner">
+          <Link className="v2-zone-label" href="/our-districts">
+            {districtShort.toUpperCase()} ATHLETIC ZONE{" "}
+            <span aria-hidden="true">⌄</span>
+          </Link>
+          <div className="v2-zone-crests" aria-label="District schools">
+            {districtPeers.map((peer) => (
+              <Link
+                key={peer.id}
+                href={`/schools/${peer.slug}`}
+                className={`v2-zone-crest-btn${peer.id === school.id ? " is-active" : ""}`}
+                title={peer.name}
+                style={
+                  {
+                    "--school-primary": peer.theme.primaryColor,
+                    "--school-secondary":
+                      peer.theme.secondaryColor.toLowerCase() === "#ffffff"
+                        ? peer.theme.primaryColor
+                        : peer.theme.secondaryColor,
+                    "--school-dark":
+                      peer.theme.secondaryColor.toLowerCase() === "#ffffff"
+                        ? peer.theme.primaryColor
+                        : peer.theme.secondaryColor,
+                    "--school-accent": peer.theme.accentColor,
+                  } as React.CSSProperties
+                }
+              >
+                <TeamCrest school={peer} compact />
+              </Link>
+            ))}
+          </div>
+          {mascotLabel !== school.shortName && (
+            <div className="v2-zone-right">
+              <Link href={schoolHref(school, "")} className="v2-zone-active-name">
+                {school.name}
+              </Link>
+            </div>
+          )}
         </div>
-        <div className="v2-hero-spotlight-beams" aria-hidden="true" />
-        <div className="v2-hero-cuts" aria-hidden="true">
-          <span className="v2-hero-cut-gold" />
-          <span className="v2-hero-cut-primary" />
-          <span className="v2-hero-cut-left" />
-        </div>
-        <div className="v2-hero-glow" aria-hidden="true" />
-        <div className="v2-hero-blob v2-hero-blob-1" aria-hidden="true" />
-        <div className="v2-hero-blob v2-hero-blob-2" aria-hidden="true" />
-        <div className="v2-hero-embers" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="v2-hero-mascot-stage" aria-hidden="true">
-          <div className="v2-mascot-aura" />
-          <div className="v2-mascot-ring" />
-          <TeamCrest school={school} />
-          <span className="v2-mascot-caption">{mascotLabel.toUpperCase()}</span>
-        </div>
+      </div>
 
-        <div className={`v2-zone-bar${isScrolled ? " is-scrolled-hidden" : ""}`}>
-          <div className="container v2-zone-inner">
-            <Link className="v2-zone-label" href="/our-districts">
-              {districtName.toUpperCase()} ZONE <span>⌄</span>
-            </Link>
-            <div className="v2-zone-crests" aria-label="District schools">
-              {districtPeers.map((peer) => (
+      {/* C. Premium Collegiate Sports Hero */}
+      <section className="v2-hero">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="v2-hero-bg"
+          src={
+            mediaOverrides?.heroBackdrop || "/images/hero-athlete-spotlight.jpg"
+          }
+          alt=""
+          fetchPriority="high"
+        />
+
+        <div className="athletics-container v2-hero-stage">
+          {/* Left Area */}
+          <div className="v2-hero-left">
+            {mascotLabel !== school.shortName && (
+              <p className="v2-hero-school-ref">{school.shortName.toUpperCase()}</p>
+            )}
+            <h1 className="v2-hero-title">
+              <span
+                style={{
+                  fontSize:
+                    mascotLabel.length > 8
+                      ? Math.max(42, 800 / mascotLabel.length) + "%"
+                      : undefined,
+                }}
+              >
+                {mascotLabel.toUpperCase()}
+              </span>
+              <em className="v2-hero-angled-banner">ATHLETICS</em>
+            </h1>
+            <p className="v2-hero-tagline">
+              COMPETE <i>/</i> ACHIEVE <i>/</i> REPRESENT
+            </p>
+            <div className="v2-hero-cta-row">
+              <Link
+                className="v2-hero-btn-yellow"
+                href={schoolHref(school, "sports")}
+              >
+                EXPLORE OUR TEAMS <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                className="v2-hero-btn-outline"
+                href={schoolHref(school, "schedule")}
+              >
+                <Calendar /> VIEW SCHEDULES
+              </Link>
+            </div>
+          </div>
+
+          <div className="v2-hero-spacer" aria-hidden="true" />
+
+          {/* Right Area: Clean White Next Game Card with Angled Ribbon */}
+          {liveEvent ? (
+            <aside
+              className="v2-hero-live-card"
+              aria-label="Next scheduled game"
+            >
+              <div className="v2-live-card-ribbon">
+                {isActuallyLive ? (
+                  <span className="v2-live-ribbon-dot">
+                    <i aria-hidden="true" /> LIVE NOW
+                  </span>
+                ) : (
+                  <span>{liveEvent.home ? "NEXT HOME GAME" : "NEXT GAME"}</span>
+                )}
+              </div>
+
+              <span className="v2-live-card-sport">
+                {liveEvent.team} {liveEvent.sport}
+              </span>
+              <div className="v2-live-matchup">
+                <div>
+                  <TeamCrest school={school} compact />
+                  <span>{school.shortName.toUpperCase()}</span>
+                  <small>{liveEvent.home ? "HOME" : "AWAY"}</small>
+                </div>
+                <b>VS</b>
+                <div>
+                  <OpponentCrest name={liveEvent.opponent} />
+                  <span>{liveEvent.opponent.toUpperCase()}</span>
+                  <small>{liveEvent.home ? "AWAY" : "HOME"}</small>
+                </div>
+              </div>
+
+              <div className="v2-live-meta">
+                <span>
+                  <Calendar />
+                  {new Date(`${liveEvent.date}T12:00:00`)
+                    .toLocaleDateString("en-US", {
+                      weekday: "short",
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })
+                    .toUpperCase()}{" "}
+                  | {liveEvent.time}
+                </span>
+                <span>
+                  <VenuePinIcon /> {liveEvent.venue}
+                </span>
+              </div>
+
+              <div className="v2-live-actions">
                 <Link
-                  key={peer.id}
-                  href={`/schools/${peer.slug}`}
-                  className={`v2-zone-crest-btn${peer.id === school.id ? " is-active" : ""}`}
-                  title={peer.name}
-                  style={
-                    {
-                      "--school-primary": peer.theme.primaryColor,
-                      "--school-secondary": peer.theme.secondaryColor,
-                      "--school-dark":
-                        peer.theme.secondaryColor.toLowerCase() === "#ffffff"
-                          ? peer.theme.primaryColor
-                          : peer.theme.secondaryColor,
-                      "--school-accent": peer.theme.accentColor,
-                    } as React.CSSProperties
-                  }
+                  className="v2-live-schedule-btn"
+                  href={schoolHref(school, "schedule")}
                 >
-                  <TeamCrest school={peer} compact />
+                  Full Schedule
                 </Link>
+                <Link
+                  className="v2-live-details-btn"
+                  href={schoolHref(school, `events/${publicContentId(liveEvent.id)}`)}
+                >
+                  GAME DETAILS
+                </Link>
+              </div>
+            </aside>
+          ) : null}
+        </div>
+      </section>
+
+      {/* D. Four Overlapping Angled Navigation Tiles + Secondary Quick Access */}
+      <section
+        className="v2-featured-tiles-section"
+        aria-label="Primary athletics navigation"
+      >
+        <div className="athletics-container">
+          <div className="v2-featured-tiles-grid">
+            {featuredTiles.map((tile) => (
+              <Link
+                className="v2-angled-tile"
+                href={tile.href}
+                key={tile.title}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={tile.image} alt="" className="v2-angled-tile-img" />
+                <span className="v2-angled-tile-scrim" aria-hidden="true" />
+                <div className="v2-angled-tile-body">
+                  <span className="v2-angled-tile-icon" aria-hidden="true">
+                    {tile.icon}
+                  </span>
+                  <h2>{tile.title}</h2>
+                  <p>{tile.description}</p>
+                </div>
+                <span className="v2-angled-tile-circle" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <nav
+            className="v2-quick-access-bar"
+            aria-label="Quick athletic links"
+          >
+            {quickLinks.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="v2-quick-access-link"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      <FeaturedGames schoolId={school.featuredEventsSchoolId} />
+
+      {/* E. Latest News, Upcoming Schedule and Verified Snapshot */}
+      <section
+        className="v2-home-content"
+        aria-label="Latest news and upcoming athletics"
+      >
+        <div className="athletics-container v2-home-content-grid">
+          <section
+            className="v2-home-panel v2-home-news"
+            aria-labelledby="home-news-title"
+          >
+            <div className="v2-home-panel-heading">
+              <SectionTitle id="home-news-title">Latest News</SectionTitle>
+              <Link href={schoolHref(school, "news")}>
+                View all <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            {leadStory ? (
+              <>
+                <Link
+                  className="v2-home-featured-news"
+                  href={schoolHref(school, `news/${publicContentId(leadStory.id)}`)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={
+                      mediaOverrides?.storyImages?.[0] ||
+                      leadStory.image ||
+                      "/images/gallery/gallery-08.jpg"
+                    }
+                    alt={leadStory.title}
+                  />
+                  <span className="v2-home-news-copy">
+                    <span className="v2-home-news-category">
+                      {leadStory.category}
+                    </span>
+                    <strong>{leadStory.title}</strong>
+                    <span className="v2-home-news-summary">
+                      {leadStory.summary}
+                    </span>
+                    <small>{leadStory.date}</small>
+                  </span>
+                </Link>
+                <div className="v2-home-news-list">
+                  {secondaryStories.slice(0, 3).map((story, idx) => (
+                    <Link
+                      key={story.id}
+                      href={schoolHref(school, `news/${publicContentId(story.id)}`)}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          mediaOverrides?.storyImages?.[idx + 1] ||
+                          story.image ||
+                          (idx
+                            ? "/images/gallery/gallery-04.jpg"
+                            : "/images/gallery/gallery-11.jpg")
+                        }
+                        alt=""
+                      />
+                      <span>
+                        <strong>{story.title}</strong>
+                        <small>{story.date}</small>
+                      </span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="v2-home-empty">
+                There are no recent stories to show.
+              </p>
+            )}
+          </section>
+
+          <section
+            className="v2-home-panel v2-home-schedule"
+            aria-labelledby="home-schedule-title"
+          >
+            <div className="v2-home-panel-heading v2-home-schedule-heading">
+              <SectionTitle id="home-schedule-title">
+                <Calendar /> Upcoming Schedules
+              </SectionTitle>
+            </div>
+            <div
+              className="v2-home-sport-filters"
+              role="group"
+              aria-label="Filter upcoming games by sport"
+            >
+              {scheduleSports.map((sport) => (
+                <button
+                  type="button"
+                  key={sport}
+                  className={
+                    scheduleSportFilter === sport ? "is-active" : undefined
+                  }
+                  aria-pressed={scheduleSportFilter === sport}
+                  onClick={() => setScheduleSportFilter(sport)}
+                >
+                  {sport}
+                </button>
               ))}
             </div>
-            <span className="v2-zone-active-name">{school.name}</span>
-          </div>
-        </div>
-
-        <div className="container v2-hero-inner">
-          <div className="v2-hero-top-row">
-            <div>
-              <h1 className="v2-hero-title">
-                <span>{brandWordmark}</span>
-                <em>ATHLETICS</em>
-              </h1>
-              <div className="v2-hero-sublinks">
-                <Link href={schoolHref(school, "schedule")}>Games</Link>
-                <i>/</i>
-                <Link href={schoolHref(school, "watch")}>Highlights</Link>
-                <i>/</i>
-                <Link href={schoolHref(school, "news")}>News</Link>
-                <i>/</i>
-                <Link href={schoolHref(school, "gallery")}>Photos</Link>
-              </div>
+            <div className="v2-home-schedule-list" aria-live="polite">
+              {filteredScheduleEvents.length ? (
+                filteredScheduleEvents.map((event) => {
+                  const date = new Date(`${event.date}T12:00:00`);
+                  return (
+                    <article className="v2-home-schedule-row" key={event.id}>
+                      <div className="v2-home-date-block">
+                        <span>
+                          {date.toLocaleDateString("en-US", { month: "short" })}
+                        </span>
+                        <strong>
+                          {date.toLocaleDateString("en-US", { day: "2-digit" })}
+                        </strong>
+                      </div>
+                      <span className="v2-home-sport-icon" aria-hidden="true">
+                        <SportIcon sport={event.sport} />
+                      </span>
+                      <div className="v2-home-game-teams">
+                        <strong>
+                          {event.team} {event.sport}
+                        </strong>
+                        <span>
+                          {event.home ? "vs." : "at"} {event.opponent}
+                        </span>
+                      </div>
+                      <div className="v2-home-game-meta">
+                        <strong>
+                          <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                          </svg>
+                          {event.time}
+                        </strong>
+                        <span>
+                          <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="2.5" />
+                          </svg>
+                          {event.venue}
+                        </span>
+                      </div>
+                      <Link
+                        className="v2-home-ticket-link"
+                        href={schoolHref(school, "events/" + publicContentId(event.id))}
+                      >
+                        Game Details
+                      </Link>
+                    </article>
+                  );
+                })
+              ) : (
+                <p className="v2-home-empty">
+                  {scheduleSportFilter === "All sports"
+                    ? "No upcoming games are scheduled."
+                    : `No upcoming ${scheduleSportFilter.toLowerCase()} games are scheduled.`}
+                </p>
+              )}
             </div>
-
-            <div className="v2-hero-right-cta">
-              <div className="v2-hero-stats-pill">
-                <div>
-                  <strong>{events.length}</strong>
-                  <span>Matchups</span>
-                </div>
-                <div>
-                  <strong>{sports.length}</strong>
-                  <span>Sports</span>
-                </div>
-                <div>
-                  <strong>HD</strong>
-                  <span>Live Streams</span>
-                </div>
-              </div>
-              <div className="v2-hero-cta-btns">
-                <Link className="v2-hero-btn-primary" href={schoolHref(school, "schedule")}>
-                  Explore Schedule <span>→</span>
-                </Link>
-                <Link className="v2-hero-btn-ghost" href={schoolHref(school, "watch")}>
-                  Watch Highlights <span>▶</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="v2-hero-grid">
             <Link
-              className="v2-hero-feature"
-              href={
-                leadStory
-                  ? schoolHref(school, `news/${leadStory.id}`)
-                  : schoolHref(school, "news")
-              }
+              className="schedule-footer"
+              href={schoolHref(school, "schedule")}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={mediaSet.storyImages[0]}
-                alt={`${school.shortName} updates`}
-              />
-              <span className="v2-hero-feature-scrim" aria-hidden="true" />
-              <span className="v2-hero-feature-crest">
-                <TeamCrest school={school} compact />
-              </span>
-              <span className="v2-hero-feature-badge">FEATURED STORY</span>
-              <div className="v2-hero-feature-copy">
-                <strong>{leadStory?.title ?? `${mascotLabel} Updates`}</strong>
-                <small>{leadStory?.summary ?? `Latest updates from ${school.shortName}.`}</small>
-              </div>
-              <span className="v2-circle-arrow" aria-hidden="true">
-                →
-              </span>
+              View Full Schedule →
             </Link>
+          </section>
 
-            <div className="v2-hero-tiles">
-              <Link className="v2-action-tile" href={schoolHref(school, storeHref)}>
-                <span className="v2-tile-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M6 8h12l1 12H5L6 8Z" />
-                    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-                  </svg>
-                </span>
-                <span className="v2-tile-copy">
-                  <strong>
-                    {school.features.onlineStore ? "Online Spirit Store" : "Sports Registration"}
-                  </strong>
-                  <small>
-                    {school.features.onlineStore
-                      ? "Official hoodies, tees & game-day gear"
-                      : "Sign up for Fall, Winter & Spring teams"}
-                  </small>
-                </span>
-                <b>→</b>
-              </Link>
-
-              <Link className="v2-action-tile" href={schoolHref(school, directoryHref)}>
-                <span className="v2-tile-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <circle cx="9" cy="8" r="3" />
-                    <circle cx="16" cy="9" r="2.5" />
-                    <path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 14.5c2.8-.5 5 1.3 5 4.5" />
-                  </svg>
-                </span>
-                <span className="v2-tile-copy">
-                  <strong>Directory / Contacts</strong>
-                  <small>Coaches, athletic trainers &amp; staff</small>
-                </span>
-                <b>→</b>
-              </Link>
-
-              <Link className="v2-action-tile" href={schoolHref(school, "registration")}>
-                <span className="v2-tile-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 17c5-1 10-6 14-12l3 2c-2 7-7 13-17 14z" />
-                  </svg>
-                </span>
-                <span className="v2-tile-copy">
-                  <strong>Eligibility &amp; Forms</strong>
-                  <small>Physicals, clearance &amp; athlete handbooks</small>
-                </span>
-                <b>→</b>
-              </Link>
-
-              <Link className="v2-ad-promo-tile" href={schoolHref(school, "sponsors")}>
-                <div className="v2-ad-promo-copy">
-                  <span className="v2-caa-badge">CAA · NAS</span>
-                  <strong>BE SEEN AS A DISTRICT ATHLETICS SUPPORTER.</strong>
-                  <span className="v2-ad-promo-cta">VIEW PACKAGES →</span>
-                </div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={mediaSet.storyImages[1]}
-                  alt="Athletics supporter feature"
-                />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Full-Width CAA / Partner Banner (Below Hero Banner) */}
-      <section className="v2-banner-wrap v2-banner-top" aria-label="Featured advertisement">
-        <div className="container">
-          <Link className="v2-partner-banner" href={schoolHref(school, "sponsors")}>
-            <span className="v2-partner-left">
-              <TeamCrest school={school} compact />
-              <b>
-                CAA
-                <small>NAS NETWORK</small>
-              </b>
-            </span>
-            <strong className="v2-partner-headline">
-              YOUR BRAND. EVERY
-              <br />
-              GAME. EVERY SCREEN.
-            </strong>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="v2-partner-photo"
-              src={mediaSet.galleryItems[0]?.image ?? "/images/sports/soccer.jpg"}
-              alt="District athletics sponsorship"
-            />
-            <span className="v2-partner-right">
-              <small>Advertise across district sports platforms all season long.</small>
-              <i>VIEW PACKAGES &amp; AVAILABILITY →</i>
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      {/* 2b. Upcoming Schedule Bar (Matches Screenshot) */}
-      <section className="v2-schedule-wrap" aria-label="Upcoming schedule">
-        <div className="container">
-          <div className="v2-schedule-bar">
-            <div className="v2-schedule-title">
-              <span className="v2-schedule-cal-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" />
-                </svg>
-              </span>
+          <aside
+            className="v2-home-stats-panel"
+            aria-labelledby="home-stats-title"
+          >
+            <SectionTitle id="home-stats-title">By The Numbers</SectionTitle>
+            <div className="v2-home-stat-list">
               <div>
-                <small>UPCOMING</small>
-                <h2>SCHEDULE</h2>
-                <span>GAMES &amp; EVENTS</span>
-                <i className="v2-schedule-swoosh" aria-hidden="true" />
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M16 3v4M8 3v4M3 10h18" />
+                  </svg>
+                </span>
+                <strong>{upcomingEvents.length}</strong>
+                <small>Scheduled Games</small>
+              </div>
+              <div>
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 4h8l2 5-6 4-6-4 2-5ZM12 13v8M7 21h10M4 7l4-3m12 3-4-3M6 10l-2 7 8 4 8-4-2-7" />
+                  </svg>
+                </span>
+                <strong>
+                  {new Set(upcomingEvents.map((event) => event.sport)).size}
+                </strong>
+                <small>Sports on Schedule</small>
+              </div>
+              <div>
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" />
+                  </svg>
+                </span>
+                <strong>
+                  {upcomingEvents.filter((event) => event.home).length}
+                </strong>
+                <small>Upcoming Home Games</small>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      {/* F. Upcoming Events & Games Horizontal Schedule Carousel */}
+      <section
+        className="v2-schedule-wrap"
+        aria-label="Upcoming events and games"
+      >
+        <div className="athletics-container">
+          <div className="v2-schedule-bar">
+            <div className="v2-schedule-top">
+              <SectionTitle>Upcoming Events &amp; Games</SectionTitle>
+              <div className="v2-schedule-controls">
+                {canScroll && (
+                  <div className="v2-carousel-arrows">
+                    <button
+                      type="button"
+                      aria-label="Previous scheduled games"
+                      onClick={() => scrollTrack(scheduleTrackRef, -1)}
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next scheduled games"
+                      onClick={() => scrollTrack(scheduleTrackRef, 1)}
+                    >
+                      ›
+                    </button>
+                  </div>
+                )}
+                <Link
+                  className="v2-schedule-yellow-btn"
+                  href={schoolHref(school, "schedule")}
+                >
+                  VIEW SCHEDULES <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
 
-            <div className="v2-schedule-cards-4">
+            <div className="v2-schedule-carousel" ref={scheduleTrackRef}>
+              {!eventCards.length && <p>No upcoming matchups.</p>}
               {eventCards.map((event) => {
-                const formattedDate = new Date(`${event.date}T12:00:00`).toLocaleDateString(
-                  "en-US",
-                  { weekday: "short", month: "short", day: "numeric", year: "numeric" },
-                );
+                const shortDate = new Date(`${event.date}T12:00:00`)
+                  .toLocaleDateString("en-US", {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric",
+                  })
+                  .toUpperCase();
                 return (
                   <Link
                     className="v2-schedule-card"
-                    href={schoolHref(school, `events/${event.id}`)}
+                    href={schoolHref(school, `events/${publicContentId(event.id)}`)}
                     key={event.id}
                   >
                     <div className="v2-schedule-card-head">
-                      <span className="v2-schedule-pill">
-                        {event.team} {event.sport}
-                      </span>
-                      <span className={`v2-schedule-ha ${event.home ? "is-home" : "is-away"}`}>
+                      <small className="v2-schedule-ref-date">
+                        {shortDate}
+                      </small>
+                      <span
+                        className={`v2-home-away-tag${event.home ? " is-home" : ""}`}
+                      >
                         {event.home ? "HOME" : "AWAY"}
                       </span>
                     </div>
+                    <span className="v2-schedule-pill">
+                      {event.team} {event.sport}
+                    </span>
                     <div className="v2-schedule-matchup">
-                      <TeamCrest school={school} compact />
+                      <div className="v2-schedule-team">
+                        <TeamCrest school={school} compact />
+                        <span>{school.shortName}</span>
+                      </div>
                       <b>VS</b>
-                      <OpponentCrest name={event.opponent} />
+                      <div className="v2-schedule-team">
+                        <OpponentCrest name={event.opponent} />
+                        <span>{event.opponent}</span>
+                      </div>
                     </div>
-                    <strong className="v2-schedule-opponent">
-                      {event.home ? "vs." : "@"} {event.opponent}
-                    </strong>
-                    <div className="v2-schedule-meta">
-                      <span>📅 {formattedDate} · {event.time}</span>
-                      <span>📍 {event.venue}</span>
-                    </div>
+                    <small>{event.time}</small>
                   </Link>
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
 
-            <Link className="v2-schedule-all-tile" href={schoolHref(school, "schedule")}>
+      {/* G. Standings, verified stats and sports directory */}
+      <section
+        className="v2-hub-section"
+        aria-label="Standings, team stats and sports"
+      >
+        <div className="athletics-container v2-hub-grid">
+          <section className="v2-hub-card" aria-labelledby="standings-title">
+            <div className="v2-hub-head">
+              <SectionTitle id="standings-title">Standings</SectionTitle>
+            </div>
+            <p className="v2-data-unavailable">
+              <SportIcon sport="Trophy" />
+              Verified standings are not available yet.
+            </p>
+            <Link
+              className="v2-hub-footer-btn"
+              href={schoolHref(school, "schedule")}
+            >
+              VIEW SCHEDULE <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+          <section className="v2-hub-card" aria-labelledby="team-stats-title">
+            <div className="v2-hub-head">
+              <SectionTitle id="team-stats-title">Team Stats</SectionTitle>
+            </div>
+            <p className="v2-data-unavailable">
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01" />
+                <path d="M3 3v18h18M8 17v-6m5 6V4m5 13V8" />
               </svg>
-              <strong>
-                VIEW FULL
-                <br />
-                SCHEDULE
-              </strong>
-              <span>→</span>
-            </Link>
-
-            <div className="v2-schedule-dots" aria-hidden="true">
-              <span className="is-active" />
-              <span />
-              <span />
-              <span />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Catch the Mascot in Action (4-Card Video Row) */}
-      <section className="v2-video-section">
-        <div className="container">
-          <div className="v2-video-head">
-            <div className="v2-video-title-wrap">
-              <span className="v2-nfhs-badge">NAS</span>
-              <div>
-                <h2>CATCH THE {mascotLabel.toUpperCase()} IN ACTION</h2>
-                <small>Powered by the NAS Athletics Network</small>
-              </div>
-            </div>
-            <Link className="v2-view-all-pill" href={schoolHref(school, "watch")}>
-              ▶ VIEW ALL VIDEOS
-            </Link>
-          </div>
-
-          <div className="v2-video-carousel-row">
-            <button
-              type="button"
-              className="v2-carousel-nav"
-              aria-label="Previous videos"
-              onClick={() => setVideoPage((p) => (p === 0 ? 1 : 0))}
+              Team statistics will appear when verified results are available.
+            </p>
+            <Link
+              className="v2-hub-footer-btn"
+              href={schoolHref(school, "scores")}
             >
-              ‹
-            </button>
-
-            <div className="v2-video-grid-4">
-              {eventCards.map((event) => {
-                const media = getSportMedia(event.sport);
-                const videoDate = new Date(`${event.date}T12:00:00`).toLocaleDateString(
-                  "en-US",
-                  { month: "short", day: "numeric", year: "numeric" },
-                );
-                return (
-                  <button
-                    type="button"
-                    className="v2-video-card"
-                    key={event.id}
-                    onClick={() => setActiveEvent(event)}
-                  >
-                    <span className="v2-video-thumb">
-                      <video
-                        src={media.video}
-                        poster={media.image}
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        onMouseEnter={(e) => {
-                          void e.currentTarget.play().catch(() => { });
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.pause();
-                          e.currentTarget.currentTime = 0;
-                        }}
-                      />
-                      <span className="v2-video-sport-pill">
-                        <SportIcon sport={event.sport} />
-                        {event.team} {event.sport}
-                      </span>
-                      <span className="v2-video-hd-pill">HD · 0:05</span>
-                      <span className="v2-video-play-btn" aria-hidden="true">
-                        ▶
-                      </span>
-                    </span>
-                    <span className="v2-video-body">
-                      <small className="v2-video-kicker">
-                        HIGHLIGHT REEL · {videoDate}
-                      </small>
-                      <strong>
-                        {event.team} {event.sport} {event.home ? "vs." : "@"} {event.opponent}
-                      </strong>
-                      <span className="v2-video-venue">{event.venue}</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              className="v2-carousel-nav"
-              aria-label="Next videos"
-              onClick={() => setVideoPage((p) => (p === 1 ? 0 : 1))}
-            >
-              ›
-            </button>
-          </div>
-
-          <div className="v2-dots" aria-hidden="true">
-            {[0, 1, 2, 3].map((dot) => (
-              <span key={dot} className={dot === videoPage ? "is-active" : ""} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Mascot News Horizontal Strip */}
-      <section className="v2-news-section">
-        <div className="container v2-news-inner">
-          <div className="v2-news-wordmark">
-            <span>{brandWordmark}</span>
-            <b>NEWS</b>
-          </div>
-
-          <div className="v2-news-cards-3">
-            {stories.map((story, index) => (
+              VIEW SCORES <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+          <section
+            className="v2-hub-card"
+            aria-labelledby="explore-sports-title"
+          >
+            <div className="v2-hub-head">
+              <SectionTitle id="explore-sports-title">
+                Explore Sports
+              </SectionTitle>
               <Link
-                className="v2-news-card"
-                href={schoolHref(school, `news/${story.id}`)}
-                key={story.id}
+                className="v2-hub-mini-link"
+                href={schoolHref(school, "sports")}
               >
-                <div className="v2-news-thumb">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={mediaSet.storyImages[index % mediaSet.storyImages.length]}
-                    alt={story.title}
-                  />
-                  <span className="v2-news-cat">{story.category}</span>
-                </div>
-                <small className="v2-news-date">{story.date}</small>
-                <strong>{story.title}</strong>
-                <p className="v2-news-summary">{story.summary}</p>
+                ALL SPORTS →
               </Link>
-            ))}
+            </div>
+            <div className="v2-sports-tiles-8">
+              {offeredSports.map((sport) => (
+                <Link
+                  className="v2-sport-quick-tile"
+                  href={schoolHref(school, programPath(school.id, sport))}
+                  key={sport}
+                >
+                  <SportIcon sport={sport} />
+                  <span>{sport}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
+      </section>
+      {/* K. Community Athletics Alliance Sponsor Advertisement */}
+      <section
+        className="v2-banner-wrap"
+        aria-label="Community Athletics Alliance sponsor advertisement"
+      >
+        <div className="athletics-container">
+          <div className="v2-ad-frame">
+            <span className="v2-ad-label">
+              PARTNER SPOTLIGHT · COMMUNITY ATHLETICS ALLIANCE
+            </span>
+            <Link
+              className="v2-ad-simgad-link"
+              href={schoolHref(school, "sponsors")}
+            >
+              {adUnavailable ? (
+                <span className="schedule-footer">View school sponsors →</span>
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  className="v2-ad-simgad-img"
+                  src="https://tpc.googlesyndication.com/simgad/14342815474118605233"
+                  alt="Community Athletics Alliance featured advertisement"
+                  ref={(image) => {
+                    // A blocked ad may fail before React attaches the error handler.
+                    if (image?.complete && !image.naturalWidth) setAdUnavailable(true);
+                  }}
+                  onError={() => setAdUnavailable(true)}
+                />
+              )}
+            </Link>
           </div>
-
-          <Link className="v2-news-all-btn" href={schoolHref(school, "news")}>
-            VIEW ALL NEWS <span>→</span>
-          </Link>
         </div>
       </section>
 
-      {/* 4b. Varsity Programs & Team Shop Showcase */}
-      <section className="v2-programs-section">
-        <div className="container v2-programs-grid">
-          <div className="v2-programs-panel">
-            <div className="v2-panel-head">
+      {/* Only link to a broadcast when the school has a streaming destination. */}
+      <section className="v2-media-news-section" aria-label="Video highlights">
+        <div className="athletics-container">
+          <div className="v2-media-panel">
+            <div className="v2-video-head">
+              <span className="v2-nfhs-badge">NFHS</span>
               <div>
-                <span className="section-kicker">VARSITY &amp; JV PROGRAMS</span>
-                <h3>Athletics Teams by Season</h3>
+                <SectionTitle>
+                  {hasStream ? "Upcoming broadcasts" : "Video highlights"}
+                </SectionTitle>
+                <small>
+                  NFHS Network ·{" "}
+                  {hasStream
+                    ? "Broadcast schedule"
+                    : "No highlights posted. Explore upcoming games below."}
+                </small>
               </div>
-              <Link href={schoolHref(school, "sports")}>All teams →</Link>
+              <Link href={schoolHref(school, "watch")}>Watch hub →</Link>
             </div>
-            <div className="v2-seasons-row">
-              {(["Fall", "Winter", "Spring"] as const).map((season) => {
-                const seasonList = sports.filter((s) => s.season === season);
-                return (
-                  <Link
-                    className="v2-season-box"
-                    href={schoolHref(school, "sports")}
-                    key={season}
-                  >
-                    <span className="v2-season-tag">{season}</span>
-                    <strong>{seasonList.length} Sports</strong>
-                    <div className="v2-season-icons">
-                      {seasonList.slice(0, 3).map((sp) => (
-                        <span key={sp.id} title={sp.name}>
-                          <SportIcon sport={sp.name} />
-                          {sp.name}
-                        </span>
-                      ))}
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="v2-shop-panel">
-            <div className="v2-panel-head">
-              <div>
-                <span className="section-kicker">OFFICIAL SPIRIT WEAR</span>
-                <h3>{mascotLabel} Team Shop</h3>
-              </div>
-              <Link href={schoolHref(school, storeHref)}>Visit store →</Link>
-            </div>
-            <div className="v2-shop-mini-grid">
-              {(
-                [
-                  { kind: "jersey", label: "Game Day Tees" },
-                  { kind: "hoodie", label: "Varsity Hoodies" },
-                  { kind: "cap", label: "Sideline Caps" },
-                ] as const
-              ).map((gear) => (
+            <div className="v2-video-grid">
+              {eventCards.map((event) => (
                 <Link
-                  className="v2-shop-mini-card"
-                  href={schoolHref(school, storeHref)}
-                  key={gear.kind}
+                  className="v2-video-card"
+                  key={event.id}
+                  href={
+                    hasStream
+                      ? stream
+                      : schoolHref(school, "events/" + publicContentId(event.id))
+                  }
                 >
-                  <ShopGearGraphic kind={gear.kind} school={school} />
-                  <span>{gear.label}</span>
+                  {/basket|soccer|foot|track|wrest/i.test(event.sport) ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img src={getSportMedia(event.sport).image} alt="" />
+                  ) : (
+                    <SportIcon sport={event.sport} />
+                  )}
+                  <span>
+                    {hasStream
+                      ? event.status === "live"
+                        ? "Live broadcast"
+                        : "Upcoming broadcast"
+                      : event.status === "live"
+                        ? "Live game"
+                        : "Upcoming game"}
+                  </span>
+                  <strong>
+                    {event.team} {event.sport} · {school.shortName}{" "}
+                    {event.home ? "vs." : "at"} {event.opponent}
+                  </strong>
+                  <small>
+                    <Calendar />
+                    {new Date(event.date + "T12:00:00").toLocaleDateString(
+                      "en-US",
+                      { month: "short", day: "numeric", year: "numeric" },
+                    )}{" "}
+                    · {event.time}
+                  </small>
                 </Link>
               ))}
             </div>
@@ -629,9 +943,12 @@ export function SchoolHomeShowcase({
         </div>
       </section>
 
-      {/* 5. Latest Photo Galleries Angled Band */}
-      <section className="v2-gallery-section">
-        <div className="container v2-gallery-inner">
+      {/* I. Latest Photo Galleries */}
+      <section
+        className="v2-gallery-section v2-gallery-ref-band"
+        aria-label="Latest photo galleries"
+      >
+        <div className="athletics-container v2-gallery-ref-inner">
           <div className="v2-gallery-left">
             <span className="v2-gallery-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
@@ -641,49 +958,34 @@ export function SchoolHomeShowcase({
               </svg>
             </span>
             <div>
-              <h2>
-                <span>LATEST</span>
-                <br />
-                <em>PHOTO GALLERIES</em>
-              </h2>
-              <p>
-                Explore the play-by-play, championship celebrations, and campus
-                spirit from the {mascotLabel} most recent events!
-              </p>
-              <div className="v2-gallery-metrics">
-                <span>
-                  <b>150+</b> Game Photos
-                </span>
-                <span>
-                  <b>6</b> Collections
-                </span>
-                <span>
-                  <b>2026–27</b> Season
-                </span>
+              <div>
+                <SectionTitle>Photo Galleries</SectionTitle>
+                {!mediaOverrides?.galleryImages?.some(Boolean) && (
+                  <small>Sample photos from the athletics gallery</small>
+                )}
               </div>
-              <Link className="v2-gallery-cta" href={schoolHref(school, "gallery")}>
-                📷 VIEW ALL PHOTOS <span>→</span>
+              <Link
+                className="v2-gallery-cta"
+                href={schoolHref(school, "gallery")}
+              >
+                VIEW ALL PHOTOS <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
 
-          <div className="v2-gallery-cards-6">
-            {mediaSet.galleryItems.map((item) => (
+          <div className="v2-gallery-cards-3">
+            {gallery.map((item, index) => (
               <Link
                 className="v2-gallery-card"
+                aria-label={item.title || "View gallery"}
                 href={schoolHref(school, "gallery")}
-                key={item.title}
+                key={index}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.image} alt={item.title} />
                 <span className="v2-gallery-scrim" aria-hidden="true" />
-                <span className="v2-gallery-card-top">
-                  <span className="v2-gallery-pill">{item.count}</span>
-                  <span className="v2-gallery-season">{item.season}</span>
-                </span>
                 <span className="v2-gallery-card-content">
                   <strong>{item.title}</strong>
-                  <small>{item.subtitle}</small>
                 </span>
               </Link>
             ))}
@@ -691,146 +993,28 @@ export function SchoolHomeShowcase({
         </div>
       </section>
 
-      {/* 5b. Official Community Partners Strip */}
-      <section className="v2-sponsors-band">
-        <div className="container">
-          <div className="v2-panel-head">
-            <div>
-              <span className="section-kicker">COMMUNITY POWERED</span>
-              <h3>Official {school.shortName} Partners</h3>
-            </div>
-            <Link href={schoolHref(school, "sponsors")}>Become a partner →</Link>
-          </div>
-          <div className="v2-sponsors-row">
-            {[
-              { kind: "bank" as const, name: `${school.city} Community Bank`, tier: "Presenting Partner" },
-              { kind: "medical" as const, name: "Homefield Sports Medicine", tier: "Official Sports Medicine" },
-              { kind: "apparel" as const, name: "Game Plan Outfitters", tier: "Official Team Apparel" },
-            ].map((partner) => (
-              <Link
-                className="v2-sponsor-item"
-                href={schoolHref(school, "sponsors")}
-                key={partner.name}
-              >
-                <span className="sponsor-logo-badge">
-                  <SponsorLogo kind={partner.kind} />
-                </span>
-                <div>
-                  <strong>{partner.name}</strong>
-                  <small>{partner.tier}</small>
-                </div>
-                <i>OFFICIAL</i>
-              </Link>
-            ))}
-          </div>
-        </div>
+      <section
+        className="v2-social-section athletics-container"
+        aria-label="Social feed"
+      >
+        <SectionTitle>
+          {profileSchool && profileSchool.id !== school.id
+            ? `Featured Instagram · ${profileSchool.shortName} ${athleticsBrandName(profileSchool)}`
+            : "Social Feed"}
+        </SectionTitle>
+        {instagramUrl && profileSchool ? (
+          <InstagramFollowersSection
+            key={profileSchool.id + instagramUrl}
+            school={profileSchool}
+            instagramUrl={instagramUrl}
+          />
+        ) : (
+          <p>
+            Instagram isn’t connected for {school.shortName}.{" "}
+            <Link href={schoolHref(school, "news")}>See school news →</Link>
+          </p>
+        )}
       </section>
-
-      {/* 6. Follow the Mascot Social Mosaic */}
-      <section className="v2-social-section">
-        <div className="container v2-social-inner">
-          <div className="v2-social-brand">
-            <span className="v2-ig-icon" aria-hidden="true">
-              ◎
-            </span>
-            <div>
-              <small>FOLLOW</small>
-              <strong>THE {mascotLabel.toUpperCase()}</strong>
-            </div>
-          </div>
-
-          <div className="v2-social-right">
-            <div className="v2-social-profile-bar">
-              <div className="v2-social-profile-id">
-                <TeamCrest school={school} compact />
-                <div>
-                  <b>the{school.slug.replaceAll("-", "")}club</b>
-                  <small>
-                    {school.shortName} Athletic Booster Club · 1,080 followers · 1,276 posts
-                  </small>
-                </div>
-              </div>
-              <a
-                className="v2-ig-btn"
-                href={school.socialLinks[0]?.href ?? "#social"}
-              >
-                ◎ Instagram
-              </a>
-            </div>
-
-            <div className="v2-social-strip">
-              {[
-                ...mediaSet.socialMoments,
-                {
-                  label: "Campus Pride",
-                  image:
-                    mediaSet.allGalleryItems[16]?.image ??
-                    mediaSet.galleryItems[0]?.image,
-                },
-              ].map((moment, idx) => (
-                <Link
-                  className="v2-social-photo"
-                  href={schoolHref(school, "gallery")}
-                  key={`${moment.label}-${idx}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={moment.image} alt={moment.label} />
-                  <span className="v2-social-caption">{moment.label}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {activeEvent && (
-        <div
-          className="video-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeEvent.team} ${activeEvent.sport} highlight player`}
-          onClick={() => setActiveEvent(null)}
-        >
-          <div className="video-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="video-modal-head">
-              <div>
-                <span className="section-kicker">
-                  {activeEvent.team} {activeEvent.sport} · Highlight Reel
-                </span>
-                <h3>
-                  {school.shortName} vs. {activeEvent.opponent}
-                </h3>
-              </div>
-              <button
-                type="button"
-                className="video-modal-close"
-                onClick={() => setActiveEvent(null)}
-                aria-label="Close highlight player"
-              >
-                ✕
-              </button>
-            </div>
-            <div className="video-modal-player-wrap">
-              <video
-                src={getSportMedia(activeEvent.sport).video}
-                poster={getSportMedia(activeEvent.sport).image}
-                controls
-                autoPlay
-                playsInline
-              />
-            </div>
-            <div className="video-modal-foot">
-              <span>
-                {activeEvent.date} · {activeEvent.time} · {activeEvent.venue}
-              </span>
-              <Link href={`/schools/${school.slug}/watch`}>
-                Open full Watch hub <b>→</b>
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
-

@@ -1,9 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { districts, type SchoolConfig } from "@/lib/data";
-import { LayoutSwitch, MobileMenuButton, SchoolSwitch } from "@/components/school-switch";
+import { athleticsBrandName, districts, type SchoolConfig } from "@/lib/data";
+import { MobileMenuButton } from "@/components/school-switch";
 import { SportsMenu } from "@/components/sports-menu";
-import { TeamCrest } from "@/components/athletics-brand";
+import { getSchoolLogoSrc, TeamCrest } from "@/components/athletics-brand";
+import {
+  FooterNewsletterForm,
+  HeaderSearchButton,
+} from "@/components/header-actions";
 
 export function Brand({ light = false }: { light?: boolean }) {
   return (
@@ -49,48 +53,123 @@ export function SchoolHeader({
   children?: ReactNode;
 }) {
   const root = `/schools/${school.slug}`;
-  const hasMascot = !/mascot not supplied/i.test(school.mascot);
-  const mascotLabel = hasMascot ? school.mascot : school.shortName;
+  const mascotLabel = athleticsBrandName(school);
+  const logoSrc = getSchoolLogoSrc(school);
+  const utilityLinks = school.navigation.slice(0, 4);
   return (
     <>
+      <div className="school-utility-bar">
+        <div className="athletics-container school-utility-inner">
+          <Link href={root} className="school-utility-name">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 10h18" />
+            </svg>
+            <span>{school.name}</span>
+          </Link>
+          <div className="school-utility-right">
+            <nav
+              className="school-utility-links"
+              aria-label="School quick links"
+            >
+              {utilityLinks.map((item) => (
+                <Link key={item.href} href={`${root}/${item.href}`}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <div
+              className="school-utility-socials"
+              aria-label="School social media"
+            >
+              {school.socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                >
+                  {social.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
       <header className="school-header">
-        <div className="container school-head-inner">
+        <div className="athletics-container school-head-inner">
           <Link href={root} className="school-brand">
-            <TeamCrest school={school} compact />
+            {logoSrc ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                className="school-brand-logo-img"
+                src={logoSrc}
+                alt={`${school.shortName} logo`}
+              />
+            ) : (
+              <TeamCrest school={school} compact />
+            )}
             <span>
               <strong>{school.shortName}</strong>
-              <small>{mascotLabel} Athletics</small>
+              {mascotLabel !== school.shortName && <small>{mascotLabel} Athletics</small>}
             </span>
           </Link>
-          <nav aria-label={`${school.shortName} athletics`}>
-            <SportsMenu school={school} />
-            <Link href={`${root}/schedule`}>Schedule</Link>
-            {school.features.news && <Link href={`${root}/news`}>News</Link>}
-            {school.features.coachDirectory && <Link href={`${root}/coaches`}>Coaches</Link>}
-            <Link href={`${root}/resources`}>More <span className="nav-chevron" aria-hidden="true" /></Link>
-          </nav>
-          <div className="school-ctas">
-            <Link
-              href={`${root}/schedule`}
-              className="button button-small button-outline"
+          <div className="school-header-right">
+            <nav
+              id="school-main-navigation"
+              aria-label={`${school.shortName} athletics`}
             >
-              <svg className="btn-v2-icon-ticket" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z" />
-                <path d="M13 6v12" strokeDasharray="2 2" />
-              </svg>
-              <span>Tickets</span>
-            </Link>
-            <Link
-              href={`${root}/watch`}
-              className="button button-small button-primary"
-            >
-              <span className="btn-v2-icon-play" aria-hidden="true">▶</span>
-              <span>Watch</span>
-              <span className="btn-v1-arrow">↗</span>
-            </Link>
-            <SchoolSwitch current={school.slug} />
-            <LayoutSwitch defaultLayout={school.theme.layout === "showcase" ? "showcase" : "classic"} />
-            <MobileMenuButton target=".school-header nav" />
+              <Link href={root}>Home</Link>
+              <SportsMenu school={school} />
+              <Link href={`${root}/schedule`}>Schedules</Link>
+              {school.features.news && <Link href={`${root}/news`}>News</Link>}
+              <Link href={`${root}/watch`}>Media</Link>
+              <Link href={`${root}/resources`}>About</Link>
+            </nav>
+            <div className="school-ctas">
+              <HeaderSearchButton root={root} schoolName={school.shortName} />
+              {school.features.tickets &&
+                /^https?:\/\//.test(school.integrations.tickets ?? "") && (
+                  <a
+                    className="button button-small button-tickets"
+                    href={school.integrations.tickets}
+                  >
+                    Tickets
+                  </a>
+                )}
+              <Link
+                href={`${root}/watch`}
+                className="button button-small button-watch-live"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M6 3v18l15-9Z" />
+                </svg>
+                <span>Watch Live</span>
+              </Link>
+              <Link
+                href="/admin"
+                className="header-icon-btn"
+                aria-label="Athletics account and admin"
+                title="Account / Admin"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                </svg>
+              </Link>
+              <MobileMenuButton
+                target="#school-main-navigation"
+                ariaControls="school-main-navigation"
+              />
+            </div>
           </div>
         </div>
       </header>
@@ -100,57 +179,83 @@ export function SchoolHeader({
 }
 export function SchoolFooter({ school }: { school: SchoolConfig }) {
   const root = `/schools/${school.slug}`;
-  const mascotLabel = /mascot not supplied/i.test(school.mascot) ? school.shortName : school.mascot;
+  const mascotLabel = athleticsBrandName(school);
   const district = districts.find((item) => item.id === school.districtId);
+  const footerLogoSrc = school.footerLogo ?? getSchoolLogoSrc(school);
   return (
     <footer className="school-footer">
-      <div className="container footer-top">
+      <div className="athletics-container footer-top">
         <div className="footer-brand-col">
           <Link href={root} className="footer-school-brand">
-            <TeamCrest school={school} compact />
+            {footerLogoSrc ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                className="school-brand-logo-img is-footer"
+                src={footerLogoSrc}
+                alt={`${school.shortName} logo`}
+              />
+            ) : (
+              <TeamCrest school={school} compact />
+            )}
             <div>
-              <span className="footer-school-title">
-                {school.shortName}
-              </span>
-              <small>{mascotLabel} Athletics</small>
+              <span className="footer-school-title">{school.shortName}</span>
+              {mascotLabel !== school.shortName && <small>{mascotLabel} Athletics</small>}
             </div>
           </Link>
           <p>
-            {school.city}, {school.state} · {district?.name ?? "District Athletics"}
+            {school.city}, {school.state} ·{" "}
+            {district?.name ?? "District Athletics"}
             <br />
-            Official home for schedules, live streams, rosters, and athletics news.
+            Official collegiate-style athletics home for schedules, live
+            streams, rosters, and championship updates.
           </p>
+          <div className="footer-contact-line">
+            <a href="mailto:athletics@example.edu">athletics@example.edu</a>
+          </div>
         </div>
         <div>
-          <span className="eyebrow">Athletics</span>
-          <Link href={`${root}/sports`}>All Sports</Link>
-          <Link href={`${root}/schedule`}>Schedules &amp; Scores</Link>
-          <Link href={`${root}/watch`}>Highlights &amp; Watch</Link>
-          {school.features.news && <Link href={`${root}/news`}>News &amp; Stories</Link>}
+          <span className="eyebrow">Quick Links</span>
+          <Link href={`${root}/sports`}>Teams &amp; Sports</Link>
+          <Link href={`${root}/schedule`}>Schedules &amp; Tickets</Link>
+          <Link href={`${root}/scores`}>Results &amp; Standings</Link>
+          <Link href={`${root}/watch`}>NFHS Watch Live</Link>
         </div>
         <div>
-          <span className="eyebrow">Programs &amp; Info</span>
-          {school.features.coachDirectory && <Link href={`${root}/coaches`}>Coaches &amp; Staff</Link>}
-          {school.features.registration && <Link href={`${root}/registration`}>Sports Registration</Link>}
+          <span className="eyebrow">Resources</span>
+          <Link href={`${root}/registration`}>DragonFly &amp; Eligibility</Link>
+          {school.features.coachDirectory && (
+            <Link href={`${root}/coaches`}>Directory &amp; Coaches</Link>
+          )}
+          <Link href={`${root}/resources`}>Forms &amp; Resources</Link>
+          <Link href={`${root}/gallery`}>Photo Galleries</Link>
+        </div>
+        <div>
+          <span className="eyebrow">About</span>
+          {school.features.news && (
+            <Link href={`${root}/news`}>News &amp; Stories</Link>
+          )}
           <Link href={`${root}/sponsors`}>Sponsors &amp; Partners</Link>
-          <Link href={`${root}/gallery`}>Photo Gallery</Link>
-          <Link href={`${root}/resources`}>Resources &amp; Forms</Link>
+          <Link href="/our-districts">District Directory</Link>
+          <a href="mailto:athletics@example.edu">Contact Athletics Office</a>
         </div>
-        <div>
-          <span className="eyebrow">Connect</span>
-          <a href="mailto:athletics@example.edu">Athletics Office</a>
-          <Link href="/our-districts">Find Another School</Link>
-          {school.socialLinks.map((social) => (
-            <a key={social.label} href={social.href}>
-              {social.label} ↗
-            </a>
-          ))}
+        <div className="footer-stay-connected">
+          <span className="eyebrow">Stay Connected</span>
+          <div className="footer-social-icons" aria-label="Social channels">
+            {school.socialLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+            <Link href={root + "/watch"}>NFHS</Link>
+          </div>
+          <p className="footer-newsletter-copy">
+            Get game updates and {mascotLabel} news!
+          </p>
+          <FooterNewsletterForm mascotLabel={mascotLabel} />
         </div>
       </div>
-      <div className="container footer-bottom">
-        <span>
-          © 2026 {school.shortName} Athletics · All rights reserved
-        </span>
+      <div className="athletics-container footer-bottom">
+        <span>© 2026 {school.name} Athletics · All rights reserved</span>
         <span>
           Powered by <Link href="/">NAS Athletics</Link>
         </span>

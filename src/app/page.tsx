@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { schools } from "@/lib/data";
 
 export default function Home() {
-  redirect("/districts/cabarrus-county-schools/nc");
+  const defaultSlug = schools[0]?.slug ?? "west-cabarrus";
+  redirect(`/schools/${defaultSlug}`);
 }

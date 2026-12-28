@@ -6,6 +6,8 @@ import {
   District,
   SchoolConfig,
   SportEvent,
+  schoolResult,
+  publicContentId,
   districtHref,
   schools,
 } from "@/lib/data";
@@ -214,6 +216,7 @@ export function Scoreboard({ items }: { items: SportEvent[] }) {
   const [index, setIndex] = useState(0);
   if (!items.length) return null;
   const item = items[index % items.length];
+  const result = schoolResult(item);
   const schoolName =
     schools.find((school) => school.id === item.schoolId)?.shortName ?? "Home team";
   return (
@@ -230,19 +233,19 @@ export function Scoreboard({ items }: { items: SportEvent[] }) {
         </span>
         <div className="score-teams">
           <strong>
-            {item.home ? "HOME" : "AWAY"}{" "}
+            {item.home == null ? "" : item.home ? "HOME" : "AWAY"}{" "}
             <span>
-              {item.home ? schoolName : item.opponent}
+              {schoolName}
             </span>
           </strong>
           <b>
             {item.status === "final"
-              ? `${item.homeScore} - ${item.awayScore}`
+              ? result ? `${result.school} - ${result.opponent}` : "Final"
               : "VS"}
           </b>
           <strong>
-            {item.home ? item.opponent : schoolName}{" "}
-            <span>{item.home ? "AWAY" : "HOME"}</span>
+            {item.opponent}{" "}
+            <span>{item.home == null ? "" : item.home ? "AWAY" : "HOME"}</span>
           </strong>
         </div>
         <span className="score-date">
@@ -420,6 +423,7 @@ export function EventList({ items }: { items: SportEvent[] }) {
     <div className="event-list schedule-card-list">
       {items.map((e) => {
         const school = schools.find((s) => s.id === e.schoolId);
+        const score = schoolResult(e);
         const eventDate = new Date(`${e.date}T12:00:00`);
         const month = eventDate.toLocaleDateString("en-US", { month: "short" });
         const day = eventDate.toLocaleDateString("en-US", { day: "2-digit" });
@@ -440,7 +444,7 @@ export function EventList({ items }: { items: SportEvent[] }) {
                 </span>
                 <span className={`schedule-status-badge ${e.status === "final" ? "is-final" : e.home ? "is-home" : "is-away"}`}>
                   {e.status === "final"
-                    ? `FINAL ${e.homeScore ?? 0}–${e.awayScore ?? 0}`
+                    ? score ? `FINAL ${score.school}–${score.opponent}` : "Final · Score unavailable"
                     : e.home
                       ? "HOME"
                       : "AWAY"}
@@ -450,22 +454,22 @@ export function EventList({ items }: { items: SportEvent[] }) {
               <div className="schedule-teams-row">
                 {school && <TeamCrest school={school} compact />}
                 <h3>
-                  {school?.shortName ?? "Home"} <span>{e.home ? "vs." : "at"}</span> {e.opponent}
+                  {school?.shortName ?? "Home"} <span>{e.home === false ? "at" : "vs."}</span> {e.opponent}
                 </h3>
                 <OpponentCrest name={e.opponent} />
               </div>
 
-              <div className="schedule-venue-row">
+              {(e.venue || e.time) && <div className="schedule-venue-row">
                 <VenuePinIcon />
                 <span>
-                  <strong>{e.venue}</strong> · {e.time}
+                  <strong>{e.venue}</strong>{e.venue && e.time && " · "}{e.time}
                 </span>
-              </div>
+              </div>}
             </div>
 
             <Link
               className="schedule-details-btn"
-              href={`/schools/${school?.slug ?? "west-cabarrus"}/events/${e.id}`}
+              href={`/schools/${school?.slug ?? "west-cabarrus"}/events/${publicContentId(e.id)}`}
             >
               Details <span>→</span>
             </Link>

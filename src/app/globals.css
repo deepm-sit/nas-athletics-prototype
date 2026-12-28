@@ -1,12 +1,30 @@
 @import "tailwindcss";
 :root {
-  --navy: #111e35;
-  --navy-2: #182842;
-  --gold: #e5b53d;
-  --ink: #171a1f;
-  --paper: #f6f5f1;
-  --muted: #6f737a;
-  --line: #dfdfdb;
+  --primary: #0645cf;
+  --primary-dark: #06265a;
+  --primary-light: #2878f5;
+  --secondary: #03152e;
+  --nav-bg: #04162f;
+  --page-bg: #f2f5f9;
+  --surface: #ffffff;
+  --text-primary: #101828;
+  --text-secondary: #536174;
+  --border-color: #dce3ec;
+  --navy: var(--secondary);
+  --navy-2: var(--primary-dark);
+  --red: #d62839;
+  --ink: var(--text-primary);
+  --paper: var(--page-bg);
+  --muted: var(--text-secondary);
+  --line: var(--border-color);
+  --container-width: 1800px;
+  --page-padding: clamp(16px, 2.5vw, 48px);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 3px 8px rgba(0, 20, 50, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 20, 50, 0.12);
+  --transition: 250ms ease;
   --display: "Arial Narrow", Impact, sans-serif;
   --body: Arial, Helvetica, sans-serif;
 }
@@ -48,7 +66,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #e5b53d;
+  outline: 3px solid #d62839;
   outline-offset: 3px;
 }
 .container {
@@ -119,11 +137,11 @@ h3 {
   transform: translateY(-2px);
 }
 .button-gold {
-  background: var(--gold);
-  color: #111a2a;
+  background: var(--red);
+  color: #ffffff;
 }
 .button-gold:hover {
-  background: #f0c95f;
+  background: #ef4050;
 }
 .button-primary {
   background: var(--school-primary, var(--navy));
@@ -178,7 +196,7 @@ h3 {
   font-size: 16px;
 }
 .text-link:hover {
-  color: #ac7d16;
+  color: #b21e35;
 }
 .mobile-menu {
   display: none;
@@ -238,7 +256,7 @@ h3 {
   letter-spacing: -2px;
 }
 .brand-mark span {
-  color: var(--gold);
+  color: var(--red);
 }
 .brand-name {
   font-size: 10px;
@@ -267,7 +285,7 @@ h3 {
   color: #e1e4e9;
 }
 .corp-nav nav a:hover {
-  color: var(--gold);
+  color: var(--red);
 }
 .corp-hero {
   background: #111e35;
@@ -286,7 +304,7 @@ h3 {
   z-index: 1;
 }
 .gold-eyebrow {
-  color: var(--gold);
+  color: var(--red);
 }
 .hero-copy h1 {
   font-size: clamp(68px, 7.5vw, 102px);
@@ -297,7 +315,7 @@ h3 {
 .hero-copy h1 em,
 .network-inner h2 em,
 .partner-inner h2 em {
-  color: var(--gold);
+  color: var(--red);
   font-style: normal;
 }
 .hero-sub {
@@ -328,7 +346,7 @@ h3 {
   height: 36px;
   display: grid;
   place-items: center;
-  background: var(--gold);
+  background: var(--red);
   color: #101c31;
   font-family: var(--display);
   font-size: 19px;
@@ -355,7 +373,7 @@ h3 {
     linear-gradient(
       115deg,
       transparent 40%,
-      rgba(229, 181, 61, 0.08) 41%,
+      rgba(214, 40, 57, 0.08) 41%,
       transparent 42%
     );
   clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%, 0 25%);
@@ -366,7 +384,7 @@ h3 {
   background:
     radial-gradient(
       ellipse at 68% 27%,
-      rgba(229, 181, 61, 0.25),
+      rgba(214, 40, 57, 0.25),
       transparent 25%
     ),
     radial-gradient(
@@ -382,8 +400,8 @@ h3 {
   right: -10%;
   bottom: 18%;
   height: 35%;
-  border-top: 1px solid rgba(241, 224, 170, 0.35);
-  border-bottom: 1px solid rgba(241, 224, 170, 0.2);
+  border-top: 1px solid rgba(214, 40, 57, 0.35);
+  border-bottom: 1px solid rgba(214, 40, 57, 0.2);
   transform: perspective(260px) rotateX(48deg);
   background: repeating-linear-gradient(
     90deg,
@@ -417,7 +435,7 @@ h3 {
   font-family: var(--display);
   font-weight: 900;
   font-size: 34px;
-  color: var(--gold);
+  color: var(--red);
   line-height: 0.7;
   text-align: right;
 }
@@ -469,7 +487,7 @@ h3 {
   font-weight: 800;
 }
 .school-chips a:hover {
-  border-color: #a78a43;
+  border-color: #b21e35;
 }
 .school-chips a > span {
   width: 23px;
@@ -477,7 +495,7 @@ h3 {
   display: grid;
   place-items: center;
   background: var(--navy);
-  color: var(--gold);
+  color: var(--red);
   font-weight: 900;
 }
 .school-chips a b {
@@ -540,7 +558,7 @@ h3 {
   margin-top: auto;
 }
 .platform-card > a:hover {
-  color: #a67b1f;
+  color: #b21e35;
 }
 .platform-number {
   font-size: 8px;
@@ -578,12 +596,12 @@ h3 {
   top: 33px;
 }
 .district-graphic b {
-  color: var(--gold);
+  color: var(--red);
 }
 .district-graphic i {
   font-style: normal;
   font-size: 32px;
-  color: var(--gold);
+  color: var(--red);
   z-index: 1;
 }
 .graphic-pill {
@@ -602,7 +620,7 @@ h3 {
   position: absolute;
   width: 180px;
   height: 180px;
-  border: 24px solid rgba(229, 181, 61, 0.13);
+  border: 24px solid rgba(214, 40, 57, 0.13);
   border-radius: 100%;
   right: -30px;
   top: -47px;
@@ -625,7 +643,7 @@ h3 {
   width: 55px;
   height: 55px;
   border-radius: 50%;
-  background: #e7b940;
+  background: #d62839;
   color: #122039;
   display: grid;
   place-items: center;
@@ -672,7 +690,7 @@ h3 {
 .network-stats strong {
   display: block;
   font: 900 45px var(--display);
-  color: var(--gold);
+  color: var(--red);
   line-height: 1;
 }
 .network-stats strong span {
@@ -793,7 +811,7 @@ h3 {
   display: grid;
   place-items: center;
   background: #17243a;
-  color: var(--gold);
+  color: var(--red);
   font: 900 14px var(--display);
   border: 1px solid #d9b950;
   outline: 3px solid #17243a;
@@ -884,7 +902,7 @@ h3 {
 .partner-stamps span {
   width: 100px;
   height: 100px;
-  border: 1px solid rgba(229, 181, 61, 0.55);
+  border: 1px solid rgba(214, 40, 57, 0.55);
   border-radius: 50%;
   display: grid;
   align-content: center;
@@ -897,7 +915,7 @@ h3 {
   font-size: 15px;
 }
 .contact-band {
-  background: var(--gold);
+  background: var(--red);
   color: #151d2b;
 }
 .contact-inner {
@@ -948,7 +966,7 @@ h3 {
   font-size: 10px;
 }
 .brand-light .brand-mark span {
-  color: var(--gold);
+  color: var(--red);
 }
 .corp-legal {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -1025,7 +1043,7 @@ h3 {
   top: -92px;
   width: 310px;
   height: 310px;
-  border: 1px solid rgba(229, 181, 61, 0.21);
+  border: 1px solid rgba(214, 40, 57, 0.21);
   transform: rotate(45deg);
   box-shadow:
     0 0 0 25px rgba(255, 255, 255, 0.015),
@@ -1042,7 +1060,7 @@ h3 {
   z-index: 1;
 }
 .district-hero .eyebrow {
-  color: var(--gold);
+  color: var(--red);
 }
 .district-hero h1 {
   font-size: 49px;
@@ -1054,7 +1072,7 @@ h3 {
   font-size: 11px;
 }
 .dot-separator {
-  color: var(--gold);
+  color: var(--red);
   padding: 0 7px;
 }
 .district-stat-row {
@@ -1315,26 +1333,6 @@ h3 {
 .school-selector option {
   color: #191919;
 }
-.school-header {
-  background: #fff;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 3px solid var(--school-primary);
-}
-.school-head-inner {
-  height: 75px;
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-.school-brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-right: auto;
-  white-space: nowrap;
-}
 .school-monogram {
   width: 43px;
   height: 43px;
@@ -1346,37 +1344,6 @@ h3 {
   border: 2px solid var(--school-secondary);
   outline: 1px solid var(--school-primary);
   outline-offset: 2px;
-}
-.school-brand strong {
-  font: 900 20px var(--display);
-  text-transform: uppercase;
-  display: block;
-  line-height: 1;
-}
-.school-brand small {
-  display: block;
-  color: #777;
-  font-size: 8px;
-  margin-top: 3px;
-}
-.school-head-inner nav {
-  height: 100%;
-  display: flex;
-  gap: 22px;
-  align-items: center;
-}
-.school-head-inner nav a {
-  font-size: 10px;
-  font-weight: 800;
-  color: #45494d;
-}
-.school-head-inner nav a:hover {
-  color: var(--school-primary);
-}
-.school-ctas {
-  display: flex;
-  gap: 7px;
-  align-items: center;
 }
 .school-main {
   background: var(--school-background, #f5f4f0);
@@ -1837,16 +1804,6 @@ h3 {
   color: #c6c9cc;
   margin-bottom: 13px;
 }
-.featured-match {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font: 900 14px var(--display);
-}
-.featured-match span {
-  font-size: 9px;
-  color: #aaa;
-}
 .featured-when {
   display: block;
   font-size: 7px;
@@ -2113,23 +2070,11 @@ h3 {
 .sponsor-strip .text-link {
   white-space: nowrap;
 }
-.school-footer {
-  background: #171b21;
-  color: #f5f5f2;
-  padding: 41px 0 17px;
-}
 .footer-top {
   display: grid;
   grid-template-columns: 1.3fr repeat(3, 1fr);
   gap: 35px;
   padding-bottom: 29px;
-}
-.footer-school-title {
-  font: 900 25px var(--display);
-  text-transform: uppercase;
-}
-.footer-school-title span {
-  color: var(--school-accent);
 }
 .footer-top p {
   color: #aab0b6;
@@ -2147,10 +2092,6 @@ h3 {
   color: #969da5;
   margin: 2px 0 4px;
   font-size: 8px;
-}
-.footer-top > div > a:not(.footer-school-title) {
-  font-size: 9px;
-  color: #d0d3d7;
 }
 .footer-bottom {
   border-top: 1px solid #383c41;
@@ -2449,11 +2390,11 @@ h3 {
   color: white;
 }
 .admin-sidebar nav button.active {
-  box-shadow: inset 2px 0 #e5b53d;
+  box-shadow: inset 2px 0 #d62839;
 }
 .admin-sidebar nav button i {
   font-style: normal;
-  color: #e5b53d;
+  color: #d62839;
   margin-left: auto;
 }
 .admin-profile {
@@ -3043,15 +2984,6 @@ h3 {
   .hero-copy h1 {
     font-size: 78px;
   }
-  .school-head-inner {
-    gap: 16px;
-  }
-  .school-head-inner nav {
-    gap: 13px;
-  }
-  .school-brand strong {
-    font-size: 17px;
-  }
   .school-quick-links {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -3374,40 +3306,10 @@ h3 {
     max-width: 115px;
     font-size: 7px;
   }
-  .school-head-inner {
-    height: 65px;
-    gap: 9px;
-  }
-  .school-brand {
-    gap: 7px;
-  }
   .school-monogram {
     width: 35px;
     height: 35px;
     font-size: 21px;
-  }
-  .school-brand strong {
-    font-size: 14px;
-  }
-  .school-brand small {
-    font-size: 7px;
-  }
-  .school-head-inner nav {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    right: 0;
-    height: auto;
-    background: white;
-    padding: 8px 18px 15px;
-    box-shadow: 0 8px 15px #0002;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 0;
-  }
-  .school-head-inner nav.nav-open {
-    display: flex;
   }
   .sports-menu-wrap {
     height: auto;
@@ -3438,21 +3340,10 @@ h3 {
   .sports-menu-item span {
     font-size: 7px;
   }
-  .school-head-inner nav a {
-    padding: 11px 5px;
-    border-bottom: 1px solid #eee;
-  }
-  .school-ctas {
-    gap: 4px;
-  }
   .button-small {
     min-height: 32px;
     padding: 0 8px;
     font-size: 8px;
-  }
-  .school-ctas .mobile-menu {
-    padding: 4px;
-    font-size: 17px;
   }
   .ad-slot {
     height: 72px;
@@ -3612,9 +3503,6 @@ h3 {
   }
   .featured-game > div:first-child {
     align-self: end;
-  }
-  .featured-match {
-    font-size: 12px;
   }
   .news-grid {
     grid-template-columns: 1fr;
@@ -3821,7 +3709,7 @@ h3 {
 }
 
 /* NAS Studio admin shell */
-:root { --studio-sidebar: #101b30; --studio-active: #263750; --studio-gold: #f5b82e; --studio-workspace: #f4f6f9; --studio-text: #172033; --studio-muted: #64748b; --studio-border: #e2e8f0; }
+:root { --studio-sidebar: #101b30; --studio-active: #263750; --studio-gold: #d62839; --studio-workspace: #f4f6f9; --studio-text: #172033; --studio-muted: #64748b; --studio-border: #e2e8f0; }
 .admin-shell { grid-template-columns: 250px minmax(0, 1fr); background: var(--studio-workspace); color: var(--studio-text); font: 14px var(--body); transition: grid-template-columns .18s ease; }
 .admin-sidebar { position: sticky; top: 0; height: 100vh; min-height: 100vh; overflow: hidden; padding: 0 12px 10px; background: var(--studio-sidebar); }
 .admin-brand-row { height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 10px; border-bottom: 1px solid #25334a; }
@@ -3865,7 +3753,7 @@ h3 {
 .admin-command-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: #29384c; font: 11px var(--body); }
 .admin-command-search input::placeholder { color: #9aa5b2; }
 .admin-env-pill { display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: #fff7df; color: #81611a; font-size: 8px; letter-spacing: .5px; font-weight: 800; white-space: nowrap; }
-.admin-env-pill i { width: 6px; height: 6px; border-radius: 50%; background: #d4a51f; }
+.admin-env-pill i { width: 6px; height: 6px; border-radius: 50%; background: #d62839; }
 .admin-header-icon { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border: 0; background: transparent; color: #657387; cursor: pointer; }
 .admin-header-icon > i { position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: #d59b20; }
 .admin-preview-link { display: flex; align-items: center; gap: 5px; color: #34465f; font-size: 11px; font-weight: 600; }
@@ -3951,7 +3839,7 @@ h3 {
 .sponsor-mini-list small { color: #8290a0; font-size: 8px; }
 .activity-feed-item { display: flex; align-items: center; gap: 11px; padding: 12px 18px; border-top: 1px solid #edf0f3; }
 .activity-feed-dot { width: 8px; height: 8px; border-radius: 50%; background: #6685a5; }
-.activity-feed-dot.gold { background: #d4a51f; }
+.activity-feed-dot.gold { background: #d62839; }
 .activity-feed-item > div { display: grid; gap: 4px; }
 .activity-feed-item b { color: #334256; font-size: 10px; }
 .activity-feed-item small { color: #8792a0; font-size: 9px; }
@@ -4030,6 +3918,8 @@ h3 {
     animation: none !important;
   }
 }
+
+
 .filter-pills {
   display: flex;
   gap: 6px;
@@ -4537,18 +4427,9 @@ h3 {
 /* Tenant-branded athletics homepage */
 .school-site { font-family: var(--school-body-font, Arial), Helvetica, sans-serif; }
 .school-site h1, .school-site h2, .school-site h3 { font-family: var(--school-heading-font, var(--display)), Impact, sans-serif; }
-.school-header { background: var(--school-secondary); border-bottom: 1px solid #ffffff1a; }
-.school-head-inner { min-height: 76px; height: auto; gap: 24px; }
 .school-monogram { position: relative; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--school-accent); outline: 0; background: var(--school-primary); color: white; font-family: var(--school-heading-font, var(--display)); }
 .school-monogram b { font-size: 25px; line-height: 1; }
 .school-monogram i { position: absolute; right: -4px; bottom: -4px; min-width: 18px; height: 16px; display: grid; place-items: center; padding: 0 2px; border: 1px solid var(--school-secondary); background: var(--school-accent); color: var(--school-secondary); font: 800 7px var(--school-body-font, Arial); font-style: normal; }
-.school-brand strong { color: #fff; font-family: var(--school-heading-font, var(--display)); font-size: 21px; }
-.school-brand small { color: #c4cbd2; font-family: var(--school-body-font, Arial); font-size: 8px; letter-spacing: .7px; text-transform: uppercase; }
-.school-head-inner nav > a { color: #f3f5f7; font-family: var(--school-body-font, Arial); font-size: 10px; letter-spacing: .4px; text-transform: uppercase; }
-.school-head-inner nav > a:hover { color: var(--school-accent); }
-.school-head-inner nav > a .nav-chevron { width: 6px; height: 6px; display: inline-block; margin: 0 0 2px 4px; transform: rotate(45deg); border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; }
-.school-head-inner .sports-menu-trigger { color: #f3f5f7; font-family: var(--school-body-font, Arial); font-size: 10px; letter-spacing: .4px; text-transform: uppercase; }
-.school-head-inner .sports-menu-trigger:hover { color: var(--school-primary); }
 .school-utility { border-bottom: 1px solid #dfe4e8; background: #fff; color: #243142; }
 .utility-inner { height: 40px; font-family: var(--school-body-font, Arial); font-size: 9px; }
 .utility-inner > a { color: #46586c; font-weight: 700; }
@@ -4556,10 +4437,6 @@ h3 {
 .school-selector > span { color: #718096; font-size: 8px; font-weight: 800; }
 .school-selector select { max-width: 240px; color: #162337; font: 700 9px var(--school-body-font, Arial); }
 .school-selector option { color: #172033; }
-.school-ctas .button { min-height: 38px; padding: 0 14px; border: 1px solid #ffffff75; color: #fff; font: 800 9px var(--school-body-font, Arial); letter-spacing: .5px; text-transform: uppercase; }
-.school-ctas .button-outline { border-color: #ffffff9c; background: transparent; color: #fff; }
-.school-ctas .button-primary { border-color: var(--school-primary); background: var(--school-primary); color: var(--school-secondary); }
-.school-ctas .button:hover { transform: translateY(-1px); }
 .school-home-v2 { padding: 0 0 0; background: #f8f8f5; color: #151c24; }
 .athletics-hero { position: relative; overflow: hidden; min-height: 520px; padding: 42px max(32px, calc((100vw - 1220px) / 2)) 28px; background: var(--school-secondary); color: white; isolation: isolate; }
 .athletics-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 78% 35%, color-mix(in srgb, var(--school-primary), transparent 35%), transparent 39%), radial-gradient(ellipse at 13% 100%, color-mix(in srgb, var(--school-primary), transparent 73%), transparent 37%), linear-gradient(120deg, #07130f 0%, var(--school-secondary) 53%, #050b0a 100%); }
@@ -4702,15 +4579,11 @@ h3 {
 .school-home-footnote { margin: 0; padding: 8px 20px; background: #080f0e; color: #b9c2be; font-size: 8px; text-align: center; }
 .school-home-empty { grid-column: 1 / -1; padding: 20px; border: 1px dashed #cbd4cf; color: #64748b; font-size: 10px; }
 .school-home-v2 { padding: 0; overflow: hidden; background: #f8f7f2; }
-.school-header { background: var(--school-dark, var(--school-secondary)); border-bottom: 3px solid var(--school-primary); }
-.school-head-inner { min-height: 70px; }
 .school-utility { background: #f7f7f4; color: #12211c; border-bottom: 1px solid #d7ddd7; }
 .utility-inner { height: 34px; }
 .utility-inner > span:first-child, .utility-inner > a { color: #1d3029; }
 .school-selector > span { color: #4b5d55; }
 .school-selector select { color: #17241f; }
-.school-ctas .button-outline { background: transparent; }
-.school-ctas .button-primary { background: var(--school-primary); border-color: var(--school-primary); color: #fff; }
 .athletics-hero { min-height: 500px; padding-top: 34px; background: var(--school-dark, var(--school-secondary)); }
 .athletics-hero::before { background: radial-gradient(ellipse at 76% 35%, color-mix(in srgb, var(--school-primary), transparent 53%), transparent 42%), radial-gradient(ellipse at 8% 92%, color-mix(in srgb, var(--school-primary), transparent 74%), transparent 40%), linear-gradient(115deg, #06120e, var(--school-dark, var(--school-secondary)) 67%, #07100d); }
 .athletics-hero::after { opacity: .075; background: repeating-linear-gradient(132deg, transparent 0 155px, #fff 156px 158px, transparent 159px 255px); }
@@ -4888,7 +4761,6 @@ h3 {
   .announcements-section-inner { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .school-head-inner { min-height: 60px; }
   .school-sport-nav-inner { min-height: 38px; gap: 18px; }
   .school-sport-nav-inner > a { min-height: 38px; font-size: 8px; }
   .school-utility .utility-inner { height: auto; min-height: 39px; }
@@ -5057,17 +4929,8 @@ h3 {
   .school-selector { margin-left: auto; }
   .school-selector > span { display: none; }
   .school-selector select { max-width: 185px; }
-  .school-head-inner { min-height: 64px; gap: 8px; }
-  .school-brand { gap: 7px; }
   .school-monogram { width: 37px; height: 37px; }
   .school-monogram b { font-size: 20px; }
-  .school-brand strong { max-width: 145px; overflow: hidden; font-size: 16px; text-overflow: ellipsis; }
-  .school-brand small { font-size: 7px; }
-  .school-head-inner nav { display: none; }
-  .school-head-inner nav.nav-open { position: absolute; top: 100%; left: 0; right: 0; height: auto; display: grid; gap: 0; padding: 8px 20px 14px; border-top: 1px solid #ffffff1f; background: var(--school-secondary); }
-  .school-head-inner nav.nav-open > a { min-height: 38px; display: flex; align-items: center; border-bottom: 1px solid #ffffff1a; }
-  .school-ctas { gap: 5px; }
-  .school-ctas .button { min-height: 32px; padding: 0 8px; font-size: 8px; }
   .school-main > .container { padding-top: 0; }
   .athletics-hero { min-height: 0; padding: 28px 16px 17px; }
   .athletics-hero-art { right: -115px; width: 90vw; height: 310px; opacity: .65; }
@@ -5129,7 +4992,6 @@ h3 {
   .school-social-mosaic { flex-basis: auto; }
 }
 @media (max-width: 640px) {
-  .school-head-inner { min-height: 60px; }
   .school-utility .utility-inner { height: auto; min-height: 39px; }
   .athletics-hero { min-height: 0; padding: 25px 16px 16px; }
   .athletics-hero-art { top: 15px; right: -95px; width: 78vw; height: 280px; opacity: .39; }
@@ -5174,43 +5036,6 @@ h3 {
 .utility-inner {
   height: 40px;
   font-size: 12px;
-}
-.school-head-inner {
-  min-height: 84px;
-  gap: 24px;
-}
-.school-brand {
-  gap: 14px;
-}
-.school-brand .team-crest-compact {
-  width: 50px;
-}
-.school-brand strong {
-  font-size: 20px;
-  letter-spacing: 0.4px;
-}
-.school-brand small {
-  font-size: 11px;
-  letter-spacing: 1.4px;
-}
-.school-head-inner nav {
-  gap: 28px;
-}
-.school-head-inner nav > a,
-.school-head-inner nav .sports-trigger {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-}
-.school-ctas {
-  gap: 10px;
-}
-.school-ctas .button {
-  min-height: 42px;
-  padding: 0 18px;
-  font-size: 12px;
-  letter-spacing: 0.8px;
-  border-radius: 6px;
 }
 .school-sport-nav-inner {
   min-height: 48px;
@@ -6512,52 +6337,6 @@ h3 {
 }
 
 /* 8. Comprehensive Footer */
-.school-footer {
-  padding-top: 64px;
-  background: var(--school-dark, #0d1726);
-}
-.school-footer .footer-top {
-  gap: 40px;
-  padding-bottom: 44px;
-}
-.footer-school-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-.footer-school-brand .team-crest {
-  width: 48px;
-}
-.footer-school-brand small {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--school-accent);
-}
-.school-footer .footer-school-title {
-  font-size: 22px;
-  margin: 0;
-}
-.school-footer p {
-  font-size: 13px;
-  line-height: 1.65;
-}
-.school-footer .eyebrow {
-  font-size: 11px;
-  margin-bottom: 14px;
-  color: var(--school-accent);
-}
-.school-footer a {
-  font-size: 13px;
-  margin-bottom: 9px;
-}
-.school-footer .footer-bottom {
-  padding: 22px 0;
-  font-size: 12px;
-}
 
 /* Responsive Breakpoints */
 @media (max-width: 1040px) {
@@ -6842,55 +6621,6 @@ h3 {
 }
 
 /* === SchoolSwitch Dropdown inside Header CTAs (near Watch button) === */
-.school-ctas .school-selector {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 0 12px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-.school-ctas .school-selector > span {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.9px;
-  color: var(--school-accent);
-  white-space: nowrap;
-}
-.school-ctas .school-selector select {
-  max-width: 175px;
-  border: 0;
-  background: transparent;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.school-ctas .school-selector option {
-  color: #131c26;
-  background: #ffffff;
-}
-@media (max-width: 900px) {
-  .school-ctas .school-selector > span {
-    display: none;
-  }
-  .school-ctas .school-selector select {
-    max-width: 135px;
-  }
-}
-@media (max-width: 640px) {
-  .school-ctas .school-selector {
-    min-height: 32px;
-    padding: 0 8px;
-  }
-  .school-ctas .school-selector select {
-    max-width: 105px;
-    font-size: 10px;
-  }
-}
 
 /* === Upgraded Schedule Page (Matches Premium Template) === */
 .schedule-page-main {
@@ -7733,10 +7463,6 @@ h3 {
 }
 
 /* === Full-Width Sports Mega-Menu (Inspired by Reference, School-Branded) === */
-.school-header {
-  position: relative;
-  z-index: 60;
-}
 .sports-menu-wrap {
   position: static;
 }
@@ -8090,7 +7816,7 @@ h3 {
   display: grid;
   place-items: center;
   background: #102036;
-  color: #e5b53d;
+  color: #d62839;
   font-family: var(--display);
   font-size: 16px;
   font-weight: 900;
@@ -8165,7 +7891,7 @@ h3 {
   align-items: center;
 }
 .district-web-hero-copy .eyebrow {
-  color: #e5b53d;
+  color: #d62839;
 }
 .district-web-hero-copy h1 {
   margin: 0 0 16px;
@@ -8173,7 +7899,7 @@ h3 {
   line-height: 0.92;
 }
 .district-web-hero-copy h1 em {
-  color: #e5b53d;
+  color: #d62839;
   font-style: normal;
 }
 .district-web-hero-copy p {
@@ -8206,7 +7932,7 @@ h3 {
 .district-web-hero-stats strong {
   font-family: var(--display);
   font-size: 36px;
-  color: #e5b53d;
+  color: #d62839;
   line-height: 1;
 }
 .district-web-hero-stats span {
@@ -8304,7 +8030,7 @@ h3 {
   align-items: center;
 }
 .district-mission-copy .eyebrow {
-  color: #e5b53d;
+  color: #d62839;
 }
 .district-mission-copy h2 {
   margin: 0 0 14px;
@@ -8324,9 +8050,9 @@ h3 {
 .district-mission-badges span {
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(229, 181, 61, 0.45);
-  background: rgba(229, 181, 61, 0.12);
-  color: #e5b53d;
+  border: 1px solid rgba(214, 40, 57, 0.45);
+  background: rgba(214, 40, 57, 0.12);
+  color: #d62839;
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
@@ -8438,7 +8164,7 @@ h3 {
 .district-cal-date small {
   font-size: 9px;
   font-weight: 800;
-  color: #e5b53d;
+  color: #d62839;
 }
 .district-cal-date strong {
   font-size: 18px;
@@ -8799,12 +8525,6 @@ body {
   .school-site .container {
     width: min(1360px, calc(100% - 48px));
   }
-  .school-head-inner {
-    gap: 16px;
-  }
-  .school-head-inner nav {
-    gap: 18px;
-  }
   .athletics-hero {
     padding: 48px 24px 40px;
   }
@@ -8826,47 +8546,6 @@ body {
 
 /* Tablet & Small Laptop (<= 960px) */
 @media (max-width: 960px) {
-  .school-head-inner {
-    min-height: 72px;
-  }
-  .school-head-inner nav {
-    display: none;
-  }
-  .school-ctas .mobile-menu {
-    display: inline-grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-  }
-  .school-head-inner nav.nav-open {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 95;
-    height: auto;
-    display: grid;
-    gap: 0;
-    padding: 10px 24px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    border-bottom: 3px solid var(--school-accent);
-    background: var(--school-dark, #0d1726);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-  }
-  .school-head-inner nav.nav-open > a,
-  .school-head-inner nav.nav-open .sports-menu-trigger {
-    min-height: 44px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 14px;
-  }
   .school-head-inner nav.nav-open .sports-mega-menu.sports-mega-full {
     position: static;
     padding: 16px 0;
@@ -8922,51 +8601,12 @@ body {
   .social-tile {
     min-height: 150px;
   }
-  .school-footer .footer-top {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-  }
 }
 
 /* Mobile (<= 640px) */
 @media (max-width: 640px) {
   .school-site .container {
     width: calc(100% - 32px);
-  }
-  .school-head-inner {
-    min-height: 66px;
-    gap: 10px;
-  }
-  .school-brand {
-    min-width: 0;
-    gap: 10px;
-  }
-  .school-brand .team-crest-compact {
-    width: 38px;
-  }
-  .school-brand strong {
-    font-size: 15px;
-    max-width: 135px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .school-brand small {
-    font-size: 9px;
-    letter-spacing: 0.9px;
-  }
-  .school-ctas {
-    gap: 6px;
-  }
-  .school-ctas .button {
-    min-height: 34px;
-    padding: 0 10px;
-    font-size: 10px;
-  }
-  .school-ctas .mobile-menu {
-    width: 34px;
-    height: 34px;
-    font-size: 17px;
   }
 
   .athletics-hero {
@@ -9080,15 +8720,6 @@ body {
   .social-tile {
     min-height: 125px;
   }
-  .school-footer .footer-top {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .school-footer .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
 
   /* Schedule Page Mobile */
   .schedule-toolbar {
@@ -9128,14 +8759,6 @@ body {
 }
 
 /* Extra-small screens (<= 420px) */
-@media (max-width: 420px) {
-  .school-ctas .button-outline {
-    display: none;
-  }
-  .school-brand strong {
-    max-width: 105px;
-  }
-}
 
 /* === Upcoming Events Even Spacing & Uniform Header Fix === */
 .upcoming-event-list {
@@ -9217,9 +8840,6 @@ body {
 }
 
 /* Header & Sports Mega-Menu: lifted, refined slate instead of near-black */
-.school-header {
-  background: var(--school-slate);
-}
 .sports-mega-menu.sports-mega-full {
   background: var(--school-slate);
 }
@@ -9320,9 +8940,6 @@ body {
 /* Brand Partner Banner & Footer: lifted slate shades */
 .school-partner-banner {
   background: linear-gradient(100deg, #ffffff 0 21%, var(--school-slate) 21% 100%);
-}
-.school-footer {
-  background: var(--school-slate);
 }
 .internal-hero-banner {
   background: var(--school-slate);
@@ -9662,12 +9279,12 @@ body {
   color: #ffffff;
 }
 .admin-sidebar nav button.active {
-  background: rgba(229, 181, 61, 0.16);
+  background: rgba(214, 40, 57, 0.16);
   color: #ffffff;
-  box-shadow: inset 3px 0 0 #e5b53d;
+  box-shadow: inset 3px 0 0 #d62839;
 }
 .admin-sidebar nav button.active > span {
-  color: #e5b53d;
+  color: #d62839;
 }
 .admin-profile {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -10140,34 +9757,6 @@ body {
 }
 
 /* === Match Sports Nav Button Size & Weight to Sibling Nav Links === */
-.school-head-inner nav .sports-menu-trigger {
-  font-family: var(--school-body-font, Arial);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: #f3f5f7;
-  line-height: 1;
-}
-.school-head-inner nav .sports-menu-trigger:hover,
-.school-head-inner nav .sports-menu-trigger.is-open {
-  color: var(--school-accent);
-}
-
-.school-head-inner nav .sports-menu-trigger .nav-chevron {
-  width: 6px;
-  height: 6px;
-  display: inline-block;
-  margin: 0 0 2px 3px;
-  border-right: 1.6px solid currentColor;
-  border-bottom: 1.6px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.18s ease;
-}
-.school-head-inner nav .sports-menu-trigger .nav-chevron.is-open {
-  transform: rotate(-135deg);
-  margin-bottom: -1px;
-}
 
 /* ==========================================================================
    LAYOUT VERSION SWITCHER (V1 / V2) & SHOWCASE V2 TEMPLATE
@@ -10204,1439 +9793,17 @@ body {
     font-size: 9px;
   }
 }
-
-.school-showcase-v2 {
-  background: #f5f5f2;
-  color: #131c26;
-}
-
-/* District Zone Crest Strip */
-.v2-zone-bar {
-  background: #ffffff;
-  border-bottom: 1px solid #d9ddd7;
-}
-.v2-zone-inner {
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 6px 0;
-}
-.v2-zone-label {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.8px;
-  color: #131c26;
-  white-space: nowrap;
-}
-.v2-zone-crests {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.v2-zone-crests::-webkit-scrollbar {
-  display: none;
-}
-.v2-zone-crest-btn {
-  padding: 4px 6px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  display: grid;
-  place-items: center;
-}
-.v2-zone-crest-btn .team-crest-compact {
-  width: 28px;
-}
-.v2-zone-crest-btn.is-active {
-  background: var(--school-soft);
-  border-color: var(--school-primary);
-}
-.v2-zone-active-name {
-  margin-left: auto;
-  font-size: 12px;
-  font-weight: 800;
-  color: #334155;
-  white-space: nowrap;
-}
-
-/* 1. Dramatic Mascot Hero */
-.v2-hero {
-  position: relative;
-  isolation: isolate;
-  padding: 44px 0 46px;
-  background: var(--school-slate, #0b2c20);
-  color: #ffffff;
-  overflow: hidden;
-}
-.v2-hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-}
-.v2-hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.34;
-}
-.v2-hero-glow {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(ellipse at 74% 35%, color-mix(in srgb, var(--school-primary), transparent 28%), transparent 56%),
-    linear-gradient(125deg, rgba(5, 18, 13, 0.92) 0%, color-mix(in srgb, var(--school-mid), transparent 24%) 58%, rgba(5, 18, 13, 0.9) 100%);
-}
-.v2-hero-mascot-stage {
-  position: absolute;
-  top: 22px;
-  right: max(40px, calc((100vw - 1360px) / 2 + 40px));
-  z-index: -1;
-  opacity: 0.42;
-  pointer-events: none;
-}
-.v2-hero-mascot-stage .team-crest {
-  width: min(30vw, 310px);
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
-}
-.v2-hero-school {
-  margin: 0 0 4px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 5px;
-  color: #e2e8f0;
-}
-.v2-hero-title {
-  margin: 0 0 10px;
-  font-size: clamp(54px, 6.8vw, 98px);
-  line-height: 0.85;
-  display: grid;
-}
-.v2-hero-title span {
-  color: #ffffff;
-  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
-}
-.v2-hero-title em {
-  margin-left: 24px;
-  font-size: 0.62em;
-  font-style: italic;
-  color: var(--school-accent);
-}
-.v2-hero-sublinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 24px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #e2e8f0;
-}
-.v2-hero-sublinks i {
-  font-style: normal;
-  color: var(--school-accent);
-}
-.v2-hero-sublinks a:hover {
-  color: var(--school-accent);
-}
-
-.v2-hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 16px;
-  align-items: stretch;
-}
-.v2-hero-feature {
-  position: relative;
-  min-height: 240px;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  display: flex;
-  align-items: flex-end;
-  padding: 20px;
-  background: #0d1726;
-}
-.v2-hero-feature > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-.v2-hero-feature:hover > img {
-  transform: scale(1.05);
-}
-.v2-hero-feature-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(6, 14, 24, 0.1) 0%, rgba(6, 14, 24, 0.88) 100%);
-}
-.v2-hero-feature-crest {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  width: 38px;
-}
-.v2-hero-feature-copy {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 4px;
-  padding-right: 48px;
-  color: #ffffff;
-}
-.v2-hero-feature-copy strong {
-  font-size: 20px;
-  line-height: 1.15;
-}
-.v2-hero-feature-copy small {
-  font-size: 12px;
-  color: #cbd5e1;
-}
-.v2-circle-arrow {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  z-index: 1;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #0d1726;
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-}
-
-.v2-hero-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.v2-action-tile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: color-mix(in srgb, var(--school-slate-light), transparent 16%);
-  color: #ffffff;
-  backdrop-filter: blur(8px);
-}
-.v2-action-tile:hover {
-  transform: translateY(-2px);
-  border-color: var(--school-accent);
-}
-.v2-tile-icon {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  color: var(--school-accent);
-  flex: 0 0 auto;
-}
-.v2-tile-icon svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-}
-.v2-action-tile strong {
-  font-size: 14px;
-  line-height: 1.2;
-}
-.v2-action-tile b {
-  margin-left: auto;
-  font-size: 18px;
-  color: var(--school-accent);
-}
-.v2-ad-promo-tile {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: linear-gradient(125deg, #0b3c75, #09264d);
-  color: #ffffff;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: stretch;
-}
-.v2-ad-promo-copy {
-  padding: 14px;
-  display: grid;
-  gap: 4px;
-  align-content: center;
-}
-.v2-caa-badge {
-  font-size: 9px;
-  font-weight: 900;
-  color: var(--school-accent);
-  letter-spacing: 0.8px;
-}
-.v2-ad-promo-copy strong {
-  font-size: 11px;
-  line-height: 1.25;
-}
-.v2-ad-promo-tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
-}
-
-/* 2. Full-Width CAA / Partner Banner */
-.v2-banner-wrap {
-  padding: 26px 0;
-  background: #f5f5f2;
-}
-.v2-partner-banner {
-  position: relative;
-  display: grid;
-  grid-template-columns: 180px 1.2fr 1fr;
-  align-items: stretch;
-  min-height: 108px;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid #d5dbd7;
-  background: #0b3a73;
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-}
-.v2-partner-left {
-  position: relative;
-  z-index: 2;
-  background: #ffffff;
-  color: #0b3a73;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px;
-}
-.v2-partner-left b {
-  font-family: var(--display);
-  font-size: 26px;
-  line-height: 0.9;
-}
-.v2-partner-left small {
-  display: block;
-  font: 800 7px var(--body);
-  letter-spacing: 1px;
-}
-.v2-partner-headline {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  padding: 16px 24px;
-  font-family: var(--display);
-  font-size: clamp(20px, 2.2vw, 28px);
-  line-height: 1;
-}
-.v2-partner-photo {
-  position: absolute;
-  inset: 0;
-  left: 180px;
-  width: calc(100% - 180px);
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.34;
-}
-.v2-partner-right {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  align-content: center;
-  gap: 8px;
-  padding: 16px 24px;
-  background: linear-gradient(90deg, rgba(11, 58, 115, 0.85), #092c58);
-}
-.v2-partner-right small {
-  font-size: 11px;
-  color: #dbeafe;
-}
-.v2-partner-right i {
-  width: fit-content;
-  padding: 7px 14px;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #092c58;
-  font-size: 10px;
-  font-style: normal;
-  font-weight: 900;
-}
-
-/* 3. Catch the Mascot in Action (4-Card Video Row) */
-.v2-video-section {
-  padding: 36px 0 44px;
-  background: #f5f5f2;
-}
-.v2-video-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 22px;
-}
-.v2-video-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.v2-nfhs-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--school-mid);
-  color: #ffffff;
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: 15px;
-}
-.v2-video-title-wrap h2 {
-  margin: 0 0 2px;
-  font-size: clamp(24px, 3vw, 34px);
-  color: var(--school-mid);
-}
-.v2-video-title-wrap small {
-  font-size: 12px;
-  color: #64748b;
-}
-.v2-view-all-pill {
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--school-mid);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 900;
-}
-.v2-video-carousel-row {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 34px;
-  align-items: center;
-  gap: 12px;
-}
-.v2-carousel-nav {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #1e293b;
-  font-size: 20px;
-  display: grid;
-  place-items: center;
-}
-.v2-video-grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-.v2-video-card {
-  appearance: none;
-  padding: 0;
-  border: 1px solid #e2e4e0;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #ffffff;
-  text-align: left;
-  cursor: pointer;
-  display: grid;
-  align-content: start;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.v2-video-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
-}
-.v2-video-thumb {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  display: block;
-  background: #0d1726;
-}
-.v2-video-thumb video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.v2-video-sport-pill {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(13, 23, 38, 0.85);
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 800;
-}
-.v2-video-sport-pill svg {
-  width: 11px;
-  height: 11px;
-  fill: none;
-  stroke: var(--school-accent);
-  stroke-width: 2;
-}
-.v2-video-play-btn {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #0d1726;
-  font-size: 10px;
-  display: grid;
-  place-items: center;
-}
-.v2-video-body {
-  padding: 12px;
-  display: grid;
-  gap: 6px;
-}
-.v2-video-body strong {
-  font-size: 12px;
-  line-height: 1.35;
-  color: #131c26;
-}
-.v2-video-body small {
-  font-size: 11px;
-  color: #64748b;
-}
-.v2-dots {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 18px;
-}
-.v2-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #cbd5e1;
-}
-.v2-dots span.is-active {
-  background: var(--school-mid);
-}
-
-/* 4. Mascot News Horizontal Strip */
-.v2-news-section {
-  padding: 42px 0;
-  background: #ffffff;
-  border-top: 1px solid #e2e4e0;
-}
-.v2-news-inner {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 24px;
-}
-.v2-news-wordmark {
-  display: grid;
-  font-family: var(--display);
-  font-size: 32px;
-  line-height: 0.9;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-.v2-news-wordmark span {
-  color: var(--school-mid);
-}
-.v2-news-cards-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.v2-news-card {
-  display: grid;
-  gap: 8px;
-}
-.v2-news-thumb {
-  aspect-ratio: 16 / 10;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid #e2e4e0;
-}
-.v2-news-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.v2-news-card strong {
-  font-size: 13px;
-  line-height: 1.3;
-  color: #131c26;
-}
-.v2-news-all-btn {
-  padding: 11px 18px;
-  border-radius: 999px;
-  background: var(--school-mid);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 900;
-  white-space: nowrap;
-}
-
-/* 5. Latest Photo Galleries Angled Band */
-.v2-gallery-section {
-  padding: 48px 0;
-  background: linear-gradient(125deg, var(--school-slate, #0b2c20), var(--school-mid, #14533f));
-  color: #ffffff;
-}
-.v2-gallery-inner {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  align-items: center;
-  gap: 32px;
-}
-.v2-gallery-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-.v2-gallery-icon {
-  width: 48px;
-  height: 48px;
-  color: #ffffff;
-  flex: 0 0 auto;
-}
-.v2-gallery-icon svg {
-  width: 44px;
-  height: 44px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
-.v2-gallery-left h2 {
-  margin: 0 0 8px;
-  font-size: clamp(28px, 3vw, 38px);
-  line-height: 0.95;
-}
-.v2-gallery-left h2 em {
-  font-style: italic;
-  color: var(--school-accent);
-}
-.v2-gallery-left p {
-  margin: 0 0 14px;
-  font-size: 13px;
-  color: #e2e8f0;
-}
-.v2-gallery-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--school-accent);
-  color: #0d1726;
-  font-size: 11px;
-  font-weight: 900;
-}
-.v2-gallery-cards-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.v2-gallery-card {
-  position: relative;
-  min-height: 156px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  display: flex;
-  align-items: flex-end;
-  padding: 14px;
-}
-.v2-gallery-card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.v2-gallery-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(6, 18, 13, 0.2), rgba(6, 18, 13, 0.88));
-}
-.v2-gallery-card-content {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 4px;
-  color: #ffffff;
-}
-.v2-gallery-pill {
-  width: fit-content;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--school-accent);
-  color: #0d1726;
-  font-size: 9px;
-  font-weight: 900;
-}
-.v2-gallery-card-content strong {
-  font-size: 14px;
-}
-
-/* 6. Follow the Mascot Social Mosaic */
-.v2-social-section {
-  padding: 36px 0 44px;
-  background: #ffffff;
-}
-.v2-social-inner {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-}
-.v2-social-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.v2-ig-icon {
-  font-size: 28px;
-  color: var(--school-mid);
-}
-.v2-social-brand small {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  color: #64748b;
-}
-.v2-social-brand strong {
-  font-family: var(--display);
-  font-size: 24px;
-  line-height: 0.95;
-}
-.v2-social-right {
-  display: grid;
-  gap: 14px;
-}
-.v2-social-profile-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-.v2-social-profile-id {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.v2-social-profile-id .team-crest-compact {
-  width: 38px;
-}
-.v2-social-profile-id b {
-  display: block;
-  font-size: 13px;
-}
-.v2-social-profile-id small {
-  font-size: 11px;
-  color: #64748b;
-}
-.v2-ig-btn {
-  padding: 7px 14px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  font-size: 11px;
-  font-weight: 800;
-}
-.v2-social-strip {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-}
-.v2-social-photo {
-  aspect-ratio: 1 / 1;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid #e2e4e0;
-}
-.v2-social-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-@media (max-width: 1020px) {
-  .v2-hero-grid,
-  .v2-partner-banner,
-  .v2-news-inner,
-  .v2-gallery-inner,
-  .v2-social-inner {
-    grid-template-columns: 1fr;
-  }
-  .v2-partner-photo {
-    display: none;
-  }
-  .v2-video-grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .v2-social-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 640px) {
-  .v2-zone-active-name {
-    display: none;
-  }
-  .v2-hero-tiles,
-  .v2-video-grid-4,
-  .v2-news-cards-3,
-  .v2-gallery-cards-3 {
-    grid-template-columns: 1fr;
-  }
-  .v2-video-carousel-row {
-    grid-template-columns: 1fr;
-  }
-  .v2-carousel-nav {
-    display: none;
-  }
-  .v2-social-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* === V2 Showcase Skewed Athletic Header Buttons (Tickets & Watch) === */
-.btn-v2-icon-ticket,
-.btn-v2-icon-play {
-  display: none;
-}
-
-.school-site[data-layout="showcase"] .school-ctas .button {
-  transform: skewX(-12deg);
-  border-radius: 7px;
-  min-height: 40px;
-  padding: 0 18px;
-  gap: 8px;
-  font-family: var(--school-heading-font, Impact, sans-serif);
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-}
-.school-site[data-layout="showcase"] .school-ctas .button > * {
-  transform: skewX(12deg);
-}
-.school-site[data-layout="showcase"] .school-ctas .button-outline {
-  border: 1.5px solid rgba(255, 255, 255, 0.78);
-  background: rgba(8, 28, 21, 0.65);
-  color: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-.school-site[data-layout="showcase"] .school-ctas .button-outline:hover {
-  transform: skewX(-12deg) translateY(-2px);
-  border-color: var(--school-accent);
-}
-.school-site[data-layout="showcase"] .btn-v2-icon-ticket {
-  display: block;
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-}
-
-.school-site[data-layout="showcase"] .school-ctas .button-primary {
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--school-accent), #ffffff 20%) 0%, var(--school-accent) 100%);
-  color: #0d1726;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-}
-.school-site[data-layout="showcase"] .school-ctas .button-primary:hover {
-  transform: skewX(-12deg) translateY(-2px);
-  filter: brightness(1.06);
-}
-.school-site[data-layout="showcase"] .btn-v2-icon-play {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--school-dark, #0d1726);
-  color: var(--school-accent);
-  font-size: 9px;
-  padding-left: 2px;
-}
-.school-site[data-layout="showcase"] .btn-v1-arrow {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .school-site[data-layout="showcase"] .school-ctas .button {
-    min-height: 32px;
-    padding: 0 11px;
-    font-size: 12px;
-  }
-}
-
-/* === Top Advertisement Band (Below Header in V1 & V2) === */
 .school-top-ad-band {
   padding: 18px 0;
   background: #f4f3ed;
   border-bottom: 1px solid #dcdad2;
 }
-.v2-banner-top {
-  position: relative;
-  z-index: 6;
-  margin-top: -34px;
-  padding: 0 0 18px;
-  background: transparent;
-  border-bottom: 0;
-}
-
-.school-site[data-layout="showcase"] .v2-partner-banner {
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
-}
-
-/* === V2 Upcoming Schedule Bar (Matches Reference Screenshot) === */
-.v2-schedule-wrap {
-  padding: 20px 0 8px;
-  background: #f5f5f2;
-}
-.v2-schedule-bar {
-  position: relative;
-  display: grid;
-  grid-template-columns: 185px minmax(0, 1fr) 128px;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px 28px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--school-slate, #0b3a29) 0%, var(--school-mid, #104e38) 100%);
-  color: #ffffff;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-}
-.v2-schedule-title {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-.v2-schedule-cal-icon {
-  width: 28px;
-  height: 28px;
-  margin-top: 2px;
-  color: #ffffff;
-  flex: 0 0 auto;
-}
-.v2-schedule-cal-icon svg {
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
-.v2-schedule-title small {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: 0.6px;
-  color: #e2e8f0;
-}
-.v2-schedule-title h2 {
-  margin: 0;
-  font-size: 30px;
-  line-height: 0.92;
-  font-style: italic;
-  color: #ffffff;
-}
-.v2-schedule-title span {
-  display: block;
-  margin-top: 4px;
-  font-size: 10px;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: 0.8px;
-  color: #cbd5e1;
-}
-.v2-schedule-swoosh {
-  display: block;
-  width: 100%;
-  height: 3px;
-  margin-top: 6px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--school-accent), transparent);
-}
-
-.v2-schedule-cards-4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.v2-schedule-card {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  padding: 10px 10px 12px;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #131c26;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.v2-schedule-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
-}
-.v2-schedule-pill {
-  width: 100%;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: var(--school-mid, #0b3a29);
-  color: #ffffff;
-  font-size: 8.5px;
-  font-weight: 900;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.v2-schedule-matchup {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.v2-schedule-matchup .team-crest-compact,
-.v2-schedule-matchup .opponent-crest {
-  width: 34px;
-}
-.v2-schedule-matchup b {
-  font-size: 11px;
-  font-weight: 900;
-  color: #334155;
-}
-.v2-schedule-meta {
-  width: 100%;
-  display: grid;
-  gap: 3px;
-  padding-left: 2px;
-}
-.v2-schedule-meta span {
-  font-size: 10px;
-  font-weight: 700;
-  color: #334155;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.v2-schedule-all-tile {
-  height: 100%;
-  min-height: 138px;
-  padding: 14px 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(0, 0, 0, 0.18);
-  color: #ffffff;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 8px;
-  text-align: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-.v2-schedule-all-tile:hover {
-  background: rgba(0, 0, 0, 0.3);
-  border-color: var(--school-accent);
-}
-.v2-schedule-all-tile svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
-.v2-schedule-all-tile strong {
-  font-family: var(--display);
-  font-size: 14px;
-  line-height: 1.05;
-  letter-spacing: 0.4px;
-}
-.v2-schedule-all-tile span {
-  font-size: 16px;
-  color: var(--school-accent);
-}
-.v2-schedule-dots {
-  position: absolute;
-  left: 50%;
-  bottom: 9px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 6px;
-}
-.v2-schedule-dots span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-}
-.v2-schedule-dots span.is-active {
-  background: #ffffff;
-}
-
-@media (max-width: 1120px) {
-  .v2-schedule-bar {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .v2-schedule-cards-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .v2-schedule-all-tile {
-    min-height: 0;
-    grid-auto-flow: column;
-    padding: 12px 16px;
-  }
-}
-@media (max-width: 640px) {
-  .v2-schedule-cards-4 {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* === V2 Showcase Header Polish (Single-Line Nav + Deep Dark Header) === */
-.school-head-inner nav > a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-
-.school-site[data-layout="showcase"] .school-header {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--school-dark, #071b14), #000000 35%) 0%,
-    var(--school-slate, #0c2b20) 50%,
-    color-mix(in srgb, var(--school-dark, #071b14), #000000 35%) 100%
-  );
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-.school-site[data-layout="showcase"] .school-head-inner {
-  min-height: 72px;
-  gap: 18px;
-}
-.school-site[data-layout="showcase"] .school-brand {
-  flex: 0 0 auto;
-  gap: 10px;
-}
-.school-site[data-layout="showcase"] .school-brand .team-crest-compact {
-  width: 42px;
-}
-.school-site[data-layout="showcase"] .school-brand strong {
-  font-size: 18px;
-  white-space: nowrap;
-}
-.school-site[data-layout="showcase"] .school-brand small {
-  font-size: 9.5px;
-  letter-spacing: 2px;
-  color: #cbd5e1;
-}
-.school-site[data-layout="showcase"] .school-head-inner nav {
-  gap: 20px;
-  margin-left: 12px;
-  margin-right: auto;
-}
-.school-site[data-layout="showcase"] .school-head-inner nav > a,
-.school-site[data-layout="showcase"] .school-head-inner nav .sports-menu-trigger {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.9px;
-}
-.school-site[data-layout="showcase"] .school-ctas {
-  gap: 8px;
-  flex: 0 0 auto;
-}
-.school-site[data-layout="showcase"] .school-ctas .school-selector {
-  min-height: 38px;
-  padding: 0 10px;
-  gap: 6px;
-}
-.school-site[data-layout="showcase"] .school-ctas .school-selector > span {
-  display: none;
-}
-.school-site[data-layout="showcase"] .school-ctas .school-selector select {
-  max-width: 145px;
-  font-size: 11px;
-}
-
-/* === V2 Angled / Cross Effect on White District Zone Bar === */
-.v2-zone-bar {
-  position: relative;
-  z-index: 25;
-  background: transparent;
-  border-bottom: 0;
-  margin-top: -12px;
-  margin-bottom: -18px;
-  padding: 0 16px;
-  pointer-events: none;
-}
-.v2-zone-inner {
-  pointer-events: auto;
-  min-height: 48px;
-  padding: 6px 28px;
-  background: linear-gradient(180deg, #ffffff 0%, #eff2ef 100%);
-  clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-}
-.v2-zone-crest-btn.is-active {
-  transform: skewX(-12deg);
-  border-radius: 4px;
-}
-.v2-zone-crest-btn.is-active > * {
-  transform: skewX(12deg);
-}
-.v2-hero {
-  padding-top: 58px;
-}
-
-@media (max-width: 640px) {
-  .v2-zone-bar {
-    margin-top: 0;
-    margin-bottom: 0;
-    padding: 0;
-    background: #ffffff;
-  }
-  .v2-zone-inner {
-    clip-path: none;
-    padding: 6px 12px;
-    box-shadow: none;
-  }
-  .v2-hero {
-    padding-top: 32px;
-  }
-}
-
-/* === V2 District Zone Bar Embedded Inside Hero Banner === */
-.v2-hero {
-  padding-top: 14px;
-}
-.v2-zone-bar {
-  margin: 0 0 26px;
-  padding: 0 16px;
-  background: transparent;
-}
-.v2-zone-inner {
-  width: min(1240px, 100%);
-}
-
-/* === V2 White Bar Between Header & Hero with Smooth Curved Skew === */
-.v2-hero {
-  overflow: visible;
-  padding-top: 0;
-}
-.v2-hero-bg,
-.v2-hero-glow,
-.v2-hero-mascot-stage {
-  overflow: hidden;
-}
-.v2-zone-bar {
-  position: relative;
-  z-index: 65;
-  transform: translateY(-22px);
-  margin-bottom: 4px;
-  padding: 0 24px;
-}
-.v2-zone-inner {
-  width: min(1220px, 100%);
-  min-height: 46px;
-  padding: 6px 26px;
-  clip-path: none;
-  border-radius: 10px;
-  transform: skewX(-16deg);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-}
-.v2-zone-inner > * {
-  transform: skewX(16deg);
-}
-.v2-zone-crest-btn.is-active {
-  transform: skewX(-8deg);
-  border-radius: 6px;
-}
-.v2-zone-crest-btn.is-active > * {
-  transform: skewX(8deg);
-}
-
-@media (max-width: 640px) {
-  .v2-zone-bar {
-    transform: none;
-    margin-bottom: 18px;
-    padding: 0;
-  }
-  .v2-zone-inner {
-    transform: none;
-    border-radius: 0;
-    padding: 6px 12px;
-  }
-  .v2-zone-inner > * {
-    transform: none;
-  }
-}
-
-/* === Fix Stacking Order: Header (10) < V2 Zone Bar (30) < Sports Mega-Menu (80) === */
-.school-site[data-layout="showcase"] .school-header {
-  z-index: auto;
-}
-.school-site[data-layout="showcase"] .school-head-inner {
-  position: relative;
-  z-index: 10;
-}
-.v2-hero {
-  isolation: auto;
-  z-index: auto;
-}
-.v2-hero-bg {
-  z-index: 0;
-}
-.v2-hero-glow {
-  z-index: 1;
-}
-.v2-hero-mascot-stage {
-  z-index: 2;
-}
-.v2-hero-inner {
-  position: relative;
-  z-index: 3;
-}
-.v2-zone-bar {
-  z-index: 30;
-  transform: translateY(-23px);
-  transition: opacity 0.2s ease;
-}
-.v2-zone-bar.is-scrolled-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-.school-site[data-layout="showcase"] .sports-mega-menu.sports-mega-full {
-  z-index: 80;
-}
-
-/* === V2 Taller Main Header & Breathing Room Above White Zone Bar === */
-.school-site[data-layout="showcase"] .school-head-inner {
-  min-height: 98px;
-  padding-bottom: 16px;
-}
-.v2-zone-bar {
-  transform: translateY(-20px);
-}
-@media (max-width: 640px) {
-  .school-site[data-layout="showcase"] .school-head-inner {
-    min-height: 70px;
-    padding-bottom: 0;
-  }
-}
-
-/* === V2 Enhanced Curves Across All Components & Taller Hero Banner === */
-.v2-hero {
-  min-height: 680px;
-  padding-bottom: 64px;
-}
-.v2-hero-mascot-stage .team-crest {
-  width: min(32vw, 370px);
-}
-.v2-hero-feature {
-  min-height: 300px;
-  border-radius: 22px;
-}
-.v2-action-tile,
-.v2-ad-promo-tile {
-  min-height: 142px;
-  border-radius: 18px;
-}
-.v2-zone-inner {
-  border-radius: 14px;
-}
-.v2-partner-banner {
-  border-radius: 20px;
-  min-height: 124px;
-}
-.v2-schedule-bar {
-  border-radius: 22px;
-}
-.v2-schedule-card,
-.v2-schedule-all-tile {
-  border-radius: 16px;
-}
-.v2-video-card {
-  border-radius: 18px;
-}
-.v2-news-thumb {
-  border-radius: 16px;
-}
-.v2-gallery-section {
-  border-radius: 28px;
-  margin: 0 16px;
-}
-.v2-gallery-card {
-  border-radius: 18px;
-  min-height: 176px;
-}
-.v2-social-photo {
-  border-radius: 16px;
-}
-.v2-ig-btn {
-  border-radius: 999px;
-}
-
-@media (max-width: 640px) {
-  .v2-hero {
-    min-height: 0;
-    padding-bottom: 40px;
-  }
-  .v2-hero-feature {
-    min-height: 240px;
-    border-radius: 18px;
-  }
-  .v2-action-tile,
-  .v2-ad-promo-tile {
-    min-height: 92px;
-    border-radius: 14px;
-  }
-  .v2-gallery-section {
-    border-radius: 20px;
-    margin: 0 8px;
-  }
-}
-
-/* ==========================================================================
-   BRIGHT & VIBRANT SCHOOL THEME OVERRIDES (V1 & V2)
-   ========================================================================== */
 
 .school-site {
   --school-bright: color-mix(in srgb, var(--school-primary), #ffffff 18%);
   --school-mid: color-mix(in srgb, var(--school-primary), #ffffff 6%);
   --school-slate: color-mix(in srgb, var(--school-primary), var(--school-dark, var(--school-secondary)) 34%);
   --school-slate-light: color-mix(in srgb, var(--school-primary), #ffffff 24%);
-}
-
-/* Bright Headers (V1 & V2) */
-.school-header,
-.school-site[data-layout="showcase"] .school-header {
-  background: linear-gradient(90deg, var(--school-slate) 0%, var(--school-primary) 50%, var(--school-bright) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 .sports-mega-menu.sports-mega-full {
   background: var(--school-slate);
@@ -11661,49 +9828,14 @@ body {
 .athletics-action-tile:hover {
   background: color-mix(in srgb, var(--school-bright), #ffffff 10%);
 }
-
-/* Bright V2 Hero */
-.v2-hero {
-  background: var(--school-primary);
-}
-.v2-hero-bg img {
-  opacity: 0.45;
-}
-.v2-hero-glow {
-  background:
-    radial-gradient(ellipse at 74% 35%, color-mix(in srgb, var(--school-accent), transparent 55%), transparent 56%),
-    linear-gradient(125deg, color-mix(in srgb, var(--school-slate), transparent 16%) 0%, color-mix(in srgb, var(--school-primary), transparent 24%) 58%, color-mix(in srgb, var(--school-bright), transparent 16%) 100%);
-}
-.v2-action-tile {
-  background: color-mix(in srgb, var(--school-primary), #ffffff 16%);
-  border-color: rgba(255, 255, 255, 0.35);
-}
-.v2-action-tile:hover {
-  background: color-mix(in srgb, var(--school-bright), #ffffff 10%);
-}
-
-/* Bright V2 Schedule Bar, V2 Gallery, V1 Video Band, and Footer */
-.v2-schedule-bar {
-  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-bright) 100%);
-}
-.v2-schedule-pill {
-  background: var(--school-primary);
-}
-.v2-gallery-section {
-  background: linear-gradient(125deg, var(--school-primary) 0%, var(--school-bright) 100%);
-}
 .school-video-section {
   background: linear-gradient(135deg, var(--school-slate) 0%, var(--school-primary) 60%, var(--school-bright) 100%);
 }
 .school-partner-banner {
   background: linear-gradient(100deg, #ffffff 0 21%, var(--school-primary) 21% 100%);
 }
-.school-footer {
-  background: var(--school-slate);
-}
 
 /* === Diagonal Side Cuts (Top-Right & Bottom-Left) on Partner Banner === */
-.v2-partner-banner,
 .school-partner-banner {
   clip-path: polygon(
     0 0,
@@ -11714,16 +9846,7 @@ body {
     0 calc(100% - 30px)
   );
 }
-.v2-partner-left {
-  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
-  padding-right: 28px;
-}
-.v2-partner-right {
-  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
-  padding-left: 38px;
-}
 @media (max-width: 960px) {
-  .v2-partner-banner,
   .school-partner-banner {
     clip-path: polygon(
       0 0,
@@ -11734,338 +9857,9 @@ body {
       0 calc(100% - 20px)
     );
   }
-  .v2-partner-left,
-  .v2-partner-right {
-    clip-path: none;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
 }
-
-/* === V2 Curved Skew Advertisement Banner (Matches White Header Style) + Rich Content === */
-.v2-partner-banner {
-  clip-path: none !important;
-  border-radius: 14px;
-  transform: skewX(-12deg);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-}
-.v2-partner-left {
-  clip-path: none !important;
-  padding-right: 20px;
-}
-.v2-partner-left > *,
-.v2-partner-headline,
-.v2-partner-right > * {
-  transform: skewX(12deg);
-}
-.v2-partner-right {
-  clip-path: none !important;
-  padding-left: 28px;
-}
-
-.v2-news-thumb {
-  position: relative;
-}
-.v2-news-cat {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--school-primary);
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-.v2-news-date {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--school-primary);
-}
-.v2-news-summary {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.45;
-  color: #525d68;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* V2 Programs & Team Shop Section */
-.v2-programs-section {
-  padding: 40px 0;
-  background: #f5f5f2;
-}
-.v2-programs-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 20px;
-}
-.v2-programs-panel,
-.v2-shop-panel {
-  padding: 22px 24px;
-  border-radius: 18px;
-  border: 1px solid #e2e4e0;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-}
-.v2-panel-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-.v2-panel-head .section-kicker {
-  margin-bottom: 4px;
-  color: var(--school-primary);
-}
-.v2-panel-head h3 {
-  margin: 0;
-  font-size: 22px;
-  color: #131c26;
-}
-.v2-panel-head a {
-  font-size: 11px;
-  font-weight: 900;
-  text-transform: uppercase;
-  color: var(--school-primary);
-  white-space: nowrap;
-}
-.v2-seasons-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.v2-season-box {
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid #e6e4dc;
-  background: #f8f7f3;
-  display: grid;
-  gap: 8px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.v2-season-box:hover {
-  transform: translateY(-2px);
-  border-color: var(--school-primary);
-}
-.v2-season-tag {
-  width: fit-content;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--school-primary);
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-.v2-season-box strong {
-  font-size: 16px;
-  color: #131c26;
-}
-.v2-season-icons {
-  display: grid;
-  gap: 5px;
-}
-.v2-season-icons span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #475569;
-}
-.v2-season-icons svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: var(--school-primary);
-  stroke-width: 2;
-}
-
-.v2-shop-mini-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.v2-shop-mini-card {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 14px 10px;
-  border-radius: 14px;
-  border: 1px solid #e6e4dc;
-  background: #f8f7f3;
-  text-align: center;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.v2-shop-mini-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--school-primary);
-}
-.v2-shop-mini-card .shop-gear-svg {
-  width: 96px;
-  height: 84px;
-}
-.v2-shop-mini-card span {
-  font-size: 12px;
-  font-weight: 800;
-  color: #131c26;
-}
-
-/* V2 Community Partners Band */
-.v2-sponsors-band {
-  padding: 36px 0;
-  background: #f5f5f2;
-}
-.v2-sponsors-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.v2-sponsor-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  border: 1px solid #e2e4e0;
-  background: #ffffff;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.v2-sponsor-item:hover {
-  transform: translateY(-2px);
-  border-color: var(--school-primary);
-}
-.v2-sponsor-item strong {
-  display: block;
-  font-size: 14px;
-  color: #131c26;
-}
-.v2-sponsor-item small {
-  display: block;
-  font-size: 12px;
-  color: #64748b;
-}
-.v2-sponsor-item i {
-  margin-left: auto;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: var(--school-soft);
-  color: var(--school-primary);
-  font-size: 9px;
-  font-style: normal;
-  font-weight: 900;
-}
-
-@media (max-width: 1020px) {
-  .v2-programs-grid,
-  .v2-sponsors-row {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 640px) {
-  .v2-partner-banner {
-    transform: none;
-  }
-  .v2-partner-left > *,
-  .v2-partner-headline,
-  .v2-partner-right > * {
-    transform: none;
-  }
-  .v2-seasons-row,
-  .v2-shop-mini-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* === Sticky Main Header (Preserves V2 White Zone Bar Placement & Alignment) === */
-.school-header,
-.school-site[data-layout="showcase"] .school-header {
-  position: sticky;
-  top: 0;
-  z-index: 25;
-}
-.school-header:has(.sports-mega-menu),
-.school-site[data-layout="showcase"] .school-header:has(.sports-mega-menu) {
+.school-header:has(.sports-mega-menu) {
   z-index: 80;
-}
-
-/* === V2 Expanded 6-Card Photo Galleries + Metrics === */
-.v2-gallery-inner {
-  grid-template-columns: 0.9fr 1.8fr;
-  gap: 36px;
-}
-.v2-gallery-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-.v2-gallery-metrics span {
-  padding: 6px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 11px;
-  color: #e2e8f0;
-}
-.v2-gallery-metrics b {
-  color: var(--school-accent);
-  margin-right: 4px;
-}
-.v2-gallery-cards-6 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.v2-gallery-card {
-  min-height: 186px;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: stretch;
-  padding: 14px;
-}
-.v2-gallery-card-top {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.v2-gallery-season {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(13, 23, 38, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-.v2-gallery-card-content small {
-  font-size: 11px;
-  line-height: 1.35;
-  color: #cbd5e1;
-}
-
-@media (max-width: 1020px) {
-  .v2-gallery-inner {
-    grid-template-columns: 1fr;
-  }
-  .v2-gallery-cards-6 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 640px) {
-  .v2-gallery-cards-6 {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* === V1 Multi-Color Geometric Split Hero Banner (Inspired by Reference) === */
@@ -13930,7 +11724,6 @@ body {
 .district-web-main h3,
 .internal-title,
 .athletics-hero h1,
-.v2-hero h1,
 .district-web-hero h1 {
   font-family: var(--font-display), "Barlow Condensed", sans-serif;
   letter-spacing: 0.01em;
@@ -14088,12 +11881,10 @@ body {
 }
 
 /* ===== Footer Typography & Color Hierarchy (School & District) ===== */
-.school-footer,
 .district-web-footer {
   font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-.school-footer .footer-school-title,
 .district-web-footer .district-web-brand strong {
   font-family: var(--font-display), "Barlow Condensed", sans-serif;
   font-size: 26px;
@@ -14104,7 +11895,6 @@ body {
   color: #ffffff;
 }
 
-.school-footer .footer-school-brand small,
 .district-web-footer .district-web-brand small {
   display: block;
   margin-top: 2px;
@@ -14116,14 +11906,12 @@ body {
   color: #fbbf24;
 }
 
-.school-footer .footer-brand-col p,
 .district-web-footer p {
   font-size: 14px;
   line-height: 1.65;
   color: rgba(248, 250, 252, 0.8);
 }
 
-.school-footer .eyebrow,
 .district-web-footer .eyebrow {
   display: block;
   margin-bottom: 14px;
@@ -14135,7 +11923,6 @@ body {
   color: #fbbf24;
 }
 
-.school-footer .footer-top a:not(.footer-school-brand),
 .district-web-footer .district-web-footer-grid a {
   display: block;
   margin-bottom: 8px;
@@ -14146,379 +11933,38 @@ body {
   transition: color 0.18s ease, transform 0.18s ease;
 }
 
-.school-footer .footer-top a:not(.footer-school-brand):hover,
 .district-web-footer .district-web-footer-grid a:hover {
   color: #fbbf24;
   transform: translateX(3px);
 }
 
-.school-footer .footer-bottom,
 .district-web-footer-bottom {
   font-size: 13px;
   font-weight: 500;
   color: rgba(248, 250, 252, 0.72);
 }
 
-.school-footer .footer-bottom a,
 .district-web-footer-bottom a {
   font-weight: 700;
   color: #ffffff;
 }
 
-.school-footer .footer-bottom a:hover,
 .district-web-footer-bottom a:hover {
   color: #fbbf24;
 }
-
-/* ===== V2 Upcoming Schedule & Catch in Action Polish ===== */
-.school-site[data-layout="showcase"] .v2-schedule-bar {
-  position: relative;
-  overflow: hidden;
-  border-radius: 28px 8px 28px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.22);
-}
-
-.school-site[data-layout="showcase"] .v2-schedule-bar::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--school-primary), var(--school-accent, #fbbf24), var(--school-primary));
-}
-
-.school-site[data-layout="showcase"] .v2-schedule-card {
-  border-radius: 18px 6px 18px 6px;
-  padding: 14px 14px 16px;
-  gap: 8px;
-  border: 1px solid #e2e8f0;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-schedule-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--school-primary);
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
-}
-
-.v2-schedule-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  width: 100%;
-}
-
-.v2-schedule-ha {
-  flex: 0 0 auto;
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
-.v2-schedule-ha.is-home {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.v2-schedule-ha.is-away {
-  background: #ffedd5;
-  color: #9a3412;
-}
-
-.v2-schedule-opponent {
-  display: block;
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #0f172a;
-  text-align: center;
-}
-
-.school-site[data-layout="showcase"] .v2-schedule-all-tile {
-  border-radius: 18px 6px 18px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-schedule-all-tile:hover {
-  transform: translateY(-4px);
-  border-color: var(--school-accent, #fbbf24);
-  background: linear-gradient(155deg, var(--school-primary), rgba(255, 255, 255, 0.14));
-}
-
-/* V2 Video Highlights Section */
-.school-site[data-layout="showcase"] .v2-video-section {
-  position: relative;
-  background:
-    radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--school-primary) 10%, transparent), transparent 40%),
-    radial-gradient(circle at 90% 85%, color-mix(in srgb, var(--school-accent, #fbbf24) 12%, transparent), transparent 42%),
-    #f8fafc;
-}
-
-.school-site[data-layout="showcase"] .v2-video-head h2 {
-  font-size: clamp(26px, 2.6vw, 34px);
-  color: #0f172a;
-}
-
-.school-site[data-layout="showcase"] .v2-video-card {
-  position: relative;
-  display: block;
-  min-height: 270px;
-  padding: 0;
-  border-radius: 20px 6px 20px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #0b1320;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-  overflow: hidden;
-  text-align: left;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-video-thumb {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-}
-
-.school-site[data-layout="showcase"] .v2-video-thumb video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.92);
-  transition: transform 0.45s ease, filter 0.3s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-video-card:hover .v2-video-thumb video {
-  transform: scale(1.05);
-  filter: brightness(1);
-}
-
-.school-site[data-layout="showcase"] .v2-video-thumb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 12, 22, 0.12) 0%,
-    rgba(6, 12, 22, 0.34) 44%,
-    rgba(6, 12, 22, 0.88) 100%
-  );
-  pointer-events: none;
-}
-
-.school-site[data-layout="showcase"] .v2-video-card::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 4;
-  background: linear-gradient(90deg, var(--school-primary), var(--school-accent, #fbbf24));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-video-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--school-accent, #fbbf24);
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
-}
-
-.school-site[data-layout="showcase"] .v2-video-card:hover::after {
-  transform: scaleX(1);
-}
-
-.v2-video-hd-pill {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 3;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(6px);
-  color: #fbbf24;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.school-site[data-layout="showcase"] .v2-video-sport-pill {
-  z-index: 3;
-}
-
-.school-site[data-layout="showcase"] .v2-video-play-btn {
-  z-index: 3;
-  right: 14px;
-  bottom: 16px;
-  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-video-card:hover .v2-video-play-btn {
-  transform: scale(1.15);
-  background: var(--school-accent, #fbbf24);
-  color: #0f172a;
-}
-
-.school-site[data-layout="showcase"] .v2-video-body {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  padding: 20px 62px 16px 16px;
-  background: transparent;
-}
-
-.v2-video-kicker {
-  display: block;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--school-accent, #fbbf24);
-  margin-bottom: 4px;
-}
-
-.school-site[data-layout="showcase"] .v2-video-body strong {
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  font-size: 20px;
-  line-height: 1.12;
-  color: #ffffff;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-}
-
-.v2-video-venue {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  color: rgba(248, 250, 252, 0.8);
-}
-
-/* ===== V2 Showcase Typography & Color Refinement ===== */
-.school-site[data-layout="showcase"] {
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
-}
-
-.school-site[data-layout="showcase"] .v2-hero-school {
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  color: var(--school-accent, #fbbf24);
-}
-
-.school-site[data-layout="showcase"] .v2-hero-title {
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  font-weight: 900;
-  letter-spacing: 0.015em;
-  line-height: 0.92;
-}
-
-.school-site[data-layout="showcase"] .v2-hero-sublinks {
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.school-site[data-layout="showcase"] .v2-hero-feature-copy h2,
-.school-site[data-layout="showcase"] .v2-action-tile strong,
-.school-site[data-layout="showcase"] .v2-ad-promo-copy strong,
-.school-site[data-layout="showcase"] .v2-partner-headline,
-.school-site[data-layout="showcase"] .v2-schedule-title h2,
-.school-site[data-layout="showcase"] .v2-news-wordmark,
-.school-site[data-layout="showcase"] .v2-news-card strong,
-.school-site[data-layout="showcase"] .v2-programs-left h2,
-.school-site[data-layout="showcase"] .v2-program-card strong,
-.school-site[data-layout="showcase"] .v2-gallery-left h2,
-.school-site[data-layout="showcase"] .v2-gallery-card-content strong,
-.school-site[data-layout="showcase"] .v2-partners-head h2,
-.school-site[data-layout="showcase"] .v2-social-copy h2 {
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  letter-spacing: 0.02em;
-}
-
-.school-site[data-layout="showcase"] .v2-news-card strong {
-  font-size: 21px;
-  line-height: 1.15;
-  color: #0f172a;
-}
-
-.school-site[data-layout="showcase"] .v2-news-summary {
-  font-size: 13px;
-  line-height: 1.55;
-  color: #475569;
-}
-
-.school-site[data-layout="showcase"] .v2-news-date {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--school-primary);
-}
-
-.school-site[data-layout="showcase"] .v2-gallery-card-content strong {
-  font-size: 22px;
-  line-height: 1.1;
-}
-
-.school-site[data-layout="showcase"] .v2-gallery-card-content span {
-  font-size: 12px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-/* ===== V2 Full-Width Container Utilization (Eliminate Excess Left/Right Margins) ===== */
-.school-site[data-layout="showcase"] .container,
 .school-home-v2 .container {
-  width: min(1560px, calc(100% - 48px));
-}
-
-.school-site[data-layout="showcase"] .v2-gallery-section {
-  width: min(1580px, calc(100% - 32px));
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.school-site[data-layout="showcase"] .v2-gallery-inner {
-  grid-template-columns: minmax(280px, 0.9fr) 2.1fr;
-  gap: 32px;
-}
-
-.school-site[data-layout="showcase"] .v2-programs-grid {
-  gap: 28px;
-}
-
-.school-site[data-layout="showcase"] .v2-video-grid-4,
-.school-site[data-layout="showcase"] .v2-schedule-cards-4 {
-  gap: 16px;
+  width: 100%;
+  max-width: none;
+  padding-left: 34px;
+  padding-right: 34px;
+  margin: 0 auto;
 }
 
 @media (max-width: 1024px) {
-  .school-site[data-layout="showcase"] .container,
   .school-home-v2 .container {
     width: calc(100% - 32px);
   }
-  .school-site[data-layout="showcase"] .v2-gallery-section {
-    width: calc(100% - 20px);
-  }
 }
-
-/* ===== V2 Hero Section Variation (Split Header, Glass Stats, Curved Wave) ===== */
 @keyframes v2HeroPan {
   0% {
     transform: scale(1) translate3d(0, 0, 0);
@@ -14530,177 +11976,6 @@ body {
     transform: scale(1) translate3d(0, 0, 0);
   }
 }
-
-.school-site[data-layout="showcase"] .v2-hero {
-  padding-bottom: 92px;
-}
-
-.school-site[data-layout="showcase"] .v2-hero-bg img {
-  animation: v2HeroPan 18s ease-in-out infinite;
-}
-
-.v2-hero-top-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  max-width: 58%;
-  margin-bottom: 24px;
-}
-
-.v2-hero-school {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.v2-hero-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--school-accent, #fbbf24);
-  animation: dwPulseDot 2s infinite;
-}
-
-.v2-hero-right-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  justify-items: start;
-}
-
-.v2-hero-stats-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 22px;
-  padding: 12px 22px;
-  border-radius: 20px 6px 20px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(9, 17, 30, 0.62);
-  backdrop-filter: blur(12px);
-}
-
-.v2-hero-stats-pill > div {
-  text-align: center;
-}
-
-.v2-hero-stats-pill strong {
-  display: block;
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  font-size: 26px;
-  line-height: 1;
-  color: var(--school-accent, #fbbf24);
-}
-
-.v2-hero-stats-pill span {
-  display: block;
-  margin-top: 2px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.v2-hero-cta-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.v2-hero-btn-primary,
-.v2-hero-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
-}
-
-.v2-hero-btn-primary {
-  background: var(--school-accent, #fbbf24);
-  color: #0f172a;
-}
-
-.v2-hero-btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  backdrop-filter: blur(8px);
-}
-
-.v2-hero-btn-primary:hover,
-.v2-hero-btn-ghost:hover {
-  transform: translateY(-2px);
-}
-
-.school-site[data-layout="showcase"] .v2-hero-feature {
-  border-radius: 26px 8px 26px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
-}
-
-.v2-hero-feature-badge {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 3;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--school-accent, #fbbf24);
-  color: #0f172a;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-}
-
-.school-site[data-layout="showcase"] .v2-action-tile,
-.school-site[data-layout="showcase"] .v2-ad-promo-tile {
-  border-radius: 18px 6px 18px 6px;
-  backdrop-filter: blur(10px);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-action-tile:hover,
-.school-site[data-layout="showcase"] .v2-ad-promo-tile:hover {
-  transform: translateY(-3px);
-  border-color: var(--school-accent, #fbbf24);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
-}
-
-.v2-hero-curve {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 70px;
-  z-index: 4;
-  pointer-events: none;
-  display: block;
-}
-
-.v2-hero-curve-accent {
-  fill: color-mix(in srgb, var(--school-accent, #fbbf24) 38%, transparent);
-}
-
-.v2-hero-curve-base {
-  fill: #f8f7f2;
-}
-
-@media (max-width: 900px) {
-  .v2-hero-right-cta {
-    justify-items: start;
-  }
-}
-
-/* ===== Funky Morphing Blobs & Animated Multi-Layer Hero Waves (V1 & V2) ===== */
 @keyframes heroWaveDriftLeft {
   0% {
     transform: translateX(0);
@@ -14730,49 +12005,6 @@ body {
   }
 }
 
-.school-site[data-layout="showcase"] .v2-hero {
-  padding-bottom: 76px;
-}
-
-.v2-hero-blob {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  filter: blur(44px);
-  opacity: 0.45;
-  animation: v2BlobMorph 11s ease-in-out infinite;
-}
-
-.v2-hero-blob-1 {
-  width: 360px;
-  height: 360px;
-  top: 6%;
-  left: -6%;
-  background: radial-gradient(circle, var(--school-accent, #fbbf24), transparent 70%);
-}
-
-.v2-hero-blob-2 {
-  width: 420px;
-  height: 420px;
-  bottom: 8%;
-  right: -6%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--school-primary) 70%, #38bdf8), transparent 70%);
-  animation-delay: -5.5s;
-}
-
-.school-site[data-layout="showcase"] .v2-hero-title em {
-  background: linear-gradient(95deg, var(--school-accent, #fbbf24) 0%, #fde68a 45%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
-}
-
-.school-site[data-layout="showcase"] .v2-hero-feature:hover {
-  transform: translateY(-5px) rotate(-0.4deg);
-}
-
-.v2-hero-waves,
 .v1-hero-waves {
   position: absolute;
   left: 0;
@@ -14784,7 +12016,6 @@ body {
   pointer-events: none;
 }
 
-.v2-hero-waves svg,
 .v1-hero-waves svg {
   position: absolute;
   left: 0;
@@ -14792,21 +12023,6 @@ body {
   width: 200%;
   height: 100%;
   display: block;
-}
-
-.v2-wave-back {
-  fill: color-mix(in srgb, var(--school-accent, #fbbf24) 36%, transparent);
-  animation: heroWaveDriftLeft 18s linear infinite;
-}
-
-.v2-wave-mid {
-  fill: color-mix(in srgb, var(--school-primary) 42%, rgba(56, 189, 248, 0.35));
-  animation: heroWaveDriftRight 13s linear infinite;
-}
-
-.v2-wave-front {
-  fill: #f8f7f2;
-  animation: heroWaveDriftLeft 10s linear infinite;
 }
 
 .v1-wave-front {
@@ -14817,104 +12033,6 @@ body {
 .school-site:not([data-layout="showcase"]) .athletics-hero {
   padding-bottom: 108px;
 }
-
-/* ===== V2 Hero Diagonal Cuts & Highlighted Spotlight Image (Reference Match) ===== */
-.school-site[data-layout="showcase"] .v2-hero {
-  background: linear-gradient(125deg, #061812 0%, var(--school-dark, #0b2c22) 55%, #061410 100%);
-}
-
-.school-site[data-layout="showcase"] .v2-hero-bg {
-  left: 36%;
-  right: 0;
-  width: 64%;
-  opacity: 1;
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 22%, #000 46%, #000 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 22%, #000 46%, #000 100%);
-}
-
-.school-site[data-layout="showcase"] .v2-hero-bg img {
-  opacity: 0.92;
-  filter: contrast(1.1) saturate(1.16) brightness(1.06);
-  object-position: center 22%;
-}
-
-.v2-hero-cuts {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.v2-hero-cut-gold {
-  position: absolute;
-  right: -4%;
-  top: 0;
-  bottom: 0;
-  width: 24%;
-  background: linear-gradient(180deg, rgba(251, 191, 36, 0.9) 0%, var(--school-accent, #f59e0b) 100%);
-  clip-path: polygon(68% 0, 82% 0, 26% 100%, 12% 100%);
-  opacity: 0.92;
-}
-
-.v2-hero-cut-primary {
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 21%;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--school-primary) 88%, #000) 0%, var(--school-dark, #071e16) 100%);
-  clip-path: polygon(74% 0, 100% 0, 100% 100%, 18% 100%);
-}
-
-.school-site[data-layout="showcase"] .v2-hero-mascot-stage {
-  right: 4%;
-  opacity: 0.22;
-  z-index: 2;
-}
-
-.school-site[data-layout="showcase"] .v2-hero-feature img {
-  filter: brightness(1.06) contrast(1.06) saturate(1.12);
-}
-
-.school-site[data-layout="showcase"] .v2-hero-feature-scrim {
-  background: linear-gradient(
-    180deg,
-    rgba(6, 15, 12, 0.05) 0%,
-    rgba(6, 15, 12, 0.24) 48%,
-    rgba(6, 15, 12, 0.88) 100%
-  );
-}
-
-.school-site[data-layout="showcase"] .v2-ad-promo-tile {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(110deg, #0b2447 0%, #103260 62%, var(--school-accent, #fbbf24) 62%, var(--school-accent, #fbbf24) 65%, #0b2447 65%);
-}
-
-.school-site[data-layout="showcase"] .v2-ad-promo-tile img {
-  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-  filter: brightness(1.06) contrast(1.06);
-}
-
-@media (max-width: 960px) {
-  .school-site[data-layout="showcase"] .v2-hero-bg {
-    left: 0;
-    width: 100%;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .school-site[data-layout="showcase"] .v2-hero-bg img {
-    opacity: 0.35;
-  }
-  .v2-hero-cut-gold,
-  .v2-hero-cut-primary,
-  .v2-hero-cut-left {
-    display: none;
-  }
-}
-
-/* ===== V2 Mascot Showcase, Dynamic Embers, Skewed Typography & Cut Lines ===== */
 @keyframes v2EmberFloat {
   0% {
     transform: translate3d(0, 18px, 0) scale(0.7);
@@ -14938,408 +12056,6 @@ body {
   }
 }
 
-.v2-hero-spotlight-beams {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 74% 18%, rgba(255, 255, 255, 0.22) 0%, transparent 45%),
-    radial-gradient(ellipse at 78% 42%, color-mix(in srgb, var(--school-accent, #fbbf24) 28%, transparent) 0%, transparent 48%);
-}
-
-.v2-hero-cut-left {
-  position: absolute;
-  left: -3%;
-  bottom: 0;
-  width: 16%;
-  height: 55%;
-  background: linear-gradient(155deg, color-mix(in srgb, var(--school-primary) 85%, #000) 0%, transparent 72%);
-  clip-path: polygon(0 28%, 100% 100%, 0 100%);
-  opacity: 0.72;
-}
-
-.v2-hero-embers {
-  position: absolute;
-  right: 8%;
-  top: 12%;
-  width: 340px;
-  height: 260px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.v2-hero-embers span {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--school-accent, #fbbf24);
-  box-shadow: 0 0 10px var(--school-accent, #fbbf24);
-  animation: v2EmberFloat 4.2s ease-out infinite;
-}
-
-.v2-hero-embers span:nth-child(1) { left: 18%; top: 72%; animation-delay: 0s; }
-.v2-hero-embers span:nth-child(2) { left: 42%; top: 82%; animation-delay: 0.8s; width: 4px; height: 4px; }
-.v2-hero-embers span:nth-child(3) { left: 66%; top: 68%; animation-delay: 1.6s; }
-.v2-hero-embers span:nth-child(4) { left: 82%; top: 78%; animation-delay: 2.3s; width: 3px; height: 3px; }
-.v2-hero-embers span:nth-child(5) { left: 30%; top: 55%; animation-delay: 2.9s; }
-.v2-hero-embers span:nth-child(6) { left: 56%; top: 58%; animation-delay: 3.5s; width: 4px; height: 4px; }
-
-.school-site[data-layout="showcase"] .v2-hero-mascot-stage {
-  position: absolute;
-  top: 66px;
-  right: 11%;
-  width: clamp(230px, 24vw, 330px);
-  height: clamp(230px, 24vw, 330px);
-  display: grid;
-  place-items: center;
-  opacity: 1;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.v2-mascot-aura {
-  position: absolute;
-  inset: -14%;
-  border-radius: 999px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--school-primary) 65%, var(--school-accent, #fbbf24)) 0%, transparent 68%);
-  filter: blur(26px);
-  opacity: 0.72;
-}
-
-.v2-mascot-ring {
-  position: absolute;
-  inset: 4%;
-  border-radius: 999px;
-  border: 2px dashed color-mix(in srgb, var(--school-accent, #fbbf24) 48%, transparent);
-  box-shadow: inset 0 0 36px color-mix(in srgb, var(--school-primary) 35%, transparent);
-}
-
-.school-site[data-layout="showcase"] .v2-hero-mascot-stage .team-crest {
-  width: clamp(170px, 18vw, 245px);
-  filter:
-    drop-shadow(0 20px 32px rgba(0, 0, 0, 0.58))
-    drop-shadow(0 0 24px color-mix(in srgb, var(--school-accent, #fbbf24) 45%, transparent));
-  animation: v2CrestFloat 5.5s ease-in-out infinite;
-}
-
-.v2-mascot-caption {
-  position: relative;
-  margin-top: -16px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: rgba(7, 18, 14, 0.85);
-  border: 1px solid color-mix(in srgb, var(--school-accent, #fbbf24) 65%, transparent);
-  color: var(--school-accent, #fbbf24);
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-}
-
-.school-site[data-layout="showcase"] .v2-hero-title {
-  transform: skewX(-6deg);
-  transform-origin: left bottom;
-}
-
-.school-site[data-layout="showcase"] .v2-hero-title span {
-  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.52);
-}
-
-.v2-title-swoosh {
-  display: block;
-  width: clamp(210px, 26vw, 350px);
-  height: 18px;
-  margin: 4px 0 12px;
-  fill: var(--school-primary);
-  filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--school-accent, #fbbf24) 55%, transparent));
-}
-
-.school-site[data-layout="showcase"] .v2-hero-feature::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 68px;
-  height: 68px;
-  z-index: 2;
-  background: linear-gradient(135deg, transparent 50%, var(--school-accent, #fbbf24) 50%);
-  pointer-events: none;
-}
-
-@media (max-width: 1120px) {
-  .school-site[data-layout="showcase"] .v2-hero-mascot-stage {
-    right: 4%;
-    opacity: 0.45;
-  }
-}
-
-@media (max-width: 780px) {
-  .school-site[data-layout="showcase"] .v2-hero-mascot-stage,
-  .v2-hero-embers {
-    display: none;
-  }
-}
-
-/* ===== V2 Hero Action Tiles & Promo Tile Font Size & Style Polish ===== */
-.school-site[data-layout="showcase"] .v2-action-tile {
-  padding: 20px 22px;
-  gap: 16px;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--school-primary) 64%, rgba(255, 255, 255, 0.14)) 0%,
-    color-mix(in srgb, var(--school-dark, var(--school-primary)) 86%, #050a14 14%) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--school-primary) 52%, rgba(255, 255, 255, 0.34));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 12px 26px color-mix(in srgb, var(--school-primary) 24%, rgba(0, 0, 0, 0.28));
-}
-
-.school-site[data-layout="showcase"] .v2-action-tile:hover {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--school-primary) 80%, rgba(255, 255, 255, 0.2)) 0%,
-    color-mix(in srgb, var(--school-primary) 62%, var(--school-dark, #0f172a)) 100%
-  );
-  border-color: color-mix(in srgb, var(--school-primary) 60%, #ffffff 40%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 18px 34px color-mix(in srgb, var(--school-primary) 38%, rgba(0, 0, 0, 0.3));
-}
-
-.school-site[data-layout="showcase"] .v2-tile-icon {
-  width: 50px;
-  height: 50px;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border-radius: 14px 4px 14px 4px;
-  background: color-mix(in srgb, var(--school-primary) 45%, rgba(255, 255, 255, 0.2));
-  border: 1px solid color-mix(in srgb, var(--school-primary) 45%, rgba(255, 255, 255, 0.38));
-  color: #ffffff;
-}
-
-.school-site[data-layout="showcase"] .v2-tile-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-.v2-tile-copy {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-
-.school-site[data-layout="showcase"] .v2-action-tile strong {
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  font-size: 25px;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-}
-
-.v2-tile-copy small {
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.35;
-  color: rgba(248, 250, 252, 0.8);
-}
-
-.school-site[data-layout="showcase"] .v2-action-tile b {
-  margin-left: auto;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--school-accent, #fbbf24);
-  font-size: 16px;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-action-tile:hover b {
-  transform: translateX(3px);
-  background: var(--school-accent, #fbbf24);
-  color: #0f172a;
-}
-
-.school-site[data-layout="showcase"] .v2-ad-promo-copy {
-  padding: 18px 20px;
-  gap: 8px;
-}
-
-.school-site[data-layout="showcase"] .v2-ad-promo-copy strong {
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-}
-
-.v2-ad-promo-cta {
-  width: fit-content;
-  margin-top: 2px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #0b2447;
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* ===== V2 Zone Bar Right-End Fade to Transparent & Curved Right End ===== */
-.school-site[data-layout="showcase"] .v2-zone-bar {
-  margin-left: max(24px, calc((100% - 1560px) / 2));
-  margin-right: max(24px, calc((100% - 1560px) / 2));
-  width: auto;
-}
-
-.school-site[data-layout="showcase"] .v2-zone-inner {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  clip-path: none;
-  border-radius: 16px 28px 28px 16px;
-  padding-right: 32px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(255, 255, 255, 0.96) 56%,
-    rgba(255, 255, 255, 0.45) 82%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  box-shadow: none;
-}
-
-.school-site[data-layout="showcase"] .v2-zone-active-name {
-  color: #ffffff;
-  font-weight: 700;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.48);
-}
-
-@media (max-width: 768px) {
-  .school-site[data-layout="showcase"] .v2-zone-bar {
-    margin-left: 12px;
-    margin-right: 12px;
-  }
-  .school-site[data-layout="showcase"] .v2-zone-inner {
-    padding-right: 16px;
-    border-radius: 14px 20px 20px 14px;
-  }
-}
-
-/* ===== V2 Social Strip Clean Classic Variation ===== */
-.school-site[data-layout="showcase"] .v2-social-section {
-  padding: 46px 0 58px;
-  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
-  border-top: 1px solid #e2e8f0;
-}
-
-.school-site[data-layout="showcase"] .v2-social-inner {
-  position: relative;
-  overflow: hidden;
-  padding: 28px 30px 28px 56px;
-  border-radius: 0 24px 24px 24px;
-  clip-path: polygon(112px 0, 100% 0, 100% 100%, 0 100%, 0 88px);
-  background: #ffffff;
-  border: 1px solid #dce4ee;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
-}
-
-.school-site[data-layout="showcase"] .v2-social-inner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 136px;
-  height: 108px;
-  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-accent, #fbbf24) 100%);
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-  opacity: 0.92;
-  pointer-events: none;
-}
-
-.school-site[data-layout="showcase"] .v2-social-brand small {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: var(--school-primary);
-}
-
-.school-site[data-layout="showcase"] .v2-social-brand strong {
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-  font-size: 28px;
-  line-height: 1;
-  color: #0f172a;
-}
-
-.school-site[data-layout="showcase"] .v2-ig-btn {
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 0;
-  background: linear-gradient(135deg, var(--school-primary) 0%, #e1306c 100%);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 12px;
-  box-shadow: 0 8px 18px rgba(225, 48, 108, 0.22);
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-ig-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-}
-
-.school-site[data-layout="showcase"] .v2-social-photo {
-  position: relative;
-  display: block;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid #e2e8f0;
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-social-photo:hover {
-  transform: translateY(-4px);
-  border-color: var(--school-primary);
-  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.14);
-}
-
-.school-site[data-layout="showcase"] .v2-social-photo img {
-  transition: transform 0.4s ease;
-}
-
-.school-site[data-layout="showcase"] .v2-social-photo:hover img {
-  transform: scale(1.06);
-}
-
-.v2-social-caption {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(6px);
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-align: center;
-}
-
 /* ===== Full Responsive Audit & Mobile/Tablet Breakpoints ===== */
 html,
 body {
@@ -15347,16 +12063,6 @@ body {
 }
 
 @media (max-width: 1024px) {
-  .v2-hero-top-row {
-    max-width: 100%;
-  }
-  .school-site[data-layout="showcase"] .v2-gallery-inner {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .school-site[data-layout="showcase"] .v2-gallery-cards-6 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .school-site:not([data-layout="showcase"]) .athletics-hero-art {
     position: relative;
     right: auto;
@@ -15375,26 +12081,6 @@ body {
 }
 
 @media (max-width: 768px) {
-  .v2-banner-top {
-    margin-top: -16px;
-    padding: 0 0 14px;
-  }
-  .school-site[data-layout="showcase"] .v2-hero {
-    padding-bottom: 52px;
-  }
-  .school-site[data-layout="showcase"] .v2-social-inner {
-    padding: 22px 18px;
-    clip-path: polygon(42px 0, 100% 0, 100% 100%, 0 100%, 0 42px);
-    border-radius: 0 18px 18px 18px;
-  }
-  .school-site[data-layout="showcase"] .v2-social-inner::before {
-    width: 58px;
-    height: 58px;
-  }
-  .school-site[data-layout="showcase"] .v2-social-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
   .district-web-topbar-inner {
     flex-wrap: wrap;
     gap: 10px;
@@ -15406,33 +12092,6 @@ body {
 }
 
 @media (max-width: 640px) {
-  .v2-hero-stats-pill {
-    width: 100%;
-    justify-content: space-around;
-    gap: 10px;
-    padding: 10px 12px;
-  }
-  .v2-hero-cta-btns {
-    width: 100%;
-  }
-  .v2-hero-btn-primary,
-  .v2-hero-btn-ghost {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-  .school-site[data-layout="showcase"] .v2-video-card {
-    min-height: 230px;
-  }
-  .school-site[data-layout="showcase"] .v2-gallery-section {
-    padding: 30px 0;
-    border-radius: 22px;
-  }
-  .school-site[data-layout="showcase"] .v2-gallery-cards-6 {
-    grid-template-columns: 1fr;
-  }
-  .school-site[data-layout="showcase"] .v2-social-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .school-site:not([data-layout="showcase"]) .school-social-mosaic {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -15451,5 +12110,1755 @@ body {
   .district-video-grid,
   .district-dept-grid {
     grid-template-columns: 1fr;
+  }
+}
+.ig-live-embed-wrap {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #dce4ee;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+.ig-live-embed-frame {
+  display: block;
+  width: 100%;
+  height: 490px;
+  border: 0;
+  background: #ffffff;
+}
+
+.v1-ig-embed-container {
+  width: min(1220px, 100%);
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .ig-live-embed-frame {
+    height: 420px;
+  }
+}
+.school-site {
+  --color-primary: 231 22 21;
+  --tw-bg-opacity: 1;
+  --school-primary: rgb(var(--color-primary) / var(--tw-bg-opacity, 1));
+}
+
+.school-site .button-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(var(--color-primary) / var(--tw-bg-opacity, 1));
+}
+
+.v1-ig-ref-band {
+  padding: 40px max(24px, calc((100vw - 1560px) / 2)) 48px !important;
+  background: #f5f5f2 !important;
+  border-top: 1px solid #e2e8f0;
+}
+
+.v1-ig-ref-container {
+  width: min(1560px, 100%);
+  margin: 0 auto;
+}
+
+.team-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.header-search-wrap {
+  position: relative;
+}
+
+.header-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.header-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--school-accent, #FFD200);
+  color: var(--school-accent, #FFD200);
+}
+
+.header-icon-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header-search-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 290px;
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  box-shadow: 0 16px 32px rgba(16, 18, 24, 0.25);
+  z-index: 120;
+}
+
+.header-search-popover input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #101218;
+}
+
+.header-search-popover button {
+  background: var(--school-primary, #D50000);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-family: var(--school-heading-font, var(--font-display), 'Barlow Condensed', sans-serif);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.footer-newsletter-box {
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 3px;
+}
+
+.footer-newsletter-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #0f172a;
+}
+
+.footer-newsletter-box button {
+  margin-bottom: 0;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 0;
+  background: var(--school-primary, #D50000);
+  color: #FFFFFF;
+  font-family: var(--school-heading-font, var(--font-display), 'Barlow Condensed', sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.footer-newsletter-success {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--school-accent, #FFD200);
+  margin: 4px 0 0;
+}
+
+/* School athletics */
+:root {
+  --athletics-max-width: 1800px;
+  --athletics-gutter: clamp(20px, 2.5vw, 48px);
+  --athletics-section-gap: 28px;
+  --athletics-grid-gap: 16px;
+}
+.school-athletics {
+  --ui-primary: var(--school-primary, #d50000);
+  --ui-primary-dark: var(--school-primary-dark, #8b0000);
+  --ui-accent: var(--school-accent, #ffd200);
+  --ui-dark: #101722;
+  --ui-darker: #080e17;
+  --ui-surface: white;
+  --ui-background: #f2f4f7;
+  --ui-border: #dce2e9;
+  --ui-text: #111827;
+  --ui-muted: #58677c;
+  --ui-radius: 10px;
+  --ui-shadow: 0 4px 16px rgb(15 23 42 / 7%);
+  --font-content: var(--font-sans), Inter, sans-serif;
+  --display: var(--font-display), "Barlow Condensed", sans-serif;
+  --primary: var(--ui-primary);
+  --primary-dark: var(--ui-primary-dark);
+  --red: var(--ui-primary);
+  font: 14px/1.5 var(--font-content);
+  color: var(--ui-text);
+}
+.athletics-container {
+  width: 100%;
+  max-width: var(--athletics-max-width);
+  padding-inline: var(--athletics-gutter);
+  margin-inline: auto;
+}
+.school-showcase-v2 {
+  background: var(--ui-background);
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.school-showcase-v2
+  > section:not(.v2-hero, .v2-featured-tiles-section, .v2-social-section) {
+  margin-block: var(--athletics-section-gap);
+}
+.school-athletics .athletics-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font: italic 800 clamp(26px, 2vw, 34px) / 1 var(--display);
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.school-athletics .team-crest,
+.school-athletics .opponent-crest {
+  filter: none;
+  aspect-ratio: 1;
+}
+.opponent-logo {
+  border-radius: 50%;
+  overflow: hidden;
+}
+.opponent-logo img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+:where(.school-showcase-v2)
+  svg:where(:not(.team-crest svg, .opponent-crest svg)),
+.school-utility-name svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.school-showcase-v2 .athletics-section-title svg,
+.school-showcase-v2 .v2-gallery-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.school-utility-bar,
+.v2-zone-bar {
+  background: var(--ui-dark);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+.school-utility-bar {
+  background: linear-gradient(
+    100deg,
+    var(--ui-primary-dark),
+    var(--ui-dark) 70%
+  );
+}
+.school-utility-inner,
+.school-utility-name,
+.school-utility-right,
+.school-utility-links,
+.school-head-inner,
+.school-brand,
+.school-header-right,
+.school-ctas,
+.v2-zone-inner,
+.v2-zone-crests,
+.footer-school-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.school-utility-inner,
+.school-head-inner,
+.v2-zone-inner {
+  justify-content: space-between;
+}
+.school-utility-inner {
+  min-height: 32px;
+}
+.school-utility-name {
+  gap: 8px;
+  text-transform: uppercase;
+}
+.school-utility-name svg,
+.header-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.school-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: var(--ui-darker);
+  color: white;
+  border-bottom: 2px solid var(--ui-primary);
+}
+.school-head-inner {
+  min-height: 86px;
+  gap: 24px;
+}
+.school-brand {
+  align-self: stretch;
+  position: relative;
+  isolation: isolate;
+  gap: 12px;
+  padding-right: 56px;
+  text-transform: uppercase;
+  min-width: 0;
+  color: var(--ui-text);
+}
+.school-brand:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -50vw;
+  transform: skew(-20deg);
+  background: white;
+  border-right: 10px solid var(--ui-primary);
+  z-index: -1;
+}
+/* Frame the flag mark without the source file's wide white margins. */
+.school-athletics img[src="/images/wootton-flag.webp"] {
+  object-view-box: inset(8% 24% 2% 19%);
+  border-radius: 5px;
+}
+.school-athletics img[src="/images/wootton-athletics.webp"] {
+  background: white;
+  border-radius: 6px;
+  padding: 3px;
+}
+.school-brand-logo-img,
+.school-brand .team-crest {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+.school-brand strong,
+.footer-school-title {
+  display: block;
+  font: italic 900 clamp(23px, 2vw, 34px) / 1 var(--display);
+}
+.school-brand small,
+.footer-school-brand small {
+  display: block;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ui-primary);
+  margin-top: 3px;
+}
+.school-header-right {
+  flex: 1;
+  justify-content: space-between;
+}
+#school-main-navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 40px);
+}
+#school-main-navigation > a,
+.school-header .sports-menu-trigger,
+.school-ctas .button {
+  font: 700 18px/1 var(--display);
+  text-transform: uppercase;
+  color: white;
+}
+#school-main-navigation > a:hover,
+.school-header .sports-menu-trigger:hover,
+.school-footer a:hover {
+  color: var(--ui-accent);
+}
+.school-athletics:has(.school-showcase-v2)
+  #school-main-navigation
+  > a:first-child {
+  background: var(--ui-primary);
+  padding: 13px 24px;
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+}
+.school-ctas {
+  gap: 10px;
+}
+.school-ctas .button {
+  background: var(--ui-primary);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 0 18px;
+  min-height: 40px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.school-ctas .mobile-menu {
+  display: none;
+}
+.v2-zone-inner {
+  min-height: 38px;
+}
+.v2-zone-crests {
+  gap: 10px;
+}
+.v2-zone-crest-btn {
+  display: flex;
+}
+.v2-zone-crest-btn .team-crest {
+  width: 27px;
+  height: 27px;
+}
+.v2-zone-crest-btn.is-active {
+  outline: 1px solid var(--ui-accent);
+  border-radius: 4px;
+}
+.v2-zone-label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Hero and game */
+.v2-hero {
+  isolation: isolate;
+  position: relative;
+  background: var(--ui-darker);
+  color: white;
+  min-height: clamp(400px, 27vw, 460px);
+  overflow: hidden;
+}
+.v2-hero-bg,
+.v2-hero:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 9%;
+  z-index: -2;
+}
+.v2-hero-bg {
+  width: 88%;
+  mask-image: linear-gradient(90deg, black 82%, transparent);
+}
+.v2-hero:after {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    #080e17f2,
+    #080e17ad 30%,
+    #080e1708 58%,
+    #080e1766
+  );
+  z-index: -1;
+}
+.v2-hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.65fr) minmax(320px, 0.9fr);
+  align-items: center;
+  gap: 20px;
+  min-height: inherit;
+  padding-block: 30px 55px;
+}
+.v2-hero-school-ref {
+  font: 700 20px/1.2 var(--display);
+  letter-spacing: 0.35em;
+}
+.school-athletics .v2-hero-title {
+  font: italic 900 clamp(68px, 7vw, 120px) / 0.9 var(--display);
+  letter-spacing: -0.025em;
+  margin: 4px 0 0;
+}
+.v2-hero-title > span {
+  display: block;
+}
+.v2-hero-angled-banner {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 6px 42px;
+  font: italic 800 clamp(32px, 3vw, 52px) / 1 var(--display);
+  letter-spacing: 0.12em;
+  background: var(--ui-primary);
+  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+}
+.v2-hero-tagline {
+  margin-top: 16px;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  font-size: 15px;
+}
+.v2-hero-tagline i {
+  color: var(--ui-accent);
+}
+.v2-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+.v2-hero-cta-row a,
+.v2-live-actions a,
+.v2-gallery-cta,
+.v2-schedule-yellow-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  min-height: 44px;
+  font: 700 17px/1 var(--display);
+  text-transform: uppercase;
+  border-radius: 5px;
+}
+.v2-hero-btn-yellow,
+.v2-gallery-cta,
+.v2-schedule-yellow-btn {
+  background: var(--ui-accent);
+  color: var(--ui-darker);
+}
+.v2-hero-btn-outline,
+.v2-live-schedule-btn {
+  border: 1px solid currentColor;
+}
+.v2-hero-live-card {
+  position: relative;
+  grid-column: 3;
+  justify-self: end;
+  width: 100%;
+  max-width: 380px;
+  padding: 24px 20px 18px;
+  background: white;
+  color: var(--ui-text);
+  border-radius: var(--ui-radius);
+  box-shadow: 0 10px 30px #0003;
+  text-align: center;
+}
+.v2-live-card-ribbon {
+  position: absolute;
+  top: -13px;
+  left: -8px;
+  background: var(--ui-primary);
+  color: white;
+  padding: 6px 22px;
+  transform: skew(-12deg);
+  font: 800 19px/1 var(--display);
+}
+.v2-live-card-sport,
+.v2-schedule-pill {
+  font-weight: 800;
+  color: var(--ui-primary-dark);
+  font-size: 13px;
+}
+.v2-live-matchup,
+.v2-schedule-matchup {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px;
+  align-items: center;
+  margin-block: 10px;
+  font: 800 19px/1.05 var(--display);
+}
+.v2-live-matchup > div,
+.v2-schedule-team {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.v2-live-matchup :is(.team-crest, .opponent-crest) {
+  width: 76px;
+  height: 76px;
+}
+.v2-live-matchup small,
+.v2-live-matchup b,
+.v2-schedule-matchup b {
+  color: var(--ui-muted);
+  font: 700 11px var(--font-content);
+}
+.v2-live-meta {
+  border-top: 1px solid var(--ui-border);
+  padding-block: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.v2-live-meta span,
+.v2-home-game-meta > *,
+.v2-video-card small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.v2-live-meta span {
+  justify-content: center;
+}
+.v2-live-meta svg {
+  color: var(--ui-primary);
+}
+.v2-live-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.v2-live-actions a {
+  padding: 0 6px;
+  min-height: 42px;
+}
+.v2-live-details-btn {
+  background: var(--ui-primary);
+  color: white;
+}
+
+/* Quick navigation */
+.v2-featured-tiles-section {
+  position: relative;
+  margin-top: -35px;
+}
+.v2-featured-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-inline: 12px;
+}
+.v2-angled-tile {
+  position: relative;
+  isolation: isolate;
+  min-height: 140px;
+  padding: 16px 22px;
+  background: var(--ui-dark);
+  border: 2px solid white;
+  border-radius: 8px;
+  transform: skewX(-10deg);
+  overflow: hidden;
+  box-shadow: var(--ui-shadow);
+  color: white;
+}
+.v2-angled-tile-img {
+  position: absolute;
+  inset: 0 -12%;
+  width: 124%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 53%;
+  transform: skewX(10deg);
+  z-index: -2;
+}
+.v2-angled-tile-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #080e17,
+    #080e17e8 30%,
+    #080e1761 75%,
+    #080e1722
+  );
+  z-index: -1;
+}
+.v2-angled-tile-body,
+.v2-angled-tile-circle {
+  transform: skewX(10deg);
+}
+.v2-angled-tile-body h2 {
+  font: italic 800 34px/1 var(--display);
+  text-transform: uppercase;
+  margin: 5px 0;
+}
+.v2-angled-tile-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--ui-accent);
+}
+.v2-angled-tile-body p {
+  font-size: 13px;
+  max-width: 85%;
+  line-height: 1.35;
+}
+.v2-angled-tile-circle {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  font-size: 21px;
+}
+.v2-angled-tile:hover {
+  border-color: var(--ui-accent);
+}
+.v2-quick-access-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.v2-quick-access-link:hover,
+.v2-home-news a:hover {
+  color: var(--ui-primary);
+}
+
+/* Featured event and recent finals */
+.featured-match {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 56px);
+  padding: 22px clamp(16px, 2vw, 36px);
+  background: var(--ui-surface);
+  border-block: 4px solid var(--ui-primary-dark);
+  border-radius: var(--ui-radius);
+}
+.match-kicker, .result-date {
+  font: 700 16px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.match-kicker, .result-date span, .results-heading a {
+  color: var(--ui-primary);
+}
+.match-sport, .match-venue, .results-heading, .result-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.match-sport {
+  font-size: 14px;
+  font-weight: 700;
+  margin-block: 9px;
+}
+.match-sport svg {
+  width: 21px;
+  height: 21px;
+  color: var(--ui-primary);
+}
+.featured-match time {
+  display: block;
+  margin-block: 9px 3px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.match-venue { color: var(--ui-muted); font-size: 13px; }
+.game-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 18px);
+  text-align: center;
+  text-transform: uppercase;
+  font: 700 16px var(--display);
+}
+.game-countdown strong {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(var(--ui-darker) 50%, var(--ui-dark) 50%);
+  color: white;
+  border-radius: 7px;
+  height: clamp(76px, 7vw, 116px);
+  margin-bottom: 6px;
+  font: 800 clamp(38px, 4vw, 64px)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.featured-actions { display: grid; gap: 10px; }
+.featured-actions a, .results-heading button {
+  display: grid;
+  place-items: center;
+  background: var(--ui-dark);
+  color: white;
+  border-radius: 5px;
+  min-height: 42px;
+  padding-inline: 22px;
+  text-transform: uppercase;
+  font: 700 18px var(--display);
+}
+.featured-actions a:first-child, .results-heading button:hover {
+  background: var(--ui-primary);
+}
+.results-heading { margin: 20px 0 12px; }
+.results-heading a { margin-left: auto; font-size: 13px; font-weight: 700; }
+.results-heading button { min-height: 34px; width: 34px; padding: 0; font-size: 24px; }
+.results-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(296px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 6px;
+}
+.result-card {
+  padding: 16px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  scroll-snap-align: start;
+}
+.result-card:hover { border-color: var(--ui-primary); }
+.result-date { justify-content: space-between; }
+.result-card .match-sport { padding-bottom: 10px; border-bottom: 1px solid var(--ui-border); }
+.result-team {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 52px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.result-team :is(.team-crest, .opponent-crest) { width: 40px; height: 40px; }
+.result-team strong { color: var(--ui-muted); font: 800 34px/1 var(--display); }
+.result-team .winner { color: var(--ui-text); }
+@media (max-width: 1024px) {
+  .featured-match { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featured-actions { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .featured-match { grid-template-columns: minmax(0, 1fr); }
+  .game-countdown { font-size: 14px; }
+  .game-countdown strong { height: 66px; }
+  .featured-actions a { padding: 0 4px; font-size: 16px; }
+  .results-heading { flex-wrap: wrap; }
+  .results-heading h2 { width: 100%; }
+  .results-heading a { margin: 0 auto 0 0; }
+  .results-track { grid-auto-columns: min(100%, 320px); }
+}
+
+/* News, schedule and statistics */
+.v2-home-content-grid,
+.v2-hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 2.4fr) minmax(0, 1fr);
+  gap: var(--athletics-grid-gap);
+  align-items: start;
+}
+.v2-home-panel,
+.v2-hub-card,
+.v2-media-panel {
+  min-width: 0;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow);
+  overflow: hidden;
+}
+.v2-home-panel-heading,
+.v2-hub-head,
+.v2-video-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+}
+.v2-home-panel-heading,
+.v2-hub-head {
+  border-bottom: 1px solid var(--ui-border);
+}
+.v2-home-panel-heading a,
+.v2-hub-head a,
+.schedule-footer,
+.v2-hub-footer-btn,
+.v2-video-head a,
+.v2-social-section a {
+  font-weight: 750;
+  font-size: 13px;
+  color: var(--ui-primary-dark);
+}
+.v2-home-panel-heading:before,
+.v2-hub-head:before {
+  content: "";
+  background: var(--ui-primary);
+  width: 5px;
+  height: 24px;
+  transform: skew(-12deg);
+}
+.v2-home-panel-heading h2,
+.v2-hub-head h2 {
+  flex: 1;
+}
+.v2-home-featured-news {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 14px;
+  padding: 16px;
+}
+.v2-home-news img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.v2-home-featured-news img {
+  min-height: 0;
+  aspect-ratio: 1;
+  max-height: 210px;
+}
+.v2-home-news-copy {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.v2-home-news-category,
+.v2-video-card > span,
+.v2-home-away-tag {
+  background: var(--ui-primary);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  font: 700 14px/1 var(--display);
+  width: fit-content;
+  letter-spacing: 0.04em;
+}
+.v2-home-news-copy strong {
+  font-size: 17px;
+  line-height: 1.25;
+}
+.v2-home-news small,
+.v2-home-news-summary,
+.v2-home-schedule-row span,
+.v2-data-unavailable,
+.v2-video-head small {
+  color: var(--ui-muted);
+}
+.v2-home-news-list a {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-inline: 16px;
+  border-top: 1px solid var(--ui-border);
+  padding-block: 10px;
+  font-size: 13px;
+}
+.v2-home-news-list img {
+  height: 48px;
+}
+.v2-home-news-list small {
+  display: block;
+}
+.v2-home-schedule-heading {
+  background: var(--ui-dark);
+  color: white;
+}
+.v2-home-schedule-heading:before {
+  display: none;
+}
+.v2-home-sport-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--ui-background);
+  padding: 5px;
+  margin: 12px;
+  border-radius: 5px;
+}
+.v2-home-sport-filters button {
+  flex: auto;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 4px;
+  padding: 7px;
+}
+.v2-home-sport-filters button.is-active,
+.v2-home-ticket-link:hover {
+  background: var(--ui-primary);
+  color: white;
+}
+.v2-home-schedule-row {
+  display: grid;
+  grid-template-columns: 52px 32px minmax(0, 1.2fr) minmax(0, 0.9fr) 80px;
+  gap: 12px;
+  align-items: center;
+  min-height: 72px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--ui-border);
+}
+.v2-home-date-block {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #edf0f4;
+  border-radius: 5px;
+  min-height: 54px;
+  font: 800 26px/1 var(--display);
+  text-transform: uppercase;
+}
+.v2-home-date-block span {
+  font-size: 15px;
+}
+.v2-home-sport-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--ui-primary);
+}
+.v2-home-game-teams span {
+  display: block;
+  font-size: 12px;
+}
+.v2-home-game-meta span {
+  font-size: 12px;
+}
+.v2-home-ticket-link {
+  text-align: center;
+  font: 700 15px/1 var(--display);
+  border: 1px solid var(--ui-primary);
+  border-radius: 4px;
+  color: var(--ui-primary-dark);
+  padding: 9px 2px;
+}
+.schedule-footer,
+.v2-hub-footer-btn {
+  display: block;
+  border-top: 1px solid var(--ui-border);
+  padding: 12px 16px;
+  text-align: center;
+}
+.v2-home-empty {
+  padding: 18px;
+}
+.v2-home-stats-panel {
+  background: var(--ui-dark);
+  color: white;
+  padding: 18px;
+  border-radius: var(--ui-radius);
+}
+.v2-home-stat-list > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+  border-top: 1px solid #ffffff26;
+}
+.v2-home-stat-list {
+  margin-top: 13px;
+}
+.v2-home-stat-list > div:last-child {
+  padding-bottom: 0;
+}
+.v2-home-stat-list svg {
+  width: 30px;
+  height: 30px;
+}
+.v2-home-stat-list strong {
+  font: italic 800 42px/1 var(--display);
+}
+.v2-home-stat-list small {
+  font-size: 13px;
+}
+
+/* Matchups and programs */
+.v2-schedule-bar {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  background: var(--ui-dark);
+  border-radius: 12px;
+  padding: 20px;
+  color: white;
+}
+.v2-schedule-top {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 16px;
+  border-left: 4px solid var(--ui-primary);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ui-primary) 25%, transparent),
+    transparent
+  );
+}
+.v2-schedule-controls,
+.v2-carousel-arrows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.v2-schedule-yellow-btn {
+  padding-inline: 12px;
+  min-height: 36px;
+}
+.v2-carousel-arrows button {
+  border: 1px solid #ffffff80;
+  width: 36px;
+  border-radius: 5px;
+  font-size: 22px;
+}
+.v2-schedule-carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.v2-schedule-card {
+  padding: 14px;
+  text-align: center;
+  background: white;
+  color: var(--ui-text);
+  border-radius: 8px;
+  scroll-snap-align: start;
+}
+.v2-schedule-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.v2-home-away-tag:not(.is-home) {
+  background: var(--ui-dark);
+}
+.v2-schedule-matchup :is(.team-crest, .opponent-crest) {
+  width: 50px;
+  height: 50px;
+}
+.v2-schedule-card:hover,
+.v2-video-card:hover,
+.v2-gallery-card:hover {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -3px;
+}
+.v2-hub-grid {
+  grid-template-columns: 1fr 1fr 1.5fr;
+}
+.v2-data-unavailable {
+  min-height: 110px;
+  text-align: center;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.v2-data-unavailable svg {
+  width: 32px;
+  height: 32px;
+}
+.v2-sports-tiles-8 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+.v2-sport-quick-tile {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  text-align: center;
+  background: #f7f8fa;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.v2-sport-quick-tile svg {
+  width: 34px;
+  height: 34px;
+  color: var(--ui-primary);
+}
+.v2-sport-quick-tile:hover {
+  border-color: var(--ui-primary);
+}
+.v2-ad-frame {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ui-muted);
+}
+.v2-ad-simgad-img {
+  max-width: 100%;
+  margin: 6px auto 0;
+}
+
+/* Media */
+.v2-video-head {
+  justify-content: start;
+}
+.v2-video-head a {
+  margin-left: auto;
+  flex: none;
+}
+.v2-nfhs-badge {
+  background: var(--ui-primary);
+  padding: 12px 6px;
+  color: white;
+  border-radius: 6px;
+  font: 800 20px var(--display);
+}
+.v2-video-grid,
+.v2-gallery-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.v2-video-grid {
+  padding: 0 18px 18px;
+}
+.v2-video-card,
+.v2-gallery-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 8px;
+  aspect-ratio: 16/9;
+  padding: 18px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ui-dark);
+  color: white;
+}
+.v2-video-card img,
+.v2-video-card:after,
+.v2-gallery-card img,
+.v2-gallery-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.v2-video-card:after,
+.v2-gallery-scrim {
+  content: "";
+  background: linear-gradient(0deg, #000e, transparent 75%);
+  z-index: -1;
+}
+.v2-video-card > svg {
+  position: absolute;
+  inset: 12% 0 auto;
+  margin: auto;
+  width: 40%;
+  height: 48%;
+  color: var(--ui-accent);
+  z-index: -2;
+}
+.v2-video-card > span {
+  margin-bottom: auto;
+}
+.v2-video-card strong,
+.v2-gallery-card strong {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.v2-gallery-section {
+  background: linear-gradient(
+    110deg,
+    var(--ui-primary-dark),
+    color-mix(in srgb, var(--ui-primary) 72%, black) 55%,
+    var(--ui-darker)
+  );
+  padding-block: 28px;
+  color: white;
+}
+.v2-gallery-ref-inner {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 24px;
+  align-items: center;
+}
+.v2-gallery-left {
+  display: flex;
+  gap: 14px;
+}
+.v2-gallery-cta {
+  margin-top: 18px;
+}
+.v2-gallery-cards-3 {
+  gap: 14px;
+}
+.v2-gallery-card {
+  aspect-ratio: 16/10;
+  border: 1px solid #ffffff59;
+}
+.v2-gallery-scrim {
+  background: linear-gradient(0deg, #000c, transparent 55%);
+}
+.v2-social-section {
+  padding-bottom: 28px;
+}
+.v2-social-section p {
+  margin-top: 10px;
+}
+.v2-social-profile-bar,
+.v2-social-profile-id,
+.v2-ig-outline-btn {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.v2-social-profile-bar {
+  justify-content: space-between;
+  margin-block: 14px;
+}
+.v2-social-profile-id small {
+  display: block;
+}
+.v2-ig-avatar-img {
+  width: 46px;
+  border-radius: 50%;
+}
+.v2-ig-outline-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.v2-ig-strip-wrap {
+  position: relative;
+}
+.v2-social-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.v2-social-photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.v2-ig-next-btn {
+  position: absolute;
+  right: 6px;
+  top: 40%;
+  background: white;
+  font-size: 20px;
+  padding: 8px 14px;
+  border-radius: 50%;
+}
+.school-footer {
+  background: var(--ui-dark);
+  color: white;
+  border-top: 3px solid var(--ui-primary);
+  padding-top: 28px;
+  font-size: 13px;
+}
+.school-footer .footer-top {
+  grid-template-columns: 1.3fr 0.85fr 1fr 0.9fr minmax(225px, 1.2fr);
+  gap: 22px;
+}
+.school-footer .footer-top > div {
+  min-width: 0;
+}
+.school-footer .eyebrow {
+  font: 800 20px var(--display);
+  color: var(--ui-accent);
+}
+.school-footer p {
+  font-size: 13px;
+  color: #dce2e9;
+}
+.footer-school-brand {
+  gap: 10px;
+  text-transform: uppercase;
+}
+.footer-school-title {
+  font-size: 25px;
+}
+.footer-school-brand small {
+  color: var(--ui-accent);
+}
+.footer-social-icons,
+.school-footer .footer-bottom {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.school-footer .footer-bottom {
+  padding-block: 14px;
+  color: white;
+  font-size: 12px;
+}
+.footer-newsletter-box {
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .v2-home-content-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+  .v2-home-stats-panel {
+    grid-column: 1/-1;
+  }
+  .v2-home-stat-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .v2-home-stat-list > div {
+    padding-bottom: 0;
+  }
+  .school-brand {
+    padding-right: 28px;
+  }
+  #school-main-navigation {
+    gap: 14px;
+  }
+  .school-footer .footer-top {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .v2-hero-cta-row a {
+    padding-inline: 12px;
+  }
+  .v2-hub-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .v2-hub-card:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 1100px) {
+  .school-header-right {
+    flex: none;
+  }
+  .school-ctas .mobile-menu {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    color: white;
+    border: 1px solid #ffffff59;
+  }
+  #school-main-navigation {
+    display: none;
+  }
+  #school-main-navigation.nav-open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    padding: 18px var(--athletics-gutter);
+    background: var(--ui-dark);
+    justify-items: start;
+  }
+  .v2-hero-stage {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+  .v2-hero-spacer {
+    display: none;
+  }
+  #school-main-navigation.nav-open {
+    max-height: calc(100dvh - 106px);
+    overflow: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #school-main-navigation .sports-menu-wrap {
+    flex-direction: column;
+    align-items: start;
+    width: 100%;
+    gap: 10px;
+  }
+  #school-main-navigation .sports-mega-full {
+    position: static;
+  }
+  .v2-hero-tagline {
+    font-size: 12px;
+  }
+  .v2-hero-cta-row {
+    gap: 7px;
+  }
+  .v2-hero-live-card {
+    grid-column: 2;
+    padding-inline: 12px;
+  }
+  .v2-hero-bg {
+    width: 81%;
+    object-position: 65% top;
+  }
+}
+@media (max-width: 1024px) {
+  .v2-featured-tiles-grid,
+  .v2-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v2-home-content-grid,
+  .v2-schedule-bar,
+  .v2-gallery-ref-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v2-schedule-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+  .v2-gallery-left {
+    align-items: center;
+  }
+  .v2-gallery-left > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+  }
+  .v2-gallery-cta {
+    margin: 0;
+  }
+  .v2-zone-right {
+    display: none;
+  }
+  .v2-hero-bg {
+    width: 78%;
+    object-position: 82% 8%;
+  }
+  .v2-home-stat-list > div {
+    gap: 10px;
+  }
+  .v2-video-card strong {
+    font-size: 15px;
+  }
+  .school-footer .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .school-utility-links,
+  .school-ctas .button,
+  .school-ctas > a,
+  .v2-zone-crest-btn:nth-child(n + 5) {
+    display: none;
+  }
+  .school-utility-inner,
+  .v2-zone-inner,
+  .v2-zone-crests,
+  .school-ctas {
+    gap: 7px;
+  }
+  .school-utility-inner,
+  .v2-zone-label {
+    font-size: 10px;
+  }
+  .school-head-inner {
+    min-height: 70px;
+    gap: 16px;
+  }
+  .school-brand-logo-img,
+  .school-brand .team-crest {
+    width: 48px;
+    height: 48px;
+  }
+  .school-brand {
+    gap: 6px;
+    padding-right: 14px;
+    overflow-wrap: anywhere;
+  }
+  .school-brand strong {
+    font-size: 19px;
+  }
+  .school-brand small {
+    font-size: 9px;
+  }
+  .header-search-popover {
+    right: -48px;
+    width: min(290px, 85vw);
+  }
+  .v2-hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 32px 20px;
+    gap: 36px;
+  }
+  .v2-hero-bg {
+    width: 100%;
+    height: 340px;
+    object-position: 52% top;
+    mask-image: linear-gradient(black 75%, transparent);
+  }
+  .v2-hero:after {
+    background: linear-gradient(90deg, #080e17ed, transparent 90%);
+  }
+  .v2-hero-school-ref {
+    font-size: 15px;
+    letter-spacing: 0.22em;
+  }
+  .school-athletics .v2-hero-title {
+    font-size: clamp(44px, 11vw, 76px);
+  }
+  .v2-hero-angled-banner {
+    padding: 5px 22px;
+    font-size: 26px;
+  }
+  .v2-hero-tagline {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .v2-hero-cta-row {
+    gap: 8px;
+  }
+  .v2-hero-cta-row a {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  .v2-hero-btn-outline {
+    background: var(--ui-dark);
+  }
+  .v2-hero-live-card {
+    grid-column: 1;
+    max-width: none;
+  }
+  .v2-featured-tiles-section {
+    margin-top: 16px;
+  }
+  .v2-featured-tiles-grid {
+    gap: 10px;
+    padding: 0;
+  }
+  .v2-angled-tile,
+  .v2-angled-tile-body,
+  .v2-angled-tile-img,
+  .v2-angled-tile-circle {
+    transform: none;
+  }
+  .v2-angled-tile {
+    min-height: 120px;
+    padding: 12px;
+  }
+  .v2-angled-tile-body h2 {
+    font-size: 26px;
+  }
+  .v2-angled-tile-body p {
+    font-size: 12px;
+    max-width: none;
+  }
+  .v2-angled-tile-circle {
+    top: 5px;
+    right: 10px;
+  }
+  .v2-quick-access-bar {
+    gap: 8px 16px;
+    font-size: 12px;
+  }
+  .v2-video-grid,
+  .v2-gallery-cards-3,
+  .v2-hub-grid,
+  .v2-home-stat-list,
+  .school-footer .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v2-home-stat-list > div {
+    padding-block: 10px;
+  }
+  .v2-home-schedule-row {
+    grid-template-columns: 42px 26px minmax(0, 1fr) 70px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .v2-home-game-meta {
+    grid-column: 3/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .v2-home-ticket-link {
+    font-size: 13px;
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .v2-home-game-teams {
+    font-size: 13px;
+  }
+  .v2-home-sport-filters {
+    margin: 6px;
+  }
+  .v2-home-sport-filters button {
+    font-size: 12px;
+  }
+  .v2-home-featured-news {
+    grid-template-columns: 30% 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+  .v2-schedule-bar {
+    padding: 12px;
+  }
+  .v2-schedule-carousel {
+    grid-auto-columns: 100%;
+  }
+  .v2-schedule-top {
+    gap: 10px;
+  }
+  .v2-schedule-controls {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .v2-video-head {
+    flex-wrap: wrap;
+  }
+  .v2-video-head div {
+    flex: 1;
+  }
+  .v2-video-grid {
+    padding: 0 10px 10px;
+  }
+  .v2-video-card {
+    padding: 12px;
+    gap: 4px;
+  }
+  .v2-gallery-icon {
+    display: none;
+  }
+  .v2-video-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .v2-video-head a {
+    grid-column: 2;
+    margin-left: 0;
+  }
+  .v2-home-featured-news img {
+    max-height: none;
+  }
+  .v2-home-game-meta svg {
+    width: 14px;
+    height: 14px;
+  }
+  .v2-gallery-cta {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .v2-social-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .v2-social-profile-bar {
+    flex-wrap: wrap;
+  }
+  .school-footer .footer-top > div:first-child {
+    grid-column: 1;
   }
 }

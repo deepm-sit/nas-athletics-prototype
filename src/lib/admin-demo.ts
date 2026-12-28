@@ -80,6 +80,39 @@ export interface AdminDemoStore {
   mediaOverrides?: Record<string, SchoolMediaOverrides>;
 }
 
+// Upgrade older local workspaces without resetting school IDs, layouts or media.
+export function restoreAdminStore(raw: string): AdminDemoStore {
+  const store = JSON.parse(raw) as AdminDemoStore;
+  const current = schools.find((item) => item.slug === "partriots");
+  const saved = store.schools?.find((item) => item.id === current?.id);
+  if (!current || !saved || saved.slug !== "west-davidson") return store;
+
+  const rename = (text: string) => text
+    .replace(/\b(?:West Davidson(?: High School)?|Dragons)\b/gi, current.shortName)
+    .replaceAll("/schools/west-davidson", "/schools/partriots");
+  Object.assign(saved, {
+    slug: current.slug, domain: current.domain, name: current.name,
+    shortName: current.shortName, mascot: current.mascot, logo: current.logo,
+    logoSrc: current.logoSrc, brandName: current.brandName,
+  });
+  for (const entry of store.content ?? []) {
+    if (entry.schoolId !== current.id) continue;
+    entry.title = rename(entry.title);
+    entry.summary = rename(entry.summary);
+    entry.body = rename(entry.body);
+  }
+  for (const page of store.pages ?? []) {
+    if (page.schoolId !== current.id) continue;
+    page.seoTitle = rename(page.seoTitle);
+    page.seoDescription = rename(page.seoDescription);
+  }
+  for (const block of store.layouts?.[current.id] ?? []) {
+    block.heading = rename(block.heading);
+    block.label = rename(block.label);
+  }
+  return store;
+}
+
 const corePages = [
   ["Home", "", "Home", "School athletics, schedules and team news."],
   ["Sports", "sports", "Sports", "Explore teams and sports at this school."],
@@ -139,10 +172,10 @@ export function createInitialAdminStore(): AdminDemoStore {
       id: event.id,
       schoolId: event.schoolId,
       kind: "Event" as const,
-      title: `${event.sport}: ${event.home ? "vs." : "at"} ${event.opponent}`,
+      title: `${event.sport}: ${event.home === false ? "at" : "vs."} ${event.opponent}`,
       slug: event.id,
-      summary: `${event.date} at ${event.time} · ${event.venue}`,
-      body: `Team: ${event.team}. Venue: ${event.venue}. This schedule entry is demo data.`,
+      summary: [event.date, event.time, event.venue].filter(Boolean).join(" · "),
+      body: `Team: ${event.team}.${event.venue ? " Venue: " + event.venue + "." : ""}`,
       status: event.status === "final" ? ("Published" as const) : ("Scheduled" as const),
       updatedAt: event.date,
     })),

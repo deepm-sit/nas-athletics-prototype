@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import type { NewsArticle, SchoolConfig, SportEvent } from "@/lib/data";
 import {
   ADMIN_STORAGE_KEY,
+  restoreAdminStore,
   type AdminDemoStore,
   type SchoolMediaOverrides,
 } from "@/lib/admin-demo";
-import { SchoolHome } from "@/components/school-home";
 import { SchoolHomeShowcase } from "@/components/school-home-v2";
-import { LAYOUT_PREF_KEY } from "@/components/school-switch";
 
 function colorBrightness(hex: string) {
   const value = hex.replace("#", "");
@@ -24,7 +23,7 @@ function readAdminStore(): AdminDemoStore | null {
   try {
     const raw = window.localStorage.getItem(ADMIN_STORAGE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as AdminDemoStore;
+    return restoreAdminStore(raw);
   } catch {
     return null;
   }
@@ -76,33 +75,11 @@ export function SchoolHomeLive({
   const [mediaOverrides, setMediaOverrides] = useState<SchoolMediaOverrides | undefined>(
     undefined,
   );
-  const [layoutMode, setLayoutMode] = useState<"classic" | "showcase">(
-    school.theme.layout === "showcase" ? "showcase" : "classic",
-  );
-
-  useEffect(() => {
-    const syncLayout = () => {
-      try {
-        const pref = window.localStorage.getItem(LAYOUT_PREF_KEY);
-        if (pref === "classic" || pref === "showcase") {
-          setLayoutMode(pref);
-          return;
-        }
-      } catch { /* ignore */ }
-    };
-    syncLayout();
-    const onLayoutEvent = (e: Event) => {
-      const detail = (e as CustomEvent<"classic" | "showcase">).detail;
-      if (detail === "classic" || detail === "showcase") setLayoutMode(detail);
-    };
-    window.addEventListener("nas-layout-change", onLayoutEvent);
-    return () => window.removeEventListener("nas-layout-change", onLayoutEvent);
-  }, []);
 
   useEffect(() => {
     const rootEl = document.querySelector<HTMLElement>(".school-site");
-    if (rootEl) rootEl.setAttribute("data-layout", layoutMode);
-  }, [layoutMode]);
+    if (rootEl) rootEl.setAttribute("data-layout", "showcase");
+  }, []);
 
   useEffect(() => {
     const sync = () => {
@@ -116,6 +93,14 @@ export function SchoolHomeLive({
       if (matched || layoutBlocks || navItems?.length) {
         setLiveSchool((prev) => ({
           ...(matched ?? prev),
+          ...(school.brandName === school.shortName && {
+            name: school.name, shortName: school.shortName, mascot: school.mascot,
+          }),
+          socialLinks: school.socialLinks,
+          brandName: school.brandName,
+          logoSrc: school.logoSrc,
+          featuredInstagramSchoolId: school.featuredInstagramSchoolId,
+          featuredEventsSchoolId: school.featuredEventsSchoolId,
           homepageSections: layoutBlocks
             ? layoutBlocks.map((b) => ({ id: b.id, title: b.heading, enabled: b.enabled }))
             : (matched ?? prev).homepageSections,
@@ -199,36 +184,19 @@ export function SchoolHomeLive({
       if (store.mediaOverrides?.[school.id]) {
         setMediaOverrides(store.mediaOverrides[school.id]);
       }
-      if (matched?.theme?.layout === "showcase") {
-        const pref = window.localStorage.getItem(LAYOUT_PREF_KEY);
-        if (!pref) setLayoutMode("showcase");
-      }
     };
     sync();
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, [events, school.id]);
-
-  if (layoutMode === "showcase") {
-    return (
-      <SchoolHomeShowcase
-        school={liveSchool}
-        events={liveEvents}
-        news={liveNews}
-        mediaOverrides={mediaOverrides}
-        announcementOverride={announcementOverride}
-      />
-    );
-  }
+  }, [events, school]);
 
   return (
-    <SchoolHome
+    <SchoolHomeShowcase
       school={liveSchool}
       events={liveEvents}
       news={liveNews}
       mediaOverrides={mediaOverrides}
       announcementOverride={announcementOverride}
-      sponsorsOverride={sponsorsOverride}
     />
   );
 }

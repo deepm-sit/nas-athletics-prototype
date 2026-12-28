@@ -1,0 +1,1073 @@
+[
+  {
+    "slug": "west-davidson",
+    "width": 1920,
+    "scrollWidth": 1920,
+    "zoom": 1,
+    "primary": "rgb(213, 0, 0)",
+    "hero": 460,
+    "panels": [
+      410.359375,
+      402,
+      292
+    ],
+    "container": [
+      [
+        "athletics-container school-utility-inner",
+        1800,
+        108
+      ],
+      [
+        "athletics-container school-head-inner",
+        1800,
+        108
+      ],
+      [
+        "athletics-container v2-zone-inner",
+        1800,
+        108
+      ],
+      [
+        "athletics-container v2-hero-stage",
+        1800,
+        108
+      ],
+      [
+        "athletics-container",
+        1800,
+        108
+      ],
+      [
+        "athletics-container v2-home-content-grid",
+        1800,
+        108
+      ],
+      [
+        "athletics-container",
+        1800,
+        108
+      ],
+      [
+        "athletics-container v2-hub-grid",
+        1800,
+        108
+      ],
+      [
+        "athletics-container",
+        1800,
+        108
+      ],
+      [
+        "athletics-container",
+        1800,
+        108
+      ],
+      [
+        "athletics-container v2-gallery-ref-inner",
+        1800,
+        108
+      ],
+      [
+        "v2-social-section athletics-container",
+        1800,
+        108
+      ],
+      [
+        "athletics-container footer-top",
+        1800,
+        108
+      ],
+      [
+        "athletics-container footer-bottom",
+        1800,
+        108
+      ]
+    ],
+    "display": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", \"Barlow Condensed\", sans-serif",
+    "body": "Inter, \"Inter Fallback\", Inter, sans-serif",
+    "fonts": [
+      [
+        "Barlow Condensed",
+        "800",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "700",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "800",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "normal"
+      ],
+      [
+        "Barlow Condensed Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "Inter",
+        "400",
+        "normal"
+      ],
+      [
+        "Inter",
+        "600",
+        "normal"
+      ],
+      [
+        "Inter",
+        "700",
+        "normal"
+      ],
+      [
+        "Inter",
+        "800",
+        "normal"
+      ],
+      [
+        "Inter Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "__nextjs-Geist",
+        "400 600",
+        "normal"
+      ]
+    ],
+    "arrows": false,
+    "icon": 34,
+    "posts": "SOCIAL FEED\n\nInstagram isn’t connected for West Davidson. See school news →",
+    "images": []
+  },
+  {
+    "slug": "west-davidson",
+    "width": 1600,
+    "scrollWidth": 1600,
+    "zoom": 1,
+    "primary": "rgb(213, 0, 0)",
+    "hero": 432,
+    "panels": [
+      412.71875,
+      400,
+      290
+    ],
+    "container": [
+      [
+        "athletics-container school-utility-inner",
+        1600,
+        40
+      ],
+      [
+        "athletics-container school-head-inner",
+        1600,
+        40
+      ],
+      [
+        "athletics-container v2-zone-inner",
+        1600,
+        40
+      ],
+      [
+        "athletics-container v2-hero-stage",
+        1600,
+        40
+      ],
+      [
+        "athletics-container",
+        1600,
+        40
+      ],
+      [
+        "athletics-container v2-home-content-grid",
+        1600,
+        40
+      ],
+      [
+        "athletics-container",
+        1600,
+        40
+      ],
+      [
+        "athletics-container v2-hub-grid",
+        1600,
+        40
+      ],
+      [
+        "athletics-container",
+        1600,
+        40
+      ],
+      [
+        "athletics-container",
+        1600,
+        40
+      ],
+      [
+        "athletics-container v2-gallery-ref-inner",
+        1600,
+        40
+      ],
+      [
+        "v2-social-section athletics-container",
+        1600,
+        40
+      ],
+      [
+        "athletics-container footer-top",
+        1600,
+        40
+      ],
+      [
+        "athletics-container footer-bottom",
+        1600,
+        40
+      ]
+    ],
+    "display": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", \"Barlow Condensed\", sans-serif",
+    "body": "Inter, \"Inter Fallback\", Inter, sans-serif",
+    "fonts": [
+      [
+        "Barlow Condensed",
+        "800",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "700",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "800",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "normal"
+      ],
+      [
+        "Barlow Condensed Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "Inter",
+        "400",
+        "normal"
+      ],
+      [
+        "Inter",
+        "600",
+        "normal"
+      ],
+      [
+        "Inter",
+        "700",
+        "normal"
+      ],
+      [
+        "Inter",
+        "800",
+        "normal"
+      ],
+      [
+        "Inter Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "__nextjs-Geist",
+        "400 600",
+        "normal"
+      ]
+    ],
+    "arrows": false,
+    "icon": 34,
+    "posts": "SOCIAL FEED\n\nInstagram isn’t connected for West Davidson. See school news →",
+    "images": []
+  },
+  {
+    "slug": "west-davidson",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "zoom": 1,
+    "primary": "rgb(213, 0, 0)",
+    "hero": 421.375,
+    "panels": [
+      429.015625,
+      396.796875,
+      286.796875
+    ],
+    "container": [
+      [
+        "athletics-container school-utility-inner",
+        1440,
+        36
+      ],
+      [
+        "athletics-container school-head-inner",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-zone-inner",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-hero-stage",
+        1440,
+        36
+      ],
+      [
+        "athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-home-content-grid",
+        1440,
+        36
+      ],
+      [
+        "athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-hub-grid",
+        1440,
+        36
+      ],
+      [
+        "athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-gallery-ref-inner",
+        1440,
+        36
+      ],
+      [
+        "v2-social-section athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container footer-top",
+        1440,
+        36
+      ],
+      [
+        "athletics-container footer-bottom",
+        1440,
+        36
+      ]
+    ],
+    "display": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", \"Barlow Condensed\", sans-serif",
+    "body": "Inter, \"Inter Fallback\", Inter, sans-serif",
+    "fonts": [
+      [
+        "Barlow Condensed",
+        "800",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "700",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "800",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "normal"
+      ],
+      [
+        "Barlow Condensed Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "Inter",
+        "400",
+        "normal"
+      ],
+      [
+        "Inter",
+        "600",
+        "normal"
+      ],
+      [
+        "Inter",
+        "700",
+        "normal"
+      ],
+      [
+        "Inter",
+        "800",
+        "normal"
+      ],
+      [
+        "Inter Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "__nextjs-Geist",
+        "400 600",
+        "normal"
+      ]
+    ],
+    "arrows": false,
+    "icon": 34,
+    "posts": "SOCIAL FEED\n\nInstagram isn’t connected for West Davidson. See school news →",
+    "images": []
+  },
+  {
+    "slug": "west-davidson",
+    "width": 1280,
+    "scrollWidth": 1280,
+    "zoom": 1,
+    "primary": "rgb(213, 0, 0)",
+    "hero": 421.375,
+    "panels": [
+      432.828125,
+      394,
+      284
+    ],
+    "container": [
+      [
+        "athletics-container school-utility-inner",
+        1280,
+        32
+      ],
+      [
+        "athletics-container school-head-inner",
+        1280,
+        32
+      ],
+      [
+        "athletics-container v2-zone-inner",
+        1280,
+        32
+      ],
+      [
+        "athletics-container v2-hero-stage",
+        1280,
+        32
+      ],
+      [
+        "athletics-container",
+        1280,
+        32
+      ],
+      [
+        "athletics-container v2-home-content-grid",
+        1280,
+        32
+      ],
+      [
+        "athletics-container",
+        1280,
+        32
+      ],
+      [
+        "athletics-container v2-hub-grid",
+        1280,
+        32
+      ],
+      [
+        "athletics-container",
+        1280,
+        32
+      ],
+      [
+        "athletics-container",
+        1280,
+        32
+      ],
+      [
+        "athletics-container v2-gallery-ref-inner",
+        1280,
+        32
+      ],
+      [
+        "v2-social-section athletics-container",
+        1280,
+        32
+      ],
+      [
+        "athletics-container footer-top",
+        1280,
+        32
+      ],
+      [
+        "athletics-container footer-bottom",
+        1280,
+        32
+      ]
+    ],
+    "display": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", \"Barlow Condensed\", sans-serif",
+    "body": "Inter, \"Inter Fallback\", Inter, sans-serif",
+    "fonts": [
+      [
+        "Barlow Condensed",
+        "800",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "700",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "800",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "normal"
+      ],
+      [
+        "Barlow Condensed Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "Inter",
+        "400",
+        "normal"
+      ],
+      [
+        "Inter",
+        "600",
+        "normal"
+      ],
+      [
+        "Inter",
+        "700",
+        "normal"
+      ],
+      [
+        "Inter",
+        "800",
+        "normal"
+      ],
+      [
+        "Inter Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "__nextjs-Geist",
+        "400 600",
+        "normal"
+      ]
+    ],
+    "arrows": false,
+    "icon": 34,
+    "posts": "SOCIAL FEED\n\nInstagram isn’t connected for West Davidson. See school news →",
+    "images": []
+  },
+  {
+    "slug": "west-davidson",
+    "width": 768,
+    "scrollWidth": 768,
+    "zoom": 1,
+    "primary": "rgb(213, 0, 0)",
+    "hero": 421.375,
+    "panels": [
+      437,
+      394,
+      134
+    ],
+    "container": [
+      [
+        "athletics-container school-utility-inner",
+        768,
+        20
+      ],
+      [
+        "athletics-container school-head-inner",
+        768,
+        20
+      ],
+      [
+        "athletics-container v2-zone-inner",
+        768,
+        20
+      ],
+      [
+        "athletics-container v2-hero-stage",
+        768,
+        20
+      ],
+      [
+        "athletics-container",
+        768,
+        20
+      ],
+      [
+        "athletics-container v2-home-content-grid",
+        768,
+        20
+      ],
+      [
+        "athletics-container",
+        768,
+        20
+      ],
+      [
+        "athletics-container v2-hub-grid",
+        768,
+        20
+      ],
+      [
+        "athletics-container",
+        768,
+        20
+      ],
+      [
+        "athletics-container",
+        768,
+        20
+      ],
+      [
+        "athletics-container v2-gallery-ref-inner",
+        768,
+        20
+      ],
+      [
+        "v2-social-section athletics-container",
+        768,
+        20
+      ],
+      [
+        "athletics-container footer-top",
+        768,
+        20
+      ],
+      [
+        "athletics-container footer-bottom",
+        768,
+        20
+      ]
+    ],
+    "display": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", \"Barlow Condensed\", sans-serif",
+    "body": "Inter, \"Inter Fallback\", Inter, sans-serif",
+    "fonts": [
+      [
+        "Barlow Condensed",
+        "800",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "700",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "800",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "normal"
+      ],
+      [
+        "Barlow Condensed Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "Inter",
+        "400",
+        "normal"
+      ],
+      [
+        "Inter",
+        "600",
+        "normal"
+      ],
+      [
+        "Inter",
+        "700",
+        "normal"
+      ],
+      [
+        "Inter",
+        "800",
+        "normal"
+      ],
+      [
+        "Inter Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "__nextjs-Geist",
+        "400 600",
+        "normal"
+      ]
+    ],
+    "arrows": false,
+    "icon": 34,
+    "posts": "SOCIAL FEED\n\nInstagram isn’t connected for West Davidson. See school news →",
+    "images": []
+  },
+  {
+    "slug": "west-davidson",
+    "width": 390,
+    "scrollWidth": 390,
+    "zoom": 1,
+    "primary": "rgb(213, 0, 0)",
+    "hero": 632.46875,
+    "panels": [
+      424.828125,
+      452.5,
+      254
+    ],
+    "container": [
+      [
+        "athletics-container school-utility-inner",
+        390,
+        20
+      ],
+      [
+        "athletics-container school-head-inner",
+        390,
+        20
+      ],
+      [
+        "athletics-container v2-zone-inner",
+        390,
+        20
+      ],
+      [
+        "athletics-container v2-hero-stage",
+        390,
+        20
+      ],
+      [
+        "athletics-container",
+        390,
+        20
+      ],
+      [
+        "athletics-container v2-home-content-grid",
+        390,
+        20
+      ],
+      [
+        "athletics-container",
+        390,
+        20
+      ],
+      [
+        "athletics-container v2-hub-grid",
+        390,
+        20
+      ],
+      [
+        "athletics-container",
+        390,
+        20
+      ],
+      [
+        "athletics-container",
+        390,
+        20
+      ],
+      [
+        "athletics-container v2-gallery-ref-inner",
+        390,
+        20
+      ],
+      [
+        "v2-social-section athletics-container",
+        390,
+        20
+      ],
+      [
+        "athletics-container footer-top",
+        390,
+        20
+      ],
+      [
+        "athletics-container footer-bottom",
+        390,
+        20
+      ]
+    ],
+    "display": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", \"Barlow Condensed\", sans-serif",
+    "body": "Inter, \"Inter Fallback\", Inter, sans-serif",
+    "fonts": [
+      [
+        "Barlow Condensed",
+        "800",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "700",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "800",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "normal"
+      ],
+      [
+        "Barlow Condensed Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "Inter",
+        "400",
+        "normal"
+      ],
+      [
+        "Inter",
+        "600",
+        "normal"
+      ],
+      [
+        "Inter",
+        "700",
+        "normal"
+      ],
+      [
+        "Inter",
+        "800",
+        "normal"
+      ],
+      [
+        "Inter Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "__nextjs-Geist",
+        "400 600",
+        "normal"
+      ]
+    ],
+    "arrows": true,
+    "icon": 34,
+    "posts": "SOCIAL FEED\n\nInstagram isn’t connected for West Davidson. See school news →",
+    "images": []
+  },
+  {
+    "slug": "west-cabarrus",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "zoom": 1,
+    "primary": "rgb(173, 25, 36)",
+    "hero": 421.375,
+    "panels": [
+      390.015625,
+      396.796875,
+      286.796875
+    ],
+    "container": [
+      [
+        "athletics-container school-utility-inner",
+        1440,
+        36
+      ],
+      [
+        "athletics-container school-head-inner",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-zone-inner",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-hero-stage",
+        1440,
+        36
+      ],
+      [
+        "athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-home-content-grid",
+        1440,
+        36
+      ],
+      [
+        "athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-hub-grid",
+        1440,
+        36
+      ],
+      [
+        "athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container v2-gallery-ref-inner",
+        1440,
+        36
+      ],
+      [
+        "v2-social-section athletics-container",
+        1440,
+        36
+      ],
+      [
+        "athletics-container footer-top",
+        1440,
+        36
+      ],
+      [
+        "athletics-container footer-bottom",
+        1440,
+        36
+      ]
+    ],
+    "display": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", \"Barlow Condensed\", sans-serif",
+    "body": "Inter, \"Inter Fallback\", Inter, sans-serif",
+    "fonts": [
+      [
+        "Barlow Condensed",
+        "800",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "italic"
+      ],
+      [
+        "Barlow Condensed",
+        "700",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "800",
+        "normal"
+      ],
+      [
+        "Barlow Condensed",
+        "900",
+        "normal"
+      ],
+      [
+        "Barlow Condensed Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "Inter",
+        "400",
+        "normal"
+      ],
+      [
+        "Inter",
+        "600",
+        "normal"
+      ],
+      [
+        "Inter",
+        "700",
+        "normal"
+      ],
+      [
+        "Inter",
+        "800",
+        "normal"
+      ],
+      [
+        "Inter Fallback",
+        "normal",
+        "normal"
+      ],
+      [
+        "__nextjs-Geist",
+        "400 600",
+        "normal"
+      ]
+    ],
+    "arrows": false,
+    "icon": 34,
+    "posts": "SOCIAL FEED\nwestcabsports\nWest Cabarrus Athletics · 2,394 followers · 1,296 posts\nInstagram\n›",
+    "images": []
+  }
+]
