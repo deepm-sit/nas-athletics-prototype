@@ -1,36 +1,62 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
+import { Barlow_Condensed, Chakra_Petch, Inter, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["600", "700", "800", "900"],
-  variable: "--font-display",
+  style: ["normal", "italic"],
+  variable: "--font-heading",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const chakraPetch = Chakra_Petch({
+  subsets: ["latin"],
+  weight: ["700"],
+  style: ["italic"],
+  variable: "--font-athletic",
+  display: "swap",
+});
+
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
+  variable: "--font-body",
+  display: "swap",
+});
+
+const permanentMarker = Permanent_Marker({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-brush",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "NAS Athletics | The game, connected.",
-    template: "%s | NAS Athletics",
+    default: "West Davidson Dragons Athletics | Official Athletic Zone",
+    template: "%s | West Davidson Dragons Athletics",
   },
   description:
-    "Connecting school athletics, districts and communities through one digital platform.",
+    "Official athletics platform for West Davidson High School Dragons (Lexington, NC) — schedules, live scores, tickets, NFHS highlights, standings, news, photo galleries, and DragonFly resources.",
 };
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${barlowCondensed.variable} ${plusJakartaSans.variable}`}>
+    <html
+      lang="en"
+      className={`${barlowCondensed.variable} ${chakraPetch.variable} ${inter.variable} ${permanentMarker.variable}`}
+      style={
+        {
+          "--font-display": "var(--font-heading)",
+          "--font-sans": "var(--font-body)",
+        } as React.CSSProperties
+      }
+    >
       <body>{children}</body>
     </html>
   );

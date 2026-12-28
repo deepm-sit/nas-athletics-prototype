@@ -15,6 +15,12 @@
 }
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 body {
   margin: 0;
@@ -23,6 +29,8 @@ body {
   font-family: var(--body);
   font-size: 14px;
   line-height: 1.5;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 a {
   color: inherit;
