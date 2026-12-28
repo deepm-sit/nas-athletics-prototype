@@ -20,9 +20,10 @@ import {
   SportIcon,
   TeamCrest,
 } from "@/components/athletics-brand";
+import { SchoolGalleryCards } from "@/components/photo-gallery-lightbox";
 
-function schoolHref(school: SchoolConfig, path: string) {
-  return `/schools/${school.slug}/${path}`;
+function schoolHref(_school: SchoolConfig, path: string) {
+  return `/school#${path.split("/")[0]}`;
 }
 
 export function SchoolHomeShowcase({
@@ -77,9 +78,9 @@ export function SchoolHomeShowcase({
   const directoryHref = school.features.coachDirectory ? "coaches" : "resources";
 
   return (
-    <main id="main-content" className="school-main school-showcase-v2">
+    <main id="main-content" className="school-main school-showcase-v2 portal-sections-flow">
       {/* 1. Dramatic Mascot Hero Banner (with embedded angled District Zone Bar) */}
-      <section className="v2-hero">
+      <section className="v2-hero portal-sec portal-sec-home">
         <div className="v2-hero-bg" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={mediaSet.heroBackdrop} alt="" />
@@ -91,14 +92,14 @@ export function SchoolHomeShowcase({
 
         <div className="v2-zone-bar">
           <div className="container v2-zone-inner">
-            <Link className="v2-zone-label" href="/our-districts">
+            <Link className="v2-zone-label" href="/district">
               {districtName.toUpperCase()} ZONE <span>⌄</span>
             </Link>
             <div className="v2-zone-crests" aria-label="District schools">
               {districtPeers.map((peer) => (
                 <Link
                   key={peer.id}
-                  href={`/schools/${peer.slug}`}
+                  href="/school"
                   className={`v2-zone-crest-btn${peer.id === school.id ? " is-active" : ""}`}
                   title={peer.name}
                   style={
@@ -217,7 +218,7 @@ export function SchoolHomeShowcase({
       </section>
 
       {/* 2. Full-Width CAA / Partner Banner (Below Hero Banner) */}
-      <section className="v2-banner-wrap v2-banner-top" aria-label="Featured advertisement">
+      <section className="v2-banner-wrap v2-banner-top portal-sec portal-sec-partners" aria-label="Featured advertisement">
         <div className="container">
           <Link className="v2-partner-banner" href={schoolHref(school, "sponsors")}>
             <span className="v2-partner-left">
@@ -247,7 +248,7 @@ export function SchoolHomeShowcase({
       </section>
 
       {/* 2b. Upcoming Schedule Bar (Matches Screenshot) */}
-      <section className="v2-schedule-wrap" aria-label="Upcoming schedule">
+      <section id="schedule" className="v2-schedule-wrap portal-sec portal-sec-schedules" aria-label="Upcoming schedule">
         <div className="container">
           <div className="v2-schedule-bar">
             <div className="v2-schedule-title">
@@ -321,7 +322,7 @@ export function SchoolHomeShowcase({
       </section>
 
       {/* 3. Catch the Mascot in Action (4-Card Video Row) */}
-      <section className="v2-video-section">
+      <section id="watch" className="v2-video-section portal-sec portal-sec-streaming">
         <div className="container">
           <div className="v2-video-head">
             <div className="v2-video-title-wrap">
@@ -411,7 +412,7 @@ export function SchoolHomeShowcase({
       </section>
 
       {/* 4. Mascot News Horizontal Strip */}
-      <section className="v2-news-section">
+      <section id="news" className="v2-news-section portal-sec portal-sec-headlines">
         <div className="container v2-news-inner">
           <div className="v2-news-wordmark">
             <span>{brandWordmark}</span>
@@ -447,7 +448,7 @@ export function SchoolHomeShowcase({
       </section>
 
       {/* 4b. Varsity Programs & Team Shop Showcase */}
-      <section className="v2-programs-section">
+      <section id="sports" className="v2-programs-section portal-sec portal-sec-sports">
         <div className="container v2-programs-grid">
           <div className="v2-programs-panel">
             <div className="v2-panel-head">
@@ -513,7 +514,7 @@ export function SchoolHomeShowcase({
       </section>
 
       {/* 5. Latest Photo Galleries Angled Band */}
-      <section className="v2-gallery-section">
+      <section id="gallery" className="v2-gallery-section portal-sec portal-sec-gallery">
         <div className="container v2-gallery-inner">
           <div className="v2-gallery-left">
             <span className="v2-gallery-icon" aria-hidden="true">
@@ -544,38 +545,22 @@ export function SchoolHomeShowcase({
                   <b>2026–27</b> Season
                 </span>
               </div>
-              <Link className="v2-gallery-cta" href={schoolHref(school, "gallery")}>
-                📷 VIEW ALL PHOTOS <span>→</span>
-              </Link>
+              <a className="v2-gallery-cta" href="#gallery">
+                📷 CLICK ANY PHOTO TO PREVIEW <span>⤢</span>
+              </a>
             </div>
           </div>
 
-          <div className="v2-gallery-cards-6">
-            {mediaSet.galleryItems.map((item) => (
-              <Link
-                className="v2-gallery-card"
-                href={schoolHref(school, "gallery")}
-                key={item.title}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.image} alt={item.title} />
-                <span className="v2-gallery-scrim" aria-hidden="true" />
-                <span className="v2-gallery-card-top">
-                  <span className="v2-gallery-pill">{item.count}</span>
-                  <span className="v2-gallery-season">{item.season}</span>
-                </span>
-                <span className="v2-gallery-card-content">
-                  <strong>{item.title}</strong>
-                  <small>{item.subtitle}</small>
-                </span>
-              </Link>
-            ))}
-          </div>
+          <SchoolGalleryCards
+            variant="showcase"
+            schoolShortName={school.shortName}
+            items={mediaSet.galleryItems}
+          />
         </div>
       </section>
 
       {/* 5b. Official Community Partners Strip */}
-      <section className="v2-sponsors-band">
+      <section id="sponsors" className="v2-sponsors-band portal-sec portal-sec-partners">
         <div className="container">
           <div className="v2-panel-head">
             <div>
@@ -610,7 +595,7 @@ export function SchoolHomeShowcase({
       </section>
 
       {/* 6. Follow the Mascot Social Mosaic */}
-      <section className="v2-social-section">
+      <section className="v2-social-section portal-sec portal-sec-social">
         <div className="container v2-social-inner">
           <div className="v2-social-brand">
             <span className="v2-ig-icon" aria-hidden="true">
@@ -695,7 +680,7 @@ export function SchoolHomeShowcase({
               <span>
                 {activeEvent.date} · {activeEvent.time} · {activeEvent.venue}
               </span>
-              <Link href={`/schools/${school.slug}/watch`}>
+              <Link href="/school#watch">
                 Open full Watch hub <b>→</b>
               </Link>
             </div>

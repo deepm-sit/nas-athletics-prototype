@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { districts, type SchoolConfig } from "@/lib/data";
-import { LayoutSwitch, MobileMenuButton, SchoolSwitch } from "@/components/school-switch";
+import { MobileMenuButton } from "@/components/school-switch";
 import { SportsMenu } from "@/components/sports-menu";
 import { TeamCrest } from "@/components/athletics-brand";
 
@@ -48,7 +48,7 @@ export function SchoolHeader({
   school: SchoolConfig;
   children?: ReactNode;
 }) {
-  const root = `/schools/${school.slug}`;
+  const root = "/school";
   const hasMascot = !/mascot not supplied/i.test(school.mascot);
   const mascotLabel = hasMascot ? school.mascot : school.shortName;
   return (
@@ -64,14 +64,14 @@ export function SchoolHeader({
           </Link>
           <nav aria-label={`${school.shortName} athletics`}>
             <SportsMenu school={school} />
-            <Link href={`${root}/schedule`}>Schedule</Link>
-            {school.features.news && <Link href={`${root}/news`}>News</Link>}
-            {school.features.coachDirectory && <Link href={`${root}/coaches`}>Coaches</Link>}
-            <Link href={`${root}/resources`}>More <span className="nav-chevron" aria-hidden="true" /></Link>
+            <Link href={`${root}#schedule`}>Schedule</Link>
+            {school.features.news && <Link href={`${root}#news`}>News</Link>}
+            {school.features.coachDirectory && <Link href={`${root}#sports`}>Teams</Link>}
+            <Link href="/district">District ↗</Link>
           </nav>
           <div className="school-ctas">
             <Link
-              href={`${root}/schedule`}
+              href={`${root}#schedule`}
               className="button button-small button-outline"
             >
               <svg className="btn-v2-icon-ticket" viewBox="0 0 24 24" aria-hidden="true">
@@ -81,15 +81,13 @@ export function SchoolHeader({
               <span>Tickets</span>
             </Link>
             <Link
-              href={`${root}/watch`}
+              href={`${root}#watch`}
               className="button button-small button-primary"
             >
               <span className="btn-v2-icon-play" aria-hidden="true">▶</span>
               <span>Watch</span>
               <span className="btn-v1-arrow">↗</span>
             </Link>
-            <SchoolSwitch current={school.slug} />
-            <LayoutSwitch defaultLayout={school.theme.layout === "showcase" ? "showcase" : "classic"} />
             <MobileMenuButton target=".school-header nav" />
           </div>
         </div>
@@ -99,7 +97,7 @@ export function SchoolHeader({
   );
 }
 export function SchoolFooter({ school }: { school: SchoolConfig }) {
-  const root = `/schools/${school.slug}`;
+  const root = "/school";
   const mascotLabel = /mascot not supplied/i.test(school.mascot) ? school.shortName : school.mascot;
   const district = districts.find((item) => item.id === school.districtId);
   return (
@@ -123,23 +121,22 @@ export function SchoolFooter({ school }: { school: SchoolConfig }) {
         </div>
         <div>
           <span className="eyebrow">Athletics</span>
-          <Link href={`${root}/sports`}>All Sports</Link>
-          <Link href={`${root}/schedule`}>Schedules &amp; Scores</Link>
-          <Link href={`${root}/watch`}>Highlights &amp; Watch</Link>
-          {school.features.news && <Link href={`${root}/news`}>News &amp; Stories</Link>}
+          <Link href={`${root}#sports`}>All Sports</Link>
+          <Link href={`${root}#schedule`}>Schedules &amp; Scores</Link>
+          <Link href={`${root}#watch`}>Highlights &amp; Watch</Link>
+          {school.features.news && <Link href={`${root}#news`}>News &amp; Stories</Link>}
         </div>
         <div>
           <span className="eyebrow">Programs &amp; Info</span>
-          {school.features.coachDirectory && <Link href={`${root}/coaches`}>Coaches &amp; Staff</Link>}
-          {school.features.registration && <Link href={`${root}/registration`}>Sports Registration</Link>}
-          <Link href={`${root}/sponsors`}>Sponsors &amp; Partners</Link>
-          <Link href={`${root}/gallery`}>Photo Gallery</Link>
-          <Link href={`${root}/resources`}>Resources &amp; Forms</Link>
+          {school.features.coachDirectory && <Link href={`${root}#sports`}>Coaches &amp; Staff</Link>}
+          {school.features.registration && <Link href={`${root}#schedule`}>Sports Registration</Link>}
+          <Link href={`${root}#sponsors`}>Sponsors &amp; Partners</Link>
+          <Link href={`${root}#gallery`}>Photo Gallery</Link>
         </div>
         <div>
           <span className="eyebrow">Connect</span>
           <a href="mailto:athletics@example.edu">Athletics Office</a>
-          <Link href="/our-districts">Find Another School</Link>
+          <Link href="/district">District Website</Link>
           {school.socialLinks.map((social) => (
             <a key={social.label} href={social.href}>
               {social.label} ↗

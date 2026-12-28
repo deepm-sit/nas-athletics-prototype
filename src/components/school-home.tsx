@@ -13,9 +13,10 @@ import {
 } from "@/components/athletics-brand";
 import { VideoHighlightsGrid } from "@/components/video-highlights";
 import { NewsCarousel } from "@/components/news-carousel";
+import { SchoolGalleryCards } from "@/components/photo-gallery-lightbox";
 
-function schoolHref(school: SchoolConfig, path: string) {
-  return `/schools/${school.slug}/${path}`;
+function schoolHref(_school: SchoolConfig, path: string) {
+  return `/school#${path.split("/")[0]}`;
 }
 
 const SHOP_CATEGORIES = [
@@ -414,7 +415,7 @@ export function SchoolHome({
 
       {/* 5. News (Horizontal Editorial Carousel) */}
       {enabled("news") && (
-        <section className="school-news-section">
+        <section id="news" className="school-news-section">
           <div className="news-section-inner">
             <div className="news-section-head">
               <div className="news-wordmark">
@@ -478,7 +479,7 @@ export function SchoolHome({
 
       {/* 6. Gallery (Spacious Immersive Photo & Media Showcase) */}
       {enabled("news") && (
-        <section className="school-gallery-section">
+        <section id="gallery" className="school-gallery-section">
           <div className="gallery-section-inner">
             <div className="gallery-head">
               <div className="gallery-intro">
@@ -503,43 +504,27 @@ export function SchoolHome({
                 <div>
                   <span className="section-kicker">Visual archives</span>
                   <h2>Latest photo galleries</h2>
-                  <p>Explore the play-by-play from {mascotLabel} athletics.</p>
+                  <p>Explore the play-by-play from {mascotLabel} athletics. Click any photo to preview.</p>
                 </div>
               </div>
-              <Link className="gallery-all-btn" href={schoolHref(school, "gallery")}>
-                View all photos <b>→</b>
-              </Link>
+              <a className="gallery-all-btn" href="#gallery">
+                Click photo to preview <b>⤢</b>
+              </a>
             </div>
-            <div className="gallery-card-grid">
-              {mediaSet.galleryItems.slice(0, 3).map((item, index) => {
-                const category = stories[index]?.category ?? item.fallbackCategory;
-                return (
-                  <Link
-                    className={`gallery-card gallery-card-${index}`}
-                    href={schoolHref(school, "gallery")}
-                    key={item.title}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      className="gallery-card-photo"
-                      src={item.image}
-                      alt={`${school.shortName} ${item.title}`}
-                    />
-                    <span className="gallery-card-overlay">
-                      <b>{item.count}</b>
-                      <strong>{item.title}</strong>
-                      <small>{category} · View collection →</small>
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
+            <SchoolGalleryCards
+              variant="classic"
+              schoolShortName={school.shortName}
+              items={mediaSet.galleryItems.slice(0, 3).map((item, index) => ({
+                ...item,
+                category: stories[index]?.category ?? item.fallbackCategory,
+              }))}
+            />
           </div>
         </section>
       )}
 
       {/* 7. Local Community Partners */}
-      <section className="school-advertisements-section">
+      <section id="sponsors" className="school-advertisements-section">
         <div className="ad-section-head">
           <div>
             <span className="section-kicker">Community powered</span>

@@ -32,7 +32,7 @@ export function VideoHighlightsGrid({
             Game recaps, standout performances, and school spirit from {school.shortName}{" "}
             Athletics. Hover to preview or click any reel to watch.
           </p>
-          <Link className="video-watch-btn" href={`/schools/${school.slug}/watch`}>
+          <Link className="video-watch-btn" href="/school#watch">
             View all videos
           </Link>
           {events.length > 2 && (
@@ -154,7 +154,7 @@ export function VideoHighlightsGrid({
               <span>
                 {activeEvent.date} · {activeEvent.time} · {activeEvent.venue}
               </span>
-              <Link href={`/schools/${school.slug}/watch`}>
+              <Link href="/school#watch">
                 Open full Watch hub <b>→</b>
               </Link>
             </div>

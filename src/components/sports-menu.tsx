@@ -10,7 +10,7 @@ const seasonFilters: Array<"All" | Season> = ["All", "Fall", "Winter", "Spring"]
 export function SportsMenu({ school }: { school: SchoolConfig }) {
   const [open, setOpen] = useState(false);
   const [season, setSeason] = useState<"All" | Season>("All");
-  const root = `/schools/${school.slug}`;
+  const root = "/school";
   const available = school.features.schedules ? sports : [];
   const filtered =
     season === "All"
@@ -29,7 +29,7 @@ export function SportsMenu({ school }: { school: SchoolConfig }) {
           <div className="sports-mega-row" key={sport.id}>
             <Link
               className="sports-mega-name"
-              href={`${root}/sports/${sport.id}`}
+              href={`${root}#sports`}
               onClick={() => setOpen(false)}
             >
               <span className="sports-mega-icon" aria-hidden="true">
@@ -44,21 +44,21 @@ export function SportsMenu({ school }: { school: SchoolConfig }) {
               </span>
             </Link>
             <div className="sports-mega-links">
-              <Link href={`${root}/schedule`} onClick={() => setOpen(false)}>
+              <Link href={`${root}#schedule`} onClick={() => setOpen(false)}>
                 Schedule
               </Link>
               {school.features.coachDirectory && (
-                <Link href={`${root}/coaches`} onClick={() => setOpen(false)}>
+                <Link href={`${root}#sports`} onClick={() => setOpen(false)}>
                   Roster
                 </Link>
               )}
               {school.features.news && (
-                <Link href={`${root}/news`} onClick={() => setOpen(false)}>
+                <Link href={`${root}#news`} onClick={() => setOpen(false)}>
                   News
                 </Link>
               )}
               {school.features.tickets && (
-                <Link href={`${root}/schedule`} onClick={() => setOpen(false)}>
+                <Link href={`${root}#schedule`} onClick={() => setOpen(false)}>
                   Tickets
                 </Link>
               )}

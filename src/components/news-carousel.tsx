@@ -34,7 +34,7 @@ export function NewsCarousel({
           return (
             <Link
               className="news-carousel-card"
-              href={`/schools/${school.slug}/news/${story.id}`}
+              href="/school#news"
               key={story.id}
             >
               <div className="news-carousel-media">
