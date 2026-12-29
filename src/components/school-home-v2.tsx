@@ -14,6 +14,8 @@ import {
 } from "@/lib/data";
 import type { SchoolMediaOverrides } from "@/lib/admin-demo";
 import {
+  getOpponentColor,
+  getOpponentLogoSrc,
   getSchoolMediaSet,
   getSportMedia,
   OpponentCrest,
@@ -24,6 +26,67 @@ import {
 import { InstagramFollowersSection } from "@/components/instagram-followers";
 import { FeaturedGames } from "@/components/featured-games";
 import { AthleticZoneLogos } from "@/components/athletic-zone-logos";
+
+const logoColorCache = new Map<string, string>();
+
+function sampleLogoDominantColor(src: string): Promise<string | null> {
+  const cached = logoColorCache.get(src);
+  if (cached) return Promise.resolve(cached);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const size = 32;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return resolve(null);
+        ctx.drawImage(img, 0, 0, size, size);
+        const { data } = ctx.getImageData(0, 0, size, size);
+        const buckets = new Map<string, { r: number; g: number; b: number; score: number }>();
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const a = data[i + 3];
+          if (a < 128) continue;
+          if (r > 232 && g > 232 && b > 232) continue;
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const sat = max === 0 ? 0 : (max - min) / max;
+          const weight = 1 + sat * 3;
+          const key = `${r >> 5}-${g >> 5}-${b >> 5}`;
+          const prev = buckets.get(key);
+          if (prev) {
+            prev.r += r * weight;
+            prev.g += g * weight;
+            prev.b += b * weight;
+            prev.score += weight;
+          } else {
+            buckets.set(key, { r: r * weight, g: g * weight, b: b * weight, score: weight });
+          }
+        }
+        let best: { r: number; g: number; b: number; score: number } | null = null;
+        for (const entry of buckets.values()) {
+          if (!best || entry.score > best.score) best = entry;
+        }
+        if (!best || best.score === 0) return resolve(null);
+        const ar = Math.min(185, Math.round(best.r / best.score));
+        const ag = Math.min(185, Math.round(best.g / best.score));
+        const ab = Math.min(185, Math.round(best.b / best.score));
+        const hex = `#${[ar, ag, ab].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+        logoColorCache.set(src, hex);
+        resolve(hex);
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
 
 function Calendar() {
   return (
@@ -75,6 +138,8 @@ export function SchoolHomeShowcase({
   const [canScroll, setCanScroll] = useState(false);
   const [adUnavailable, setAdUnavailable] = useState(false);
   const [activeNewsIdx, setActiveNewsIdx] = useState(0);
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState<number | null>(null);
+  const [oppColors, setOppColors] = useState<Record<string, string>>({});
   useEffect(() => {
     const track = scheduleTrackRef.current;
     if (!track) return;
@@ -110,7 +175,7 @@ export function SchoolHomeShowcase({
       (item) =>
         !item.title || !/mat-wrestling|gallery-06|gallery-10/.test(item.image),
     )
-    .slice(0, 3);
+    .slice(0, 6);
   const offeredSports = Array.from(
     new Set(
       events
@@ -123,24 +188,24 @@ export function SchoolHomeShowcase({
 
   const stories = school.features.news
     ? news
-        .filter((story) => story.schoolId === school.id)
-        .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-        .slice(0, 4)
+      .filter((story) => story.schoolId === school.id)
+      .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+      .slice(0, 4)
     : [];
   const leadStory = announcementOverride
     ? {
-        ...(stories[0] ?? {
-          id: announcementOverride.id,
-          schoolId: school.id,
-          category: "Announcement",
-          summary: "",
-          date: "",
-          image: "",
-        }),
+      ...(stories[0] ?? {
         id: announcementOverride.id,
-        title: announcementOverride.title,
-        summary: announcementOverride.summary,
-      }
+        schoolId: school.id,
+        category: "Announcement",
+        summary: "",
+        date: "",
+        image: "",
+      }),
+      id: announcementOverride.id,
+      title: announcementOverride.title,
+      summary: announcementOverride.summary,
+    }
     : stories[0];
   const secondaryStories = stories.slice(1, 4);
   const upcomingEvents = events
@@ -154,6 +219,31 @@ export function SchoolHomeShowcase({
       (a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time),
     );
   const eventCards = upcomingEvents.slice(0, 6);
+  useEffect(() => {
+    let cancelled = false;
+    const targets = upcomingEvents
+      .slice(0, 6)
+      .map((e) => ({ name: e.opponent, src: getOpponentLogoSrc(e.opponent) }))
+      .filter((item): item is { name: string; src: string } => Boolean(item.src));
+    Promise.all(
+      targets.map(async ({ name, src }) => {
+        const color = await sampleLogoDominantColor(src);
+        return color ? ([name, color] as const) : null;
+      }),
+    ).then((results) => {
+      if (cancelled) return;
+      const next: Record<string, string> = {};
+      for (const pair of results) {
+        if (pair) next[pair[0]] = pair[1];
+      }
+      if (Object.keys(next).length > 0) {
+        setOppColors((prev) => ({ ...prev, ...next }));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [events, school.id]);
   const liveEvent =
     upcomingEvents.find((event) => event.status === "live") ??
     upcomingEvents.find((event) => event.startsAt) ??
@@ -288,32 +378,32 @@ export function SchoolHomeShowcase({
           {school.athleticZone === "montgomery" ? (
             <AthleticZoneLogos school={school} />
           ) : (
-          <div className="v2-zone-crests" aria-label="District schools">
-            {districtPeers.map((peer) => (
-              <Link
-                key={peer.id}
-                href={`/schools/${peer.slug}`}
-                className={`v2-zone-crest-btn${peer.id === school.id ? " is-active" : ""}`}
-                title={peer.name}
-                style={
-                  {
-                    "--school-primary": peer.theme.primaryColor,
-                    "--school-secondary":
-                      peer.theme.secondaryColor.toLowerCase() === "#ffffff"
-                        ? peer.theme.primaryColor
-                        : peer.theme.secondaryColor,
-                    "--school-dark":
-                      peer.theme.secondaryColor.toLowerCase() === "#ffffff"
-                        ? peer.theme.primaryColor
-                        : peer.theme.secondaryColor,
-                    "--school-accent": peer.theme.accentColor,
-                  } as React.CSSProperties
-                }
-              >
-                <TeamCrest school={peer} compact />
-              </Link>
-            ))}
-          </div>
+            <div className="v2-zone-crests" aria-label="District schools">
+              {districtPeers.map((peer) => (
+                <Link
+                  key={peer.id}
+                  href={`/schools/${peer.slug}`}
+                  className={`v2-zone-crest-btn${peer.id === school.id ? " is-active" : ""}`}
+                  title={peer.name}
+                  style={
+                    {
+                      "--school-primary": peer.theme.primaryColor,
+                      "--school-secondary":
+                        peer.theme.secondaryColor.toLowerCase() === "#ffffff"
+                          ? peer.theme.primaryColor
+                          : peer.theme.secondaryColor,
+                      "--school-dark":
+                        peer.theme.secondaryColor.toLowerCase() === "#ffffff"
+                          ? peer.theme.primaryColor
+                          : peer.theme.secondaryColor,
+                      "--school-accent": peer.theme.accentColor,
+                    } as React.CSSProperties
+                  }
+                >
+                  <TeamCrest school={peer} compact />
+                </Link>
+              ))}
+            </div>
           )}
           {mascotLabel !== school.shortName && (
             <div className="v2-zone-right">
@@ -762,11 +852,27 @@ export function SchoolHomeShowcase({
                     day: "numeric",
                   })
                   .toUpperCase();
+                const selfCardBg =
+                  school.logoSrc?.includes("wootton") ||
+                    school.slug === "wootton" ||
+                    school.slug === "partriots"
+                    ? "#102b4e"
+                    : school.theme.secondaryColor &&
+                      school.theme.secondaryColor.toLowerCase() !== "#ffffff"
+                      ? school.theme.secondaryColor
+                      : school.theme.primaryColor;
                 return (
                   <Link
                     className={`v2-schedule-card${idx === 0 ? " is-featured" : ""}${event.home ? " is-home-card" : ""}`}
                     href={schoolHref(school, `events/${publicContentId(event.id)}`)}
                     key={event.id}
+                    style={
+                      {
+                        "--self-card-bg": selfCardBg,
+                        "--opp-card-bg":
+                          oppColors[event.opponent] ?? getOpponentColor(event.opponent),
+                      } as React.CSSProperties
+                    }
                   >
                     <svg
                       className="v2-rivalry-seam"
@@ -790,6 +896,16 @@ export function SchoolHomeShowcase({
                           </feMerge>
                         </filter>
                       </defs>
+                      <polygon
+                        points="0,0 68,0 45,44 55,56 32,100 0,100"
+                        fill="var(--opp-card-bg, #1f2c3f)"
+                        stroke="none"
+                      />
+                      <polygon
+                        points="68,0 100,0 100,100 32,100 55,56 45,44"
+                        fill="var(--self-card-bg, #102b4e)"
+                        stroke="none"
+                      />
                       <polyline
                         points="68,0 45,44 55,56 32,100"
                         fill="none"
@@ -949,22 +1065,20 @@ export function SchoolHomeShowcase({
         <div className="athletics-container">
           <div className="v2-media-panel">
             <div className="v2-video-head">
-              <span className="v2-nfhs-badge">NFHS</span>
-              <div>
-                <SectionTitle>
-                  {hasStream ? "Upcoming broadcasts" : "Video highlights"}
-                </SectionTitle>
-                <small>
-                  NFHS Network ·{" "}
-                  {hasStream
-                    ? "Broadcast schedule"
-                    : "No highlights posted. Explore upcoming games below."}
-                </small>
-              </div>
+              <SectionTitle>
+                {hasStream ? "Upcoming broadcasts" : "Video highlights"}
+              </SectionTitle>
               <Link href={schoolHref(school, "watch")}>Watch hub →</Link>
             </div>
             <div className="v2-video-grid">
-              {eventCards.map((event) => (
+              {[
+                ...upcomingEvents,
+                ...events.filter(
+                  (e) => e.schoolId === school.id && e.status === "final",
+                ),
+              ]
+                .slice(0, 4)
+                .map((event) => (
                 <Link
                   className="v2-video-card"
                   key={event.id}
@@ -974,33 +1088,41 @@ export function SchoolHomeShowcase({
                       : schoolHref(school, "events/" + publicContentId(event.id))
                   }
                 >
-                  {/basket|soccer|foot|track|wrest/i.test(event.sport) ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img src={getSportMedia(event.sport).image} alt="" />
-                  ) : (
-                    <SportIcon sport={event.sport} />
-                  )}
-                  <span>
-                    {hasStream
-                      ? event.status === "live"
-                        ? "Live broadcast"
-                        : "Upcoming broadcast"
-                      : event.status === "live"
-                        ? "Live game"
-                        : "Upcoming game"}
-                  </span>
-                  <strong>
-                    {event.team} {event.sport} · {school.shortName}{" "}
-                    {event.home ? "vs." : "at"} {event.opponent}
-                  </strong>
-                  <small>
-                    <Calendar />
-                    {new Date(event.date + "T12:00:00").toLocaleDateString(
-                      "en-US",
-                      { month: "short", day: "numeric", year: "numeric" },
-                    )}{" "}
-                    · {event.time}
-                  </small>
+                  <div className="v2-video-thumb">
+                    {/basket|soccer|foot|track|wrest/i.test(event.sport) ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img src={getSportMedia(event.sport).image} alt="" />
+                    ) : (
+                      <SportIcon sport={event.sport} />
+                    )}
+                    <span className="v2-video-badge">
+                      {hasStream
+                        ? event.status === "live"
+                          ? "Live"
+                          : "Broadcast"
+                        : event.status === "live"
+                          ? "Live"
+                          : event.sport}
+                    </span>
+                    <span className="v2-video-duration">{event.time}</span>
+                    <i className="v2-video-play-overlay" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <polygon points="8,5 19,12 8,19" />
+                      </svg>
+                    </i>
+                  </div>
+                  <div className="v2-video-meta">
+                    <strong>
+                      {event.team} {event.sport}: {school.shortName}{" "}
+                      {event.home ? "vs." : "at"} {event.opponent}
+                    </strong>
+                    <small>
+                      {new Date(event.date + "T12:00:00").toLocaleDateString(
+                        "en-US",
+                        { month: "short", day: "numeric", year: "numeric" },
+                      )}
+                    </small>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -1010,53 +1132,134 @@ export function SchoolHomeShowcase({
 
       {/* I. Latest Photo Galleries */}
       <section
-        className="v2-gallery-section v2-gallery-ref-band"
+        className="v2-gallery-section"
         aria-label="Latest photo galleries"
       >
-        <div className="athletics-container v2-gallery-ref-inner">
-          <div className="v2-gallery-left">
-            <span className="v2-gallery-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="5" width="14" height="11" rx="2" />
-                <path d="m6 13 3-3 3 3 2-2 3 2" />
-                <path d="M19 8v9a2 2 0 0 1-2 2H7" />
-              </svg>
-            </span>
-            <div>
-              <div>
-                <SectionTitle>Photo Galleries</SectionTitle>
-                {!mediaOverrides?.galleryImages?.some(Boolean) && (
-                  <small>Sample photos from the athletics gallery</small>
-                )}
-              </div>
-              <Link
-                className="v2-gallery-cta"
-                href={schoolHref(school, "gallery")}
-              >
-                VIEW ALL PHOTOS <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+        <div className="athletics-container">
+          <div className="v2-gallery-header">
+            <SectionTitle>Gallery</SectionTitle>
+            <Link href={schoolHref(school, "gallery")}>
+              View all photos <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
-          <div className="v2-gallery-cards-3">
+          <div className="v2-gallery-mosaic">
             {gallery.map((item, index) => (
-              <Link
+              <button
+                type="button"
                 className="v2-gallery-card"
-                aria-label={item.title || "View gallery"}
-                href={schoolHref(school, "gallery")}
+                aria-label={item.title || "View gallery photo"}
+                onClick={() => setActiveGalleryIdx(index)}
                 key={index}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.image} alt={item.title} />
                 <span className="v2-gallery-scrim" aria-hidden="true" />
-                <span className="v2-gallery-card-content">
-                  <strong>{item.title}</strong>
+                <span className="v2-gallery-share" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="18" cy="5" r="2.5" />
+                    <circle cx="6" cy="12" r="2.5" />
+                    <circle cx="18" cy="19" r="2.5" />
+                    <path d="m8.3 10.9 7.4-4.8M8.3 13.1l7.4 4.8" />
+                  </svg>
                 </span>
-              </Link>
+                <div className="v2-gallery-card-bottom">
+                  <div className="v2-gallery-card-content">
+                    <span className="v2-gallery-cam-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z" />
+                        <circle cx="12" cy="13" r="3.2" />
+                      </svg>
+                    </span>
+                    <strong>{item.title || `${mascotLabel} Athletics`}</strong>
+                    <small>IMAGE</small>
+                  </div>
+                  <span className="v2-gallery-whistle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="10" cy="14" r="5" />
+                      <path d="M13 10h7l-1.5 3H15M8 5l2 2M13 4v3" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
             ))}
           </div>
         </div>
       </section>
+
+      {activeGalleryIdx !== null && gallery.length > 0 && (
+        <div
+          className="v2-gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo gallery viewer"
+          onClick={() => setActiveGalleryIdx(null)}
+        >
+          <div
+            className="v2-gallery-lightbox-frame"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="v2-gallery-lightbox-counter">
+              {activeGalleryIdx + 1} / {gallery.length}
+            </div>
+            <button
+              type="button"
+              className="v2-gallery-lightbox-close"
+              aria-label="Close gallery viewer"
+              onClick={() => setActiveGalleryIdx(null)}
+            >
+              ✕
+            </button>
+            <button
+              type="button"
+              className="v2-gallery-lightbox-nav is-prev"
+              aria-label="Previous photo"
+              onClick={() =>
+                setActiveGalleryIdx((prev) =>
+                  prev === null
+                    ? 0
+                    : (prev - 1 + gallery.length) % gallery.length,
+                )
+              }
+            >
+              ‹
+            </button>
+            <div className="v2-gallery-lightbox-stage">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={gallery[activeGalleryIdx].image}
+                alt={gallery[activeGalleryIdx].title || `${mascotLabel} photo`}
+              />
+            </div>
+            <button
+              type="button"
+              className="v2-gallery-lightbox-nav is-next"
+              aria-label="Next photo"
+              onClick={() =>
+                setActiveGalleryIdx((prev) =>
+                  prev === null ? 0 : (prev + 1) % gallery.length,
+                )
+              }
+            >
+              ›
+            </button>
+            <div className="v2-gallery-lightbox-thumbs">
+              {gallery.map((thumb, idx) => (
+                <button
+                  type="button"
+                  key={idx}
+                  className={`v2-gallery-lightbox-thumb${idx === activeGalleryIdx ? " is-active" : ""}`}
+                  aria-label={thumb.title || `Photo ${idx + 1}`}
+                  onClick={() => setActiveGalleryIdx(idx)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={thumb.image} alt="" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <section
         className="v2-social-section athletics-container"

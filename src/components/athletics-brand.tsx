@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { schools, type SchoolConfig } from "@/lib/data";
+import { zoneLogos } from "@/lib/athletic-zone";
 
 function initials(value: string) {
   return value
@@ -359,37 +360,137 @@ export function SponsorLogo({
 
 const opponentLogos = new Map([
   ["Bethesda-Chevy Chase High School", { src: "/images/bethesda-chevy-chase.webp", background: "#002954" }],
-  ["Northwest High School", { src: "/images/northwest-high.webp", background: "#000" }],
+  ["Northwest High School", { src: "/images/northwest-high.webp", background: "#111827" }],
 ]);
 
-export function OpponentCrest({ name }: { name: string }) {
-  const logo = opponentLogos.get(name.trim());
-  if (logo) {
+const ZONE_LOGO_COLORS: Record<string, string> = {
+  "Albert Einstein High School": "#0f766e",
+  "Bethesda-Chevy Chase High School": "#002954",
+  "Clarksburg High School": "#1e3a8a",
+  "Colonel Zadok Magruder High School": "#1e40af",
+  "Damascus High School": "#15803d",
+  "Gaithersburg Sr High School": "#1e3a8a",
+  "James Hubert Blake High School": "#1d4ed8",
+  "John F Kennedy High School": "#1e3a8a",
+  "Montgomery Blair High School": "#b91c1c",
+  "Northwest High School": "#111827",
+  "Northwood High School": "#0f766e",
+  "Poolesville High School": "#1f2419",
+  "Quince Orchard High School": "#b51f35",
+  "Richard Montgomery High School": "#b45309",
+  "Seneca Valley High School": "#15803d",
+  "Sherwood High School": "#1e3a8a",
+  "Springbrook High School": "#1d4ed8",
+  "Walt Whitman High School": "#003366",
+  "Walter Johnson High School": "#166534",
+  "Winston Churchill High School": "#15803d",
+};
+
+function hashIndex(name: string, length: number): number {
+  let hash = 2166136261;
+  for (let i = 0; i < name.length; i += 1) {
+    hash ^= name.charCodeAt(i);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return hash % length;
+}
+
+function findZoneLogo(name: string) {
+  const clean = name.trim().toLowerCase();
+  if (!clean || clean === "opponent unconfirmed") return null;
+  const exact = zoneLogos.find((item) => item.name.toLowerCase() === clean);
+  if (exact) return exact;
+  const stripped = clean.replace(/\s+(high school|sr high school|high)$/i, "");
+  const partial = zoneLogos.find((item) => {
+    const zLower = item.name.toLowerCase();
+    const zStripped = zLower.replace(/\s+(high school|sr high school|high)$/i, "");
     return (
-      <span className="opponent-crest opponent-logo" style={{ backgroundColor: logo.background }}>
-        <Image src={logo.src} alt={`${name} logo`} width={64} height={64} unoptimized />
+      zStripped === stripped ||
+      zLower.includes(stripped) ||
+      stripped.includes(zStripped) ||
+      (stripped.split(/\s+/)[0].length > 3 && zStripped.startsWith(stripped.split(/\s+/)[0]))
+    );
+  });
+  return partial ?? null;
+}
+
+function resolveOpponentDisplay(name: string) {
+  const clean = name.trim();
+  const logo = opponentLogos.get(clean);
+  if (logo) {
+    return { kind: "image" as const, src: logo.src, color: logo.background };
+  }
+  const opponent = schools.find(
+    (s) =>
+      s.shortName.toLowerCase() === clean.toLowerCase() ||
+      s.name.toLowerCase() === clean.toLowerCase() ||
+      s.mascot.toLowerCase() === clean.toLowerCase(),
+  );
+  if (opponent && getSchoolLogoSrc(opponent)) {
+    return { kind: "school" as const, school: opponent, color: opponent.theme.primaryColor };
+  }
+  const zone =
+    findZoneLogo(clean) ??
+    (clean && clean !== "Opponent unconfirmed"
+      ? zoneLogos[hashIndex(clean, zoneLogos.length)]
+      : null);
+  if (zone) {
+    return {
+      kind: "zone" as const,
+      src: zone.src,
+      color: ZONE_LOGO_COLORS[zone.name] ?? "#1f2c3f",
+    };
+  }
+  return { kind: "fallback" as const, color: opponent?.theme.primaryColor ?? "#1f2c3f" };
+}
+
+export function getOpponentColor(name: string): string {
+  return resolveOpponentDisplay(name).color;
+}
+
+export function getOpponentLogoSrc(name: string): string | null {
+  const resolved = resolveOpponentDisplay(name);
+  if (resolved.kind === "image" || resolved.kind === "zone") return resolved.src;
+  if (resolved.kind === "school") return getSchoolLogoSrc(resolved.school);
+  return null;
+}
+
+export function OpponentCrest({ name }: { name: string }) {
+  const resolved = resolveOpponentDisplay(name);
+  if (resolved.kind === "image") {
+    return (
+      <span className="opponent-crest opponent-logo" style={{ backgroundColor: resolved.color }}>
+        <Image src={resolved.src} alt={`${name} logo`} width={64} height={64} unoptimized />
       </span>
     );
   }
-  const opponent = schools.find(
-    (school) => school.shortName === name || school.name === name,
-  );
-  if (opponent && getSchoolLogoSrc(opponent))
-    return <TeamCrest school={opponent} compact />;
+  if (resolved.kind === "school") {
+    return <TeamCrest school={resolved.school} compact />;
+  }
+  if (resolved.kind === "zone") {
+    return (
+      <span className="opponent-crest opponent-logo" style={{ backgroundColor: "#ffffff" }}>
+        <Image src={resolved.src} alt={`${name} logo`} width={64} height={64} unoptimized />
+      </span>
+    );
+  }
   const words = name.split(/\s+/).filter(Boolean);
   const abbr =
     words.length >= 2
       ? `${words[0][0]}${words[1][0]}`.toUpperCase()
       : name.slice(0, 2).toUpperCase();
+  const crestColor = getOpponentColor(name);
   return (
     <span className="opponent-crest" aria-hidden="true">
       <svg viewBox="0 0 64 72">
         <path
           className="opp-crest-outer"
+          style={{ fill: crestColor }}
           d="M32 3 59 12v24c0 17-11 29-27 34C16 65 5 53 5 36V12L32 3Z"
         />
         <path
           className="opp-crest-inner"
+          style={{ fill: crestColor }}
           d="M32 8 54 15v21c0 14-9 24-22 29-13-5-22-15-22-29V15L32 8Z"
         />
         <text x="32" y="42" textAnchor="middle">
